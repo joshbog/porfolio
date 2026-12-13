@@ -1144,6 +1144,13 @@ function drawMap(){
       d+=` C${(p1[0]+(p2[0]-p0[0])/6).toFixed(1)} ${(p1[1]+(p2[1]-p0[1])/6).toFixed(1)} ${(p2[0]-(p3[0]-p1[0])/6).toFixed(1)} ${(p2[1]-(p3[1]-p1[1])/6).toFixed(1)} ${p2[0].toFixed(1)} ${p2[1].toFixed(1)}`; }
     return d; };
   const out = [];
+  /* keep routes and contours out from behind text */
+  const mTop = mapEl.getBoundingClientRect().top;
+  const TEXT = ".kicker,.lead h2,.deck,.byline,.lead .cols,.figures,.art-head h1,.feature-head h1,.stories h3,.stories p,.strip,.letters h3,.letters p,.desk .cols,.desk h2,.blk>h2,.blk .txt p,.blk .txt li,.callout,.pills,.facts,.steps h3,.steps p,.profile .cols,.cgrid p,.next h3";
+  let holes = "";
+  document.querySelectorAll(TEXT).forEach(el => { const r = el.getBoundingClientRect(); if(!r.width || !r.height) return;
+    holes += `<rect x="${(r.left-14).toFixed(0)}" y="${(r.top-mTop-12).toFixed(0)}" width="${(r.width+28).toFixed(0)}" height="${(r.height+24).toFixed(0)}" rx="10" fill="#000"/>`; });
+  const maskDef = `<defs><mask id="mtext" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${holes}</mask></defs>`;
 
   /* folds of an old paper map */
   let f = `<path d="${line(W/2,0,W/2,H,.5,80)}" stroke="${INK(.07)}"/><path d="${line(W/2+1.2,0,W/2+1.2,H,.5,80)}" stroke="rgba(255,253,246,.7)"/>`;
@@ -1176,7 +1183,7 @@ function drawMap(){
       c += `<path d="${P(pts)}Z" stroke="${i===rings-1?RED(.05):INK(.04)}"/>`; }
     c += `<text x="${(side>0?cx-6:cx+6).toFixed(0)}" y="${(cy+3).toFixed(0)}" ${side>0?'text-anchor="end"':""} font-size="9" fill="${INK(.26)}" stroke="none">▲ ${400+(R()*1800|0)}</text>`;
   }
-  out.push(`<g fill="none" stroke-width=".9">${c}</g>`);
+  out.push(`<g fill="none" stroke-width=".9" mask="url(#mtext)">${c}</g>`);
 
   /* equator, tropics, polar circles */
   const named = (lat, name, dash, a, w) => { const y=yAtLat(lat); if(y<20||y>H-20) return "";
@@ -1202,7 +1209,7 @@ function drawMap(){
       else if(i%2===0){ tr += `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.6" fill="#FBF6EE" stroke="${red?RED(.55):INK(.4)}" stroke-width="1.3"/>` +
         `<text x="${(p[0]+8).toFixed(0)}" y="${(p[1]+3).toFixed(0)}" font-size="8.5" fill="${red?RED(.5):INK(.38)}">${fmtLat(latAt(p[1]))} ${fmtLon(lonAt(p[0]))}</text>`; } });
   }
-  out.push(tr);
+  out.push(`<g mask="url(#mtext)">${tr}</g>`);
 
   /* the roses themselves, drawn last */
   const rose = (cx,cy,r,rot) => { let s = `<g transform="rotate(${rot} ${cx.toFixed(1)} ${cy.toFixed(1)})" stroke-linejoin="round">`;
@@ -1215,7 +1222,7 @@ function drawMap(){
     return s; };
   out.push(roses.map(([cx,cy,r,rot]) => rose(cx,cy,r,rot)).join(""));
 
-  mapEl.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${out.join("")}</svg>`;
+  mapEl.innerHTML = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">${maskDef}${out.join("")}</svg>`;
   updateCoords();
 }
 function updateCoords(){
