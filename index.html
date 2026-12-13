@@ -477,6 +477,39 @@ footer{padding-bottom:calc(26px + 90px + env(safe-area-inset-bottom,0px))}
 @media (prefers-reduced-motion: reduce){.dock,.dk-item,.dk-item svg,.dk-item::before{transition:none!important}}
 /* desktop: the dock replaces the top navigation bar; phones keep it */
 @media (min-width:761px){.navbar{display:none}.ticker{border-top:0;margin-top:-28px}}
+/* phones & small tablets: the dock becomes a full-width tab bar with labels */
+@media (max-width:760px){
+  .dock{--sz:34px;left:10px;right:10px;transform:none;bottom:calc(10px + env(safe-area-inset-bottom,0px));
+    height:auto;padding:8px 4px 7px;gap:0;align-items:stretch;justify-content:space-between;border-radius:14px;
+    transition:transform .32s cubic-bezier(.3,.7,.2,1)}
+  .dk-item{flex:1 1 0;width:auto!important;height:auto!important;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:4px;padding:1px 0;border-radius:10px}
+  .dk-item svg{width:var(--sz);height:var(--sz);flex:none}
+  .dk-item:hover svg{transform:none}
+  .dk-item:active{background:rgba(27,23,18,.06)}
+  .dk-item:active svg{transform:scale(.9)}
+  .dk-item::before,.dk-item[aria-current="page"]::after{display:none}
+  .dk-tip{display:block;position:static;transform:none;opacity:1;background:none;padding:0;border-radius:0;
+    font:700 0/1 var(--f-type);color:var(--ink-2);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+  .dk-tip::after{display:none}
+  .dk-tip{order:2}
+  .dk-tip::before{font-size:9.5px;line-height:1.1}
+  [data-dock="work"] .dk-tip::before{content:"Home"}
+  [data-dock="cases"] .dk-tip::before{content:"Work"}
+  [data-dock="about"] .dk-tip::before{content:"Profile"}
+  [data-dock="process"] .dk-tip::before{content:"Process"}
+  [data-dock="linkedin"] .dk-tip::before{content:"LinkedIn"}
+  [data-dock="contact"] .dk-tip::before{content:"Contact"}
+  .dk-item[aria-current="page"] .dk-tip{color:var(--red)}
+  .dk-item[aria-current="page"] svg{transform:translateY(-1px)}
+  .dk-sep{display:none}
+  /* scrolling down: the bar slides away instead of shrinking to dots */
+  .dock.mini{height:auto;padding:8px 4px 7px;gap:0;border-radius:14px;align-items:stretch;transform:translateY(calc(100% + 24px + env(safe-area-inset-bottom,0px)))}
+  .dock.mini .dk-item{width:auto!important;height:auto!important}
+  .dock.mini .dk-item svg{opacity:1}
+  .dock.mini .dk-tip{display:block}
+  footer{padding-bottom:calc(26px + 92px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:340px){.dock{left:6px;right:6px}.dk-tip::before{font-size:8.5px;letter-spacing:.02em}}
 </style>
 
 </head>
