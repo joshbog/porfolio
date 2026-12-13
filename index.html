@@ -407,6 +407,38 @@ main,.mast,footer{overflow-x:clip}
   .patch.t2::after{right:-6px}
   .patch,.tear{--tilt:0deg!important}
 }
+
+/* ---- generous vertical rhythm between rows ---- */
+:root{--gap-row:clamp(72px,10vw,136px);--gap-in:clamp(40px,5vw,72px)}
+.front>*{padding-block:28px var(--gap-in)}
+.sechead{margin-top:var(--gap-row);margin-bottom:12px}
+.stories>a{padding-top:40px;padding-bottom:var(--gap-in)}
+.stories>a.house{padding-top:40px}
+.strip{margin-top:var(--gap-row)}
+.letters article{padding-top:40px;padding-bottom:var(--gap-in)}
+.desk{margin-top:var(--gap-row)}
+.desk>div{padding-block:40px var(--gap-in)}
+footer{margin-top:var(--gap-row)}
+main{padding-bottom:0}
+.art-head{padding-bottom:40px}
+.facts{margin-top:48px}
+.art-hero{margin:var(--gap-in) auto 0}
+.art-body{gap:var(--gap-row);padding-block:var(--gap-row) 0}
+.blk .figs{gap:56px;padding-top:32px}
+.next{margin-top:var(--gap-row)}
+.feature-head{padding-bottom:48px}
+.feature-head+div{margin-block:var(--gap-in) var(--gap-row)!important}
+.steps>div{padding-top:40px;padding-bottom:var(--gap-in)}
+.profile{padding-block:var(--gap-in)}
+.skills{margin-top:48px}
+.contact{gap:56px;padding-block:var(--gap-in)}
+.cgrid div{padding-block:28px}
+@media (max-width:900px){.stories>a{padding-top:40px!important;padding-bottom:var(--gap-in)!important}}
+@media (max-width:600px){
+  .stories>a:nth-child(n){padding:40px 0 var(--gap-in)!important}
+  .letters article{padding:40px 0 var(--gap-in)!important}
+  .steps div{padding:40px 0 var(--gap-in)!important}
+}
 </style>
 
 </head>
