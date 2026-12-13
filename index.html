@@ -1161,7 +1161,7 @@ function drawMap(){
   out.push(`<g fill="none" stroke="${INK(.075)}" stroke-width="1">${g}</g><g fill="${INK(.3)}">${lab}</g>`);
 
   /* compass roses with portolan rhumb lines */
-  const roses = [[small?W-34:W-82, small?H*.22:122, small?22:44, -8], [small?W*.2:W*.1, H*.57, small?22:46, 12]];
+  const roses = []; /* compass roses removed */
   let rh = "";
   roses.forEach(([cx,cy]) => { const L = Math.hypot(W,H);
     for(let k=0;k<32;k++){ const a=k*Math.PI/16; rh += `<path d="${line(cx,cy,cx+Math.cos(a)*L,cy+Math.sin(a)*L,.6,90)}" stroke="${k%4===0?RED(.07):INK(k%2?.035:.05)}"/>`; } });
