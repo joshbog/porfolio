@@ -357,6 +357,18 @@ footer a:hover{color:var(--red)}
 @keyframes settle{from{opacity:.001;transform:translateY(10px) rotate(-.3deg)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.leaf{display:none}}
 
+/* ---- scroll reveal: each row rises onto the page ---- */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .75s cubic-bezier(.2,.7,.2,1) var(--rd,0ms),transform .85s cubic-bezier(.2,.7,.2,1) var(--rd,0ms)}
+.rv.in{opacity:1;transform:none}
+.rv .tear,.rv .patch{transition:transform 1s cubic-bezier(.2,.8,.2,1) calc(var(--rd,0ms) + 120ms)}
+.rv:not(.in) .tear,.rv:not(.in) .patch{transform:rotate(calc(var(--tilt,0deg) * 3 + 2.5deg)) translateY(14px) scale(.97)}
+.sechead.rv::before,.sechead.rv::after{transition:transform .9s cubic-bezier(.2,.7,.2,1) calc(var(--rd,0ms) + 150ms)}
+.sechead.rv::before{transform-origin:right center}
+.sechead.rv::after{transform-origin:left center}
+.sechead.rv:not(.in)::before,.sechead.rv:not(.in)::after{transform:scaleX(0)}
+.blk.rv>h2{transition:border-color .6s ease calc(var(--rd,0ms) + 200ms)}
+.blk.rv:not(.in)>h2{border-top-color:transparent}
+
 /* ---- phone fixes ---- */
 .mono{font-family:var(--f-type);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--red);font-weight:700}
 .mast h1{font-size:clamp(34px,10.5vw,124px)}
@@ -948,6 +960,29 @@ function renderResults(){
        <div class="lift">${lift}</div></div>`;}).join("")+`</div>`;
 }
 
+/* ---------- Scroll reveal ---------- */
+const ROWS = ".front,.sechead,.stories>a,.strip,.letters>article,.desk>div,.art-head,.facts,.art-hero,.blk,.next,.feature-head,.feature-head+div,.steps>div,.profile>div,.skills,.contact>*,.cgrid>div";
+let pending = [];
+function checkReveal(){
+  if (!pending.length) return;
+  const line = innerHeight * 0.9, batch = [];
+  pending = pending.filter(el => { if (el.getBoundingClientRect().top < line){ batch.push(el); return false; } return true; });
+  batch.sort((a,b)=>a.getBoundingClientRect().top-b.getBoundingClientRect().top || a.getBoundingClientRect().left-b.getBoundingClientRect().left)
+       .forEach((el,i)=>{ el.style.setProperty("--rd", Math.min(i,5)*110+"ms"); el.classList.add("in"); });
+}
+function revealRows(){
+  pending = [];
+  if (reduce || !("getBoundingClientRect" in Element.prototype)) return;
+  const fold = innerHeight;
+  app.querySelectorAll(ROWS).forEach(el => {
+    if (el.getBoundingClientRect().top > fold * 0.92){ el.classList.add("rv"); pending.push(el); }
+  });
+}
+let revealTick = 0;
+const onScrollReveal = () => { if (!revealTick) revealTick = requestAnimationFrame(()=>{ revealTick = 0; checkReveal(); }); };
+addEventListener("scroll", onScrollReveal, {passive:true});
+addEventListener("resize", onScrollReveal);
+
 /* ---------- Router + page turn ---------- */
 const app = document.getElementById("app");
 const nav = document.querySelector(".navbar");
@@ -992,6 +1027,7 @@ function route(){
     document.querySelectorAll("[data-nav]").forEach(a=>{ if(a.dataset.nav===navId) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
     document.title = title;
     renderResults();
+    revealRows();
     const btn = document.getElementById("copy");
     if (btn) btn.addEventListener("click", ()=>{
       const toast = document.getElementById("toast");
