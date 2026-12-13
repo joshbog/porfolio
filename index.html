@@ -531,11 +531,9 @@ body{position:relative}
 
 /* ---- roomier vertical rhythm (round 2) ---- */
 :root{--gap-row:clamp(104px,13vw,184px);--gap-in:clamp(56px,7vw,104px)}
-.lead a.story{gap:26px}
-.lead h2{margin-block:6px 4px}
-.lead .byline{margin-top:6px}
-.lead-body{margin-top:22px;gap:48px}
-.lead-body>div{gap:26px!important}
+.lead a.story{gap:14px}
+.lead-body{margin-top:14px;gap:40px}
+.lead-body>div{gap:18px!important}
 .stories>a{gap:22px}
 .stories>a .more{margin-top:14px}
 .stories>a:nth-child(n+4){padding-top:64px}
@@ -1172,11 +1170,11 @@ function drawMap(){
   /* contour rings, like hills on a survey map */
   let c = "";
   for(let h=0; h<(small?2:4); h++){
-    const cx = 60 + R()*(W-120), cy = 400 + R()*(H-800), base = 40 + R()*60, rings = 4 + (R()*3|0), ph = R()*6.3;
+    const side = h%2 ? 1 : -1, cx = side>0 ? W - R()*W*.08 : R()*W*.08, cy = 500 + R()*(H-1000), base = 40 + R()*50, rings = 4 + (R()*3|0), ph = R()*6.3;
     for(let i=0;i<rings;i++){ const r = base*(1+i*.42), pts=[];
       for(let t=0;t<=64;t++){ const a=t/64*Math.PI*2; const rr = r*(1 + .16*Math.sin(a*3+ph+i*.3) + .07*Math.sin(a*5+ph*2)); pts.push([cx+Math.cos(a)*rr*1.35, cy+Math.sin(a)*rr]); }
-      c += `<path d="${P(pts)}Z" stroke="${i===rings-1?RED(.09):INK(.075)}"/>`; }
-    c += `<text x="${(cx+4).toFixed(0)}" y="${(cy+3).toFixed(0)}" font-size="9" fill="${INK(.32)}" stroke="none">▲ ${400+(R()*1800|0)}</text>`;
+      c += `<path d="${P(pts)}Z" stroke="${i===rings-1?RED(.05):INK(.04)}"/>`; }
+    c += `<text x="${(side>0?cx-6:cx+6).toFixed(0)}" y="${(cy+3).toFixed(0)}" ${side>0?'text-anchor="end"':""} font-size="9" fill="${INK(.26)}" stroke="none">▲ ${400+(R()*1800|0)}</text>`;
   }
   out.push(`<g fill="none" stroke-width=".9">${c}</g>`);
 
