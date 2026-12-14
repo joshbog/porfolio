@@ -170,16 +170,12 @@ a:hover .patch{transform:rotate(0deg) scale(1.01)}
 @media (max-width:600px){.stories{grid-template-columns:1fr}.stories>a{padding:20px 0!important;border-right:0!important}.stories>a+a{border-top:1px solid var(--hair)}}
 
 
-/* 5 stories: three across, then two wider */
+/* stories: rows of three */
 @media (min-width:901px){
-  .stories{grid-template-columns:repeat(6,minmax(0,1fr))}
-  .stories>a{grid-column:span 2}
-  .stories>a:nth-child(n+4){grid-column:span 3}
-  .stories>a:nth-child(3n),.stories>a:nth-child(3n+1){padding-left:22px;padding-right:22px}
-  .stories>a:nth-child(1),.stories>a:nth-child(4){padding-left:0}
-  .stories>a:nth-child(3),.stories>a:nth-child(5){padding-right:0;border-right:0}
-  .stories>a:nth-child(4){border-right:1px solid var(--hair)}
-  .stories>a:nth-child(n+4) .cut .frame{aspect-ratio:16/8}
+  .stories{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stories>a{padding-left:22px;padding-right:22px;border-right:1px solid var(--hair)}
+  .stories>a:nth-child(3n+1){padding-left:0}
+  .stories>a:nth-child(3n){padding-right:0;border-right:0}
 }
 .strip{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) auto;align-items:center;gap:20px 36px;text-decoration:none;
   border:3px double var(--ink);background:var(--sheet);padding:22px 28px;margin-top:28px}
@@ -529,6 +525,46 @@ body{position:relative}
 #coords svg{width:14px;height:14px;flex:none}
 @media (max-width:1100px){#coords{display:none}}
 
+/* ---- case-study extras: ledgers, trees, code, swatches, stations ---- */
+.figs.three{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:40px 22px}
+@media (max-width:700px){.figs.three{grid-template-columns:1fr}}
+.ledger-wrap{overflow-x:auto;border-top:2px solid var(--ink);border-bottom:2px solid var(--ink)}
+.ledger{width:100%;border-collapse:collapse;font-size:15.5px;min-width:420px}
+.ledger th{font-family:var(--f-type);font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--red);text-align:left;font-weight:700;padding:10px 12px 8px 0;border-bottom:1px solid var(--ink)}
+.ledger td{padding:10px 12px 10px 0;border-bottom:1px solid var(--hair);vertical-align:top}
+.ledger tr:last-child td{border-bottom:0}
+.ledger td:first-child{font-family:var(--f-head);font-weight:700}
+.ledger.q{table-layout:fixed}
+.ledger .quad td{font-weight:400;font-family:var(--f-body)}
+.aud.two2{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:26px 32px}
+.aud.two2 div{padding:14px 0 0!important;border-left:0!important;border-top:1px solid var(--hair)}
+@media (max-width:700px){.aud.two2{grid-template-columns:1fr!important}}
+.ledger .quad b{display:block;font-family:var(--f-head);font-size:17px}
+.ledger .quad span{font-family:var(--f-type);font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.tree{font-size:15.5px;border-left:2px solid var(--ink);padding-left:16px;display:grid;gap:10px}
+.tree h4{margin:0;font-family:var(--f-type);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--red)}
+.tree ul{margin:2px 0 0;padding-left:0;list-style:none;display:grid;gap:3px}
+.tree ul ul{padding-left:18px;border-left:1px dotted var(--hair);margin-left:4px}
+.tree li::before{display:none}
+.tree li{padding-left:0}
+.tree .n{font-family:var(--f-type);font-size:11px;color:var(--muted);margin-left:6px}
+.codebox{margin:0;background:var(--sheet);border:1px solid var(--ink);padding:14px 16px;overflow-x:auto;font:13px/1.55 var(--f-type);color:var(--ink-2);white-space:pre}
+.codebox .c{color:var(--muted)}
+.stations{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:1px solid var(--ink);background:var(--sheet)}
+.stations li{padding:14px 14px 16px!important;border-right:1px solid var(--hair);border-bottom:1px solid var(--hair);display:grid;gap:4px;align-content:start}
+.stations li::before{display:none}
+.stations b{font-family:var(--f-mast);font-weight:400;font-size:30px;line-height:.9;color:var(--red)}
+.stations strong{font-family:var(--f-head);font-size:18px}
+.stations span{font-size:14.5px;color:var(--ink-2)}
+.quote{border-left:3px solid var(--red);padding:4px 0 4px 16px;display:grid;gap:4px}
+.quote p{font-family:var(--f-head);font-style:italic;font-size:20px;line-height:1.35}
+.quote span{font-size:14.5px;color:var(--muted)}
+.swatches{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.swatches div{border:1px solid var(--ink);background:var(--sheet)}
+.swatches i{display:block;height:46px;border-bottom:1px solid var(--ink)}
+.swatches b{display:block;font-family:var(--f-head);font-size:16px;padding:7px 9px 0}
+.swatches span{display:block;font-family:var(--f-type);font-size:11.5px;color:var(--muted);padding:0 9px 8px}
+
 /* ---- home: a simple navigational front page ---- */
 .ix-intro{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;padding-block:clamp(40px,6vw,72px) 22px;border-bottom:4px solid var(--ink)}
 .ix-intro p{font-family:var(--f-head);font-style:italic;font-size:clamp(20px,2.4vw,28px);color:var(--ink-2);max-width:40ch}
@@ -643,7 +679,95 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 
 /* ---------- Case studies ---------- */
 const PROJECTS = [
-  { id:"cro", headline:"UX Academy page sends application visits up 205%", title:"Designlab UX Academy: conversion rate optimisation", short:"Designlab CRO",
+  { id:"enmero", headline:"A care team's spreadsheet becomes a 32-guide manual",
+    title:"Enmero Help Centre", short:"Enmero Help Centre",
+    year:"2026", client:"Enmero", role:"Content design, IA & build", industry:"Health & social care",
+    tags:["Content design","Information architecture","AI-assisted build"],
+    cover:"enmero-hc-home.webp",
+    stats:[["7/7","Modules covered"],["32","Guide pages"],["211","Anonymised screenshots"]],
+    summary:"A self-serve manual for every module of a care management system: 32 guides and 211 anonymised screenshots, built in a working loop with Claude.",
+    lede:"A step-by-step manual for every module of Enmero, a care management system. Built from real screenshots in a working loop with Claude, anonymised throughout, and shipped as one dependency-free page.",
+    meta:[["Built with","Claude (Cowork, Artifacts, Projects)"],["Stack","One HTML file, no build step"],["Releases","65 published versions"]],
+    sections:[
+      {h:"The problem", p:[
+        "Enmero started inside Passion Tree Care Services, out of frustration with “the tracker”, an Excel file only one person really kept. Enmero gave everyone one live record per service user across Home to Assess, Reablement and On Going Care.",
+        "The app is invite-only and covers referrals, packages of care, assessments, hours, KPIs, daily reports and invoicing. Its flows have stages, credential checks and rules that aren't obvious from the screen, such as one active Reablement package per person, or four different ways to add someone.",
+        "New staff learned by sitting beside someone. The brief: a self-serve manual that matches the app exactly, protects every real person in it, and is easy to keep current."]},
+      {h:"Who did what", html:`<div class="aud two2"><div><span class="type">Me</span><h4>Product expert and editor</h4><p>Captured each flow as ordered screenshots, explained the business rules, made the IA and naming decisions, and reviewed every release.</p></div><div><span class="type">Claude</span><h4>Writer, image editor, developer</h4><p>Read the flows back and asked questions, anonymised every screenshot, wrote and wired each guide, then tested and published.</p></div></div>`},
+      {h:"Process", p:["Every guide went through the same seven stations. I held the knowledge and the decisions; Claude did the production work in a cloud workspace and kept a shared project-notes doc as memory between sessions."],
+        html:`<ol class="stations">
+          <li><b>1</b><strong>Capture</strong><span>Screenshots in order, each with a one-line label</span></li>
+          <li><b>2</b><strong>Read back</strong><span>Flow restated step by step, gaps listed</span></li>
+          <li><b>3</b><strong>Clarify</strong><span>Multiple-choice questions where the order was ambiguous</span></li>
+          <li><b>4</b><strong>Anonymise</strong><span>OCR, redraw in the app's font, blur places</span></li>
+          <li><b>5</b><strong>Write and wire</strong><span>Steps, tables, FAQ; links, counts, search</span></li>
+          <li><b>6</b><strong>Test and publish</strong><span>Headless browser at 1300 and 390px</span></li>
+          <li><b>7</b><strong>Remember</strong><span>Decisions saved to the project notes</span></li></ol>
+          <p>Then the loop closes: I reviewed the live page and sent short corrections, which Claude applied across every page in one pass.</p>
+          <div class="quote"><p>“Do not create anything until I tell you.”</p><span>My standing rule for sensitive flows: summarise first, build on the go-ahead.</span></div>
+          <div class="quote"><p>“OGC means On Going Care. Update it everywhere.”</p><span>A typical correction, applied to five guides, search and the project notes in one pass.</span></div>`},
+      {h:"Information architecture", p:["Modules mirror Enmero's left-hand menu, so staff recognise the map. An Everyday tasks layer sits on top for the jobs people actually search for. Service Users runs five levels deep, as the package screens do in the app."],
+        html:`<div class="tree">
+          <div><h4>Start here</h4><ul><li>Onboarding</li><li>Logging in and account<ul><li>Logging in</li><li>Resetting your password</li></ul></li><li>Getting around Enmero</li></ul></div>
+          <div><h4>Everyday tasks, A–Z</h4><ul><li>Add a progression review report</li><li>Add a service user (hub)</li><li>Change a service user's assessor</li><li>End Package of Care / Failed start</li><li>Find an assessor's contact details</li><li>Searching in Enmero</li><li>Set the date adult optimised</li><li>Switch between services</li><li>Update the On Going Care status</li></ul></div>
+          <div><h4>Enmero modules</h4><ul><li>Referral Manager<span class="n">3</span></li><li>Service Insight<span class="n">1</span></li><li>Service Users<span class="n">16</span><ul><li>Table, notes, add record, export</li><li>Service user profile<span class="n">12</span><ul><li>Overview, settings, package note</li><li>Service Package<span class="n">9</span><ul><li>Care plan, notes, Assessment Overview, Referral Details, Weekly Hours, End of Service</li></ul></li><li>Package list and statuses<span class="n">3</span></li></ul></li></ul></li><li>KPI Summary, Dailies and Logs, Invoice Summary, Check Postcode<span class="n">1 each</span></li></ul></div>
+        </div><p class="small">Numbers are guide counts. Task cards deep-link into a guide section, so each set of steps lives in one place.</p>`},
+      {h:"Four ways to add a person", p:["Enmero has four separate entry points, and picking the wrong one creates duplicate or misfiled records. The “Add a service user” hub turns the choice into two questions: are they new to Enmero, and is the care current or past?"],
+        html:`<div class="ledger-wrap"><table class="ledger q"><thead><tr><th style="width:26%"></th><th>Current or upcoming care</th><th>Past care</th></tr></thead><tbody class="quad">
+          <tr><td><b>New to Enmero</b></td><td><b>Add referral flow</b><span>Referral Manager</span></td><td><b>Add service user record</b><span>Service Users</span></td></tr>
+          <tr><td><b>Already in Enmero</b></td><td><b>Add service package</b><span>Service Package</span></td><td><b>Add package record</b><span>Service Package</span></td></tr></tbody></table></div>`},
+      {h:"The product", p:["Every guide has the same shape: breadcrumbs, a sections sidebar, numbered stages with screenshots, then troubleshooting and FAQ. Search matches staff language as well as app language."],
+        figsTwo:true, figs:[
+          ["enmero-hc-guide.webp","A level-five guide: the breadcrumb runs all the way from Help Centre to End of Service Summary"],
+          ["enmero-hc-search.webp","Search with synonyms: typing “end poc” finds the END CARE steps and the FAQ that explains the term"],
+          ["enmero-hc-addsu.webp","The four-routes hub starts with a check that prevents duplicates: search by NHS or Mosaic number first"],
+          ["enmero-hc-deeplink.webp","A task card deep-links straight to the On Going Care section of Assessment Overview"]]},
+      {h:"On a phone", figsThree:true, figs:[["enmero-m-home.webp","Home"],["enmero-m-step.webp","Steps and a term note"],["enmero-m-tasks.webp","Everyday tasks, A–Z"]]},
+      {h:"Design system", p:["Borrowed from the app, so a guide looks like what it explains: the same font, palette and button treatment as Enmero. On-screen labels are quoted exactly, even American spellings like “Utilized”."],
+        html:`<div class="swatches">
+          <div><i style="background:#F9F2E9"></i><b>Cream</b><span>#F9F2E9 ground</span></div>
+          <div><i style="background:#000"></i><b>Ink</b><span>#000 text, outlines</span></div>
+          <div><i style="background:#5D51E1"></i><b>Purple</b><span>#5D51E1 accent</span></div>
+          <div><i style="background:#29216C"></i><b>Navy</b><span>Doodles</span></div>
+          <div><i style="background:#EDCA61"></i><b>Yellow</b><span>Labels, doodles</span></div>
+          <div><i style="background:#EDE4D6"></i><b>Beige</b><span>#EDE4D6 buttons</span></div></div>
+          <p>Type is Onest, embedded in the page as a base64 font so it needs no network. One light theme, matching the app.</p>`},
+      {h:"Privacy", p:["Enmero holds health and social care data, so no real person, place or account appears anywhere. Every one of the 211 screenshots was edited before publishing; the originals aren't shown here for the same reason."],
+        figsTwo:true, figs:[["enmero-anon-personal.webp","Add service user record, stage 1: name and date of birth replaced"],["enmero-anon-address.webp","Stage 2: example address, town and district"]],
+        html:`<div class="ledger-wrap"><table class="ledger"><thead><tr><th>Real detail</th><th>Replaced with</th></tr></thead><tbody>
+          <tr><td>Names</td><td>“Jane Example”, redrawn in Onest at the field's weight</td></tr>
+          <tr><td>Date of birth</td><td>1 January 1945</td></tr>
+          <tr><td>Address and postcode</td><td>Flat 1, 1 Example Street, AB1 2CD</td></tr>
+          <tr><td>Assessor and staff</td><td>Assessor A, Staff member; top bar with name and photo cropped off</td></tr>
+          <tr><td>Email addresses</td><td>you@, assessor@, manager@example.com</td></tr>
+          <tr><td>Referral request IDs</td><td>0000000000</td></tr>
+          <tr><td>Towns and districts</td><td>Blurred in images, never named in text</td></tr></tbody></table></div>
+          <ol class="stations"><li><b>1</b><strong>Locate</strong><span>Tesseract OCR at 1× and 2× to catch small text</span></li><li><b>2</b><strong>Replace</strong><span>Onest pulled from the page with fontTools, drawn at matching weight with Pillow</span></li><li><b>3</b><strong>Blur</strong><span>Place names pixelated, then Gaussian-blurred</span></li><li><b>4</b><strong>Check by eye</strong><span>OCR missed some names and initials; fixed by hand</span></li></ol>`},
+      {h:"Repo and code", p:["One HTML file and a folder of images, no build step. It opens by double-clicking, edits live in VS Code with Live Preview, and deploys to any static host including GitHub Pages."],
+        html:`<pre class="codebox">enmero-help-centre/
+├── index.html      <span class="c"># styles, all 39 views, script</span>
+├── img/            <span class="c"># 211 anonymised WebP screenshots</span>
+├── README.md       <span class="c"># open, edit, publish</span>
+└── .nojekyll       <span class="c"># serve files as-is on Pages</span></pre>
+<pre class="codebox"><span class="c">// Search synonyms: staff words find app words</span>
+var SYN = {'poc':'end care', '2fa':'two-factor',
+  'forgot':'reset', 'h2a':'home to assess', …};</pre>
+<div class="ledger-wrap"><table class="ledger"><thead><tr><th>Tool</th><th>Role in the build</th></tr></thead><tbody>
+  <tr><td>Claude (Cowork)</td><td>Read screenshots, wrote guides, ran the image pipeline and tests in a cloud workspace</td></tr>
+  <tr><td>Claude Artifacts</td><td>Hosted the live page at one stable link across 65 versions</td></tr>
+  <tr><td>Claude Projects</td><td>Project notes as shared memory: IA, definitions, privacy rules, open questions</td></tr>
+  <tr><td>Pillow, pytesseract, fontTools</td><td>Crop, OCR, redraw text in Onest, export WebP at 1400px</td></tr>
+  <tr><td>Playwright</td><td>Each release checked for script errors, broken images and sideways scroll</td></tr>
+  <tr><td>VS Code, GitHub</td><td>Local editing with instant preview; version control and hosting</td></tr></tbody></table></div>`},
+      {h:"Outcomes", html:`<div class="stats"><div><b>32</b><span>guide pages: 4 start here, 4 everyday, 24 module guides</span></div><div><b>9</b><span>everyday task shortcuts, A–Z</span></div><div><b>5</b><span>levels at the deepest point</span></div><div><b>0</b><span>dependencies, servers or build steps</span></div></div>`},
+      {h:"What I'd take forward", html:`<div class="aud two2">
+          <div><h4>Ordered screenshots beat specs</h4><p>A labelled batch per flow was enough to reconstruct every screen, field and message.</p></div>
+          <div><h4>Read back before building</h4><p>A plain-English summary first caught wrong assumptions before they reached the page.</p></div>
+          <div><h4>Ask only where order matters</h4><p>Multiple-choice questions settled credential and approval flows in one reply.</p></div>
+          <div><h4>Give AI a memory</h4><p>The project-notes doc carried decisions across sessions, so nothing was re-explained.</p></div></div>`},
+      {h:"Still open", list:["Forgot Password, two-factor and logout screens","MDT meetings and Account Setup","Dailies Setup and export options","Add Extra Invoiced Hours form","Confirm “underblock” and the six-week end date","Host at help.enmero.com"]}
+    ]},
+  { id:"cro", stats:[["+205%","Application page visits"],["+47%","Enrolment starts"],["+49%","Calls booked"]], headline:"UX Academy page sends application visits up 205%", title:"Designlab UX Academy: conversion rate optimisation", short:"Designlab CRO",
     year:"2022", client:"Designlab", role:"Growth designer", industry:"Edtech",
     tags:["A/B testing","CRO","Landing page"], cover:"AB.webp",
     summary:"Restructuring the UX Academy page. In A/B testing, visits to the application page rose 205% and enrolment starts rose 47%.",
@@ -954,7 +1078,7 @@ function viewWork(){
     <a class="ix" href="#projects">
       <span class="num" aria-hidden="true">I</span>
       <div class="txt"><span class="kicker">Section I</span><h2>My projects</h2>
-        <p>${PROJECTS.length} case studies in fintech, banking, edtech and e-commerce, ${Math.min(...years)}–${Math.max(...years)}.</p>
+        <p>${PROJECTS.length} case studies in fintech, banking, health, edtech and e-commerce, ${Math.min(...years)}–${Math.max(...years)}.</p>
         <ul>${PROJECTS.map(p=>`<li><span>${esc(p.short)}</span><span>${esc(p.year)}</span></li>`).join("")}</ul></div>
       <span class="more">Open projects <span aria-hidden="true">→</span></span>
     </a>
@@ -1007,7 +1131,7 @@ function viewProjects(){
           ${cutting(lead.cover, lead.short)}
           <div style="display:grid;gap:12px">
             <div class="cols" style="column-count:1"><p class="drop">${esc(lead.lede)}</p></div>
-            <div class="figures"><div><b>+205%</b><span>Application page visits</span></div><div><b>+47%</b><span>Enrolment starts</span></div><div><b>+49%</b><span>Calls booked</span></div></div>
+            ${(lead.stats||[]).length?`<div class="figures">${lead.stats.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div>`:""}
             <span class="more">Read the full story <span aria-hidden="true">→</span></span>
           </div>
         </div>
@@ -1050,7 +1174,7 @@ function viewCase(p){
   const facts = [["Client",p.client],["Role",p.role],["Year",p.year],["Industry",p.industry],...(p.meta||[])].filter(m=>m[1]);
   let n = 0;
   const secs = p.sections.map((s,si)=>{
-    const figs = s.figs ? `<div class="figs ${s.figsTwo?"two":""}">${s.figs.map(f=>patch(f[0], f[1], {num:++n, cls:f[2]||"", max:.6})).join("")}</div>` : "";
+    const figs = s.figs ? `<div class="figs ${s.figsTwo?"two":""}${s.figsThree?"three":""}">${s.figs.map(f=>patch(f[0], f[1], {num:++n, cls:f[2]||"", max:.6})).join("")}</div>` : "";
     const ps = (s.p||[]).map((x,pi)=>`<p class="${si===0&&pi===0?"drop":""}">${esc(x)}</p>`).join("");
     return `<div class="blk"><h2>${esc(s.h)}</h2><div class="txt">
       ${ps}
@@ -1231,7 +1355,7 @@ function drawMap(){
   const out = [];
   /* keep routes and contours out from behind text */
   const mTop = mapEl.getBoundingClientRect().top;
-  const TEXT = ".ix .txt,.ix .more,.ix-intro p,.wh-row,.kicker,.lead h2,.deck,.byline,.lead .cols,.figures,.art-head h1,.feature-head h1,.stories h3,.stories p,.strip,.letters h3,.letters p,.desk .cols,.desk h2,.blk>h2,.blk .txt p,.blk .txt li,.callout,.pills,.facts,.steps h3,.steps p,.profile .cols,.cgrid p,.next h3";
+  const TEXT = ".ledger-wrap,.tree,.codebox,.stations,.quote,.swatches,.ix .txt,.ix .more,.ix-intro p,.wh-row,.kicker,.lead h2,.deck,.byline,.lead .cols,.figures,.art-head h1,.feature-head h1,.stories h3,.stories p,.strip,.letters h3,.letters p,.desk .cols,.desk h2,.blk>h2,.blk .txt p,.blk .txt li,.callout,.pills,.facts,.steps h3,.steps p,.profile .cols,.cgrid p,.next h3";
   let holes = "";
   document.querySelectorAll(TEXT).forEach(el => { const r = el.getBoundingClientRect(); if(!r.width || !r.height) return;
     holes += `<rect x="${(r.left-14).toFixed(0)}" y="${(r.top-mTop-12).toFixed(0)}" width="${(r.width+28).toFixed(0)}" height="${(r.height+24).toFixed(0)}" rx="10" fill="#000"/>`; });
