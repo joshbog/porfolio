@@ -100,7 +100,7 @@ a:hover .tear{transform:rotate(0deg) scale(1.01)}
 a:hover .patch{transform:rotate(0deg) scale(1.01)}
 
 /* ---- front page ---- */
-.front{display:grid;grid-template-columns:minmax(0,1fr);gap:0;border-bottom:1px solid var(--ink)}
+.front{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
 .front>*{padding-block:22px 28px}
 .front .lead{padding-right:0}
 .front aside{padding-left:28px}
@@ -1381,7 +1381,7 @@ function viewProjects(){
     <div class="lead">
       <a class="story" href="#${lead.id}">
         <span class="kicker">Lead story · ${esc(lead.industry)}</span>
-        <h2>${esc(lead.headline)}</h2>
+        <h2>${esc(lead.title)}</h2>
         <p class="deck">${esc(lead.summary)}</p>
         <div class="byline">By Joshua Nwabogor · ${esc(lead.role)} · ${esc(lead.client)}, ${esc(lead.year)}</div>
         <div class="lead-body">
@@ -1401,7 +1401,7 @@ function viewProjects(){
     <a href="#${p.id}">
       <span class="kicker">${esc(p.industry)} · ${esc(p.client)}</span>
       ${cutting(p.cover, p.short)}
-      <h3>${esc(p.headline)}</h3>
+      <h3>${esc(p.title)}</h3>
       <p>${esc(p.summary)}</p>
       <span class="more">Read case study <span aria-hidden="true">→</span></span>
     </a>`).join("")}
@@ -1449,7 +1449,7 @@ function viewCase(p){
   </div></div>
   <header class="art-head">
     <span class="kicker">Page ${i+2} · ${esc(p.short)}</span>
-    <h1>${esc(p.headline)}</h1>
+    <h1>${esc(p.title)}</h1>
     <p class="deck">${esc(p.lede)}</p>
     <div class="byline">By Joshua Nwabogor · ${esc(p.role)} · ${meta(p)}</div>
   </header>
@@ -1459,7 +1459,7 @@ function viewCase(p){
     ${secs}
     ${p.locked?`<div class="blk"><h2>Full story</h2><div class="txt"><p class="notice">This project is under NDA. I'm happy to walk through it on a call. <a href="#contact">Get in touch</a>.</p></div></div>`:""}
   </div>
-  <a class="next" href="#${nx.id}"><span class="kicker">Next story · Page ${(i+1)%PROJECTS.length+2}</span><h3>${esc(nx.headline)}</h3><span class="more" style="justify-self:center">Next case study <span aria-hidden="true">→</span></span></a>`;
+  <a class="next" href="#${nx.id}"><span class="kicker">Next story · Page ${(i+1)%PROJECTS.length+2}</span><h3>${esc(nx.title)}</h3><span class="more" style="justify-self:center">Next case study <span aria-hidden="true">→</span></span></a>`;
 }
 
 function viewProcess(){
