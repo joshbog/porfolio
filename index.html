@@ -678,6 +678,37 @@ a.wh-row:hover strong{color:var(--red)}
   .blk .figs{gap:52px}
 }
 
+
+/* ---- case-study header: back, section menu, logo ---- */
+body.case .mast,body.case .navbar{display:none}
+.casebar{position:sticky;top:env(safe-area-inset-top,0px);z-index:12;margin:-28px 0 0;background:var(--paper) var(--noise);border-bottom:3px double var(--ink)}
+.cb-in{max-width:var(--wrap);margin-inline:auto;padding:10px 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:24px}
+.cb-back{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--f-type);font-weight:700;font-size:14.5px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;padding:4px 0}
+.cb-back svg{width:36px;height:36px;flex:none;transition:transform .2s ease}
+.cb-back:hover{color:var(--red)}
+.cb-back:hover svg{transform:translateX(-3px)}
+.cb-nav{overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
+.cb-nav::-webkit-scrollbar{display:none}
+.cb-track{display:flex;gap:4px;width:max-content;margin-inline:auto;padding:0 28px}
+.cb-nav button{all:unset;cursor:pointer;font-family:var(--f-type);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap;padding:8px 10px;border-bottom:2px solid transparent}
+.cb-nav button:hover{color:var(--red)}
+.cb-nav button[aria-current]{color:var(--red);border-bottom-color:var(--red)}
+.cb-nav button:focus-visible,.cb-back:focus-visible,.cb-logo:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+.cb-logo{display:block;line-height:0;border-radius:50%;transition:transform .2s ease}
+.cb-logo img{width:40px;height:40px;display:block}
+.cb-logo:hover{transform:rotate(-8deg)}
+body.case .art-head{padding-top:28px}
+@media (max-width:760px){
+  .cb-in{grid-template-columns:1fr auto;gap:6px 12px;padding-block:8px 0}
+  .cb-back{font-size:13px}
+  .cb-back svg{width:32px;height:32px}
+  .cb-logo img{width:34px;height:34px}
+  .cb-nav{grid-column:1/-1;order:3;border-top:1px solid var(--hair)}
+  .cb-track{margin-inline:0;padding:0 12px}
+  .cb-nav button{padding:10px 8px;font-size:11.5px}
+}
+@media (prefers-reduced-motion:reduce){.cb-back svg,.cb-logo{transition:none}}
+
 /* ---- Enmero search section ---- */
 .dg-k.inv{fill:#FFFCF6}
 .dg-t.sm2{font-size:16px}
@@ -1378,7 +1409,7 @@ function viewCase(p){
   const secs = p.sections.map((s,si)=>{
     const figs = s.figs ? `<div class="figs ${s.figsTwo?"two":""}${s.figsThree?"three":""}">${s.figs.map(f=>patch(f[0], f[1], {num:++n, cls:f[2]||"", max:.6})).join("")}</div>` : "";
     const ps = (s.p||[]).map((x,pi)=>`<p class="${si===0&&pi===0?"drop":""}">${esc(x)}</p>`).join("");
-    return `<div class="blk"><h2>${esc(s.h)}</h2><div class="txt">
+    return `<div class="blk" id="s-${si}"><h2>${esc(s.h)}</h2><div class="txt">
       ${ps}
       ${s.list?`<ul>${s.list.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}
       ${s.callout?`<div class="callout"><b>The brief</b><p>${esc(s.callout)}</p></div>`:""}
@@ -1387,7 +1418,11 @@ function viewCase(p){
     </div>${figs}</div>`;
   }).join("");
   return `
-  <a class="back" href="#projects">← All projects</a>
+  <div class="casebar"><div class="cb-in">
+    <a class="cb-back" href="#projects"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3.2c8.6-.3 14.6 6 14.8 14.6.2 8.4-6.1 15-14.6 15C9.6 32.9 3.3 26.7 3.2 18.2 3.1 9.6 9.4 3.5 18 3.2z" fill="#FFFCF6" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M21.5 11.5 14.5 18l7 6.5M15 18h11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>All projects</span></a>
+    <nav class="cb-nav" aria-label="On this page"><div class="cb-track">${p.sections.map((s,si)=>`<button type="button" data-jump="${si}">${esc(s.h)}</button>`).join("")}</div></nav>
+    <a class="cb-logo" href="#work" aria-label="Joshua Nwabogor, front page"><img src="img/favicon-192.png" alt="" width="40" height="40"></a>
+  </div></div>
   <header class="art-head">
     <span class="kicker">Page ${i+2} · ${esc(p.short)}</span>
     <h1>${esc(p.headline)}</h1>
@@ -1744,6 +1779,8 @@ function route(){
     window.scrollTo({top:0, behavior:"instant"});
     document.querySelectorAll("[data-nav]").forEach(a=>{ if(a.dataset.nav===navId) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
     document.title = title;
+    document.body.classList.toggle("case", !!PROJECTS.find(x=>x.id===id));
+    spy();
     renderResults();
     revealRows();
     updateDock(navId, id);
@@ -1761,6 +1798,26 @@ function route(){
 document.getElementById("today").textContent = new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 addEventListener("scroll", ()=>document.body.classList.toggle("scrolled", nav.getBoundingClientRect().top<=1 && scrollY>40), {passive:true});
 addEventListener("hashchange", route);
+/* case-study sub nav: jump to a section, and keep the current one highlighted */
+function barH(){ const b=document.querySelector(".casebar"); return b ? b.getBoundingClientRect().height : 0; }
+function spy(){
+  const nav=document.querySelector(".cb-nav"); if(!nav) return;
+  const off=barH()+60; let cur=0;
+  document.querySelectorAll(".art-body>.blk[id]").forEach((b,i)=>{ if(b.getBoundingClientRect().top<=off) cur=i; });
+  nav.querySelectorAll("button").forEach((b,i)=>{
+    const on=i===cur; if(on===b.hasAttribute("aria-current")) return;
+    if(on){ b.setAttribute("aria-current","true"); const t=nav.querySelector(".cb-track"); nav.scrollTo({left:b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2, behavior:reduce?"auto":"smooth"}); }
+    else b.removeAttribute("aria-current");
+  });
+}
+addEventListener("scroll", spy, {passive:true});
+document.addEventListener("click", e=>{ const b=e.target.closest("[data-jump]"); if(!b) return;
+  const el=document.getElementById("s-"+b.dataset.jump); if(!el) return;
+  el.querySelectorAll("img[loading=lazy]").forEach(i=>i.loading="eager");
+  const go=(bh)=>scrollTo({top:el.getBoundingClientRect().top+scrollY-barH()-16, behavior:bh});
+  go(reduce?"auto":"smooth");
+  let n=0; const fix=()=>{ const d=el.getBoundingClientRect().top-barH()-16; if(Math.abs(d)>3) go("auto"); if(++n<4) setTimeout(fix,350); };
+  setTimeout(fix, reduce?50:700); });
 document.addEventListener("click", e=>{const b=e.target.closest(".flow .shot, .anat"); if(!b) return; const im=b.querySelector("img"); if(!im) return;
   const z=document.createElement("div"); z.className="zoom"; z.setAttribute("role","dialog"); z.setAttribute("aria-label",im.alt);
   z.innerHTML=`<img src="${im.src}" alt="${im.alt.replace(/"/g,"&quot;")}">`; const close=()=>{z.remove();removeEventListener("keydown",k)}; const k=ev=>{if(ev.key==="Escape")close()};
