@@ -377,7 +377,7 @@ footer a:hover{color:var(--red)}
   .navbar .wrap{grid-template-columns:1fr auto;gap:8px 12px;padding-block:8px 0}
   .navbar .date{grid-column:1;order:0;justify-content:flex-start;font-size:11px}
   .navbar .cta{grid-column:2;order:0;min-height:40px;padding:8px 14px;font-size:12px}
-  .navbar .links{grid-column:1/-1;order:1;display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--hair)}
+  .navbar .links{grid-column:1/-1;order:1;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--hair)}
   .navbar .links a{text-align:center;padding:12px 0 10px;font-size:12px;letter-spacing:.1em;min-height:44px}
   .scrolled .navbar .date{display:flex}
   .scrolled .navbar .mini{font-size:20px}
@@ -529,6 +529,49 @@ body{position:relative}
 #coords svg{width:14px;height:14px;flex:none}
 @media (max-width:1100px){#coords{display:none}}
 
+/* ---- home: a simple navigational front page ---- */
+.ix-intro{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;padding-block:clamp(40px,6vw,72px) 22px;border-bottom:4px solid var(--ink)}
+.ix-intro p{font-family:var(--f-head);font-style:italic;font-size:clamp(20px,2.4vw,28px);color:var(--ink-2);max-width:40ch}
+.ix-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--ink)}
+.ix{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-content:start;text-decoration:none;color:inherit;
+  padding:clamp(32px,4vw,56px) clamp(20px,3vw,40px) clamp(36px,4.5vw,64px);border-bottom:1px solid var(--hair);min-width:0}
+.ix:nth-child(odd){padding-left:0;border-right:1px solid var(--hair)}
+.ix:nth-child(even){padding-right:0}
+.ix:nth-child(n+3){border-bottom:0}
+.ix .num{font-family:var(--f-mast);font-size:clamp(44px,5vw,64px);line-height:.8;color:var(--red);grid-column:2;grid-row:1/3;align-self:start}
+.ix .txt{display:grid;gap:12px;grid-column:1;min-width:0}
+.ix h2{font-size:clamp(34px,4.6vw,60px);line-height:.98}
+.ix p{font-size:17px;color:var(--ink-2);max-width:42ch}
+.ix ul{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:0;max-width:460px}
+.ix li{display:flex;justify-content:space-between;gap:12px;font-size:16px;border-bottom:1px dotted var(--hair);padding:7px 0}
+.ix li span:last-child{font-family:var(--f-type);font-size:12px;color:var(--muted);white-space:nowrap}
+.ix .more{grid-column:1;margin-top:8px}
+.ix .tear,.ix .patch{grid-column:2;grid-row:3/6;width:clamp(120px,14vw,180px);align-self:end}
+a.ix:hover h2{color:var(--red)}
+.ix-social li{padding:0;border:0}
+.ix-social a{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-decoration:none;font-size:clamp(20px,2.2vw,26px);font-family:var(--f-head);border-bottom:1px dotted var(--hair);padding:10px 0;min-height:44px}
+.ix-social a span:last-child{font-family:var(--f-type);font-size:12px;color:var(--muted)}
+.ix-social a:hover{color:var(--red)}
+.ix-social .mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-top:14px}
+.ix-social .addr{font-family:var(--f-type);font-weight:700;font-size:15px;user-select:all;word-break:break-all}
+@media (max-width:820px){
+  .ix-grid{grid-template-columns:1fr}
+  .ix,.ix:nth-child(odd),.ix:nth-child(even){padding-inline:0;border-right:0;border-bottom:1px solid var(--hair)}
+  .ix:last-child{border-bottom:0}
+  .ix .tear,.ix .patch{grid-row:auto;grid-column:1;width:150px;justify-self:start}
+}
+/* work history ledger on the profile page */
+.wh{margin-top:var(--gap-row)}
+.wh-row{display:grid;grid-template-columns:90px minmax(0,1.1fr) minmax(0,1fr) minmax(0,1.4fr);gap:8px 24px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--hair);text-decoration:none;color:inherit}
+.wh-row:first-of-type{border-top:4px solid var(--ink)}
+.wh-row b{font-family:var(--f-head);font-size:26px;color:var(--red);font-variant-numeric:tabular-nums}
+.wh-row strong{font-family:var(--f-head);font-size:21px}
+.wh-row .r{font-family:var(--f-type);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2)}
+.wh-row .pr{font-size:16.5px;color:var(--ink-2)}
+a.wh-row:hover strong{color:var(--red)}
+.wh-note{font-size:14.5px;font-style:italic;color:var(--muted);margin-top:14px}
+@media (max-width:700px){.wh-row{grid-template-columns:64px minmax(0,1fr)}.wh-row .r,.wh-row .pr{grid-column:2}}
+
 /* ---- roomier vertical rhythm (round 2) ---- */
 :root{--gap-row:clamp(104px,13vw,184px);--gap-in:clamp(56px,7vw,104px)}
 .lead a.story{gap:14px}
@@ -565,9 +608,10 @@ body{position:relative}
 <nav class="navbar" aria-label="Main"><div class="wrap">
   <span class="date"><a class="mini" href="#work">Joshua Nwabogor</a><span id="today"></span></span>
   <span class="links">
-    <a href="#work" data-nav="work">Front page</a>
-    <a href="#process" data-nav="process">Process</a>
+    <a href="#work" data-nav="work">Home</a>
+    <a href="#projects" data-nav="projects">Projects</a>
     <a href="#about" data-nav="about">Profile</a>
+    <a href="#process" data-nav="process">Process</a>
   </span>
   <a href="#contact" data-nav="contact" class="cta">Let's talk <span aria-hidden="true">→</span></a>
 </div></nav>
@@ -579,7 +623,7 @@ body{position:relative}
 <nav class="dock" id="dock" aria-label="Quick links">
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="dkInk" x="-25%" y="-25%" width="150%" height="150%"><feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3"/><feDisplacementMap in="SourceGraphic" scale="1.6" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
   <a class="dk-item" data-dock="work" href="#work" aria-label="Front page" style="--dot:#3F382F"><span class="dk-tip">Front page</span><svg viewBox="0 0 60 60" aria-hidden="true"><defs><pattern id="dkh1" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3.6" stroke="#3F382F" stroke-width="1.8"/></pattern></defs><g stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="54" height="54" rx="12" fill="#FFFCF6" stroke="#1B1712" stroke-width="2.2"/><path d="M15 4.2C26 3.4 38 3.6 46 4c6 .4 9.6 3.8 9.9 10.2.5 10 .3 22-.2 32-.4 5.8-4 9.5-10 9.7-11 .5-21 .3-31-.2-6-.4-9.4-4-9.6-9.8C4.6 35 4.7 25 5 14.5 5.4 8 8.8 4.6 15 4.2z" fill="none" stroke="#1B1712" stroke-width="1" opacity=".45"/></g><g filter="url(#dkInk)" stroke="#1B1712" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 30 30 18.5 43 30" fill="none"/><path d="M20.5 27.5V42.5H39.5V27.5" fill="url(#dkh1)"/><path d="M26.5 42.5V34.5H33.5V42.5" fill="#FFFCF6"/><g transform="translate(.9 .7)" opacity=".35" fill="none"><path d="M17 30 30 18.5 43 30" fill="none"/><path d="M20.5 27.5V42.5H39.5V27.5" fill="none"/><path d="M26.5 42.5V34.5H33.5V42.5" fill="none"/></g></g></svg></a>
-  <a class="dk-item" data-dock="cases" href="#cases" aria-label="Case studies" style="--dot:#3E6A9A"><span class="dk-tip">Case studies</span><svg viewBox="0 0 60 60" aria-hidden="true"><defs><pattern id="dkh2" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3.6" stroke="#3E6A9A" stroke-width="1.8"/></pattern></defs><g stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="54" height="54" rx="12" fill="#FFFCF6" stroke="#1B1712" stroke-width="2.2"/><path d="M15 4.2C26 3.4 38 3.6 46 4c6 .4 9.6 3.8 9.9 10.2.5 10 .3 22-.2 32-.4 5.8-4 9.5-10 9.7-11 .5-21 .3-31-.2-6-.4-9.4-4-9.6-9.8C4.6 35 4.7 25 5 14.5 5.4 8 8.8 4.6 15 4.2z" fill="none" stroke="#1B1712" stroke-width="1" opacity=".45"/></g><g filter="url(#dkInk)" stroke="#1B1712" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21.5h10l3 3.5h15.5V41.5H15z" fill="url(#dkh2)"/><path d="M15 27.5h28.5" fill="none"/><g transform="translate(.9 .7)" opacity=".35" fill="none"><path d="M15 21.5h10l3 3.5h15.5V41.5H15z" fill="none"/><path d="M15 27.5h28.5" fill="none"/></g></g></svg></a>
+  <a class="dk-item" data-dock="cases" href="#projects" aria-label="Case studies" style="--dot:#3E6A9A"><span class="dk-tip">Case studies</span><svg viewBox="0 0 60 60" aria-hidden="true"><defs><pattern id="dkh2" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3.6" stroke="#3E6A9A" stroke-width="1.8"/></pattern></defs><g stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="54" height="54" rx="12" fill="#FFFCF6" stroke="#1B1712" stroke-width="2.2"/><path d="M15 4.2C26 3.4 38 3.6 46 4c6 .4 9.6 3.8 9.9 10.2.5 10 .3 22-.2 32-.4 5.8-4 9.5-10 9.7-11 .5-21 .3-31-.2-6-.4-9.4-4-9.6-9.8C4.6 35 4.7 25 5 14.5 5.4 8 8.8 4.6 15 4.2z" fill="none" stroke="#1B1712" stroke-width="1" opacity=".45"/></g><g filter="url(#dkInk)" stroke="#1B1712" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21.5h10l3 3.5h15.5V41.5H15z" fill="url(#dkh2)"/><path d="M15 27.5h28.5" fill="none"/><g transform="translate(.9 .7)" opacity=".35" fill="none"><path d="M15 21.5h10l3 3.5h15.5V41.5H15z" fill="none"/><path d="M15 27.5h28.5" fill="none"/></g></g></svg></a>
   <a class="dk-item" data-dock="about" href="#about" aria-label="Profile" style="--dot:#6B4E8A"><span class="dk-tip">Profile</span><svg viewBox="0 0 60 60" aria-hidden="true"><defs><pattern id="dkh3" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3.6" stroke="#6B4E8A" stroke-width="1.8"/></pattern></defs><g stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="54" height="54" rx="12" fill="#FFFCF6" stroke="#1B1712" stroke-width="2.2"/><path d="M15 4.2C26 3.4 38 3.6 46 4c6 .4 9.6 3.8 9.9 10.2.5 10 .3 22-.2 32-.4 5.8-4 9.5-10 9.7-11 .5-21 .3-31-.2-6-.4-9.4-4-9.6-9.8C4.6 35 4.7 25 5 14.5 5.4 8 8.8 4.6 15 4.2z" fill="none" stroke="#1B1712" stroke-width="1" opacity=".45"/></g><g filter="url(#dkInk)" stroke="#1B1712" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="24.5" r="6.5" fill="url(#dkh3)"/><path d="M17.5 43.5c1.5-7.5 6.5-10.5 12.5-10.5s11 3 12.5 10.5" fill="url(#dkh3)"/><g transform="translate(.9 .7)" opacity=".35" fill="none"><circle cx="30" cy="24.5" r="6.5" fill="none"/><path d="M17.5 43.5c1.5-7.5 6.5-10.5 12.5-10.5s11 3 12.5 10.5" fill="none"/></g></g></svg></a>
   <a class="dk-item" data-dock="process" href="#process" aria-label="Process" style="--dot:#C79A22"><span class="dk-tip">Process</span><svg viewBox="0 0 60 60" aria-hidden="true"><defs><pattern id="dkh4" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3.6" stroke="#C79A22" stroke-width="1.8"/></pattern></defs><g stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="54" height="54" rx="12" fill="#FFFCF6" stroke="#1B1712" stroke-width="2.2"/><path d="M15 4.2C26 3.4 38 3.6 46 4c6 .4 9.6 3.8 9.9 10.2.5 10 .3 22-.2 32-.4 5.8-4 9.5-10 9.7-11 .5-21 .3-31-.2-6-.4-9.4-4-9.6-9.8C4.6 35 4.7 25 5 14.5 5.4 8 8.8 4.6 15 4.2z" fill="none" stroke="#1B1712" stroke-width="1" opacity=".45"/></g><g filter="url(#dkInk)" stroke="#1B1712" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 16.5h26V44H17z" fill="#FFFCF6"/><path d="M17 16.5h26v7H17z" fill="url(#dkh4)"/><path d="M21.5 30h17M21.5 35h17M21.5 40h11" fill="none"/><g transform="translate(.9 .7)" opacity=".35" fill="none"><path d="M17 16.5h26V44H17z" fill="none"/><path d="M17 16.5h26v7H17z" fill="none"/><path d="M21.5 30h17M21.5 35h17M21.5 40h11" fill="none"/></g></g></svg></a>
   <a class="dk-item" data-dock="linkedin" href="https://www.linkedin.com/in/joshuanwabogor/" target="_blank" rel="noopener" aria-label="LinkedIn" style="--dot:#4E7A57"><span class="dk-tip">LinkedIn</span><svg viewBox="0 0 60 60" aria-hidden="true"><defs><pattern id="dkh5" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3.6" stroke="#4E7A57" stroke-width="1.8"/></pattern></defs><g stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="54" height="54" rx="12" fill="#FFFCF6" stroke="#1B1712" stroke-width="2.2"/><path d="M15 4.2C26 3.4 38 3.6 46 4c6 .4 9.6 3.8 9.9 10.2.5 10 .3 22-.2 32-.4 5.8-4 9.5-10 9.7-11 .5-21 .3-31-.2-6-.4-9.4-4-9.6-9.8C4.6 35 4.7 25 5 14.5 5.4 8 8.8 4.6 15 4.2z" fill="none" stroke="#1B1712" stroke-width="1" opacity=".45"/></g><g filter="url(#dkInk)" stroke="#1B1712" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="16.5" y="16.5" width="27" height="27" rx="4" fill="url(#dkh5)"/><path d="M23 28v9.5M23 23.3v.2M28.5 37.5V28M28.5 31.5c0-2.4 1.8-3.8 3.9-3.8s3.6 1.4 3.6 3.8v6" fill="none" stroke-width="2.6"/><g transform="translate(.9 .7)" opacity=".35" fill="none"><rect x="16.5" y="16.5" width="27" height="27" rx="4" fill="none"/><path d="M23 28v9.5M23 23.3v.2M28.5 37.5V28M28.5 31.5c0-2.4 1.8-3.8 3.9-3.8s3.6 1.4 3.6 3.8v6" fill="none" stroke-width="2.6"/></g></g></svg></a>
@@ -897,14 +941,61 @@ function cutting(file, alt, sq){
 const meta = p => [p.client, p.industry, p.year].filter(Boolean).map(esc).join(" · ");
 
 function viewWork(){
-  const [lead, ...rest] = PROJECTS;
   const faac=[["F","Functional","it solves the actual problem, checked with users before it's polished"],["A","Aesthetically pleasing","it appeals to the people it's for, not the design team"],["A","Accessible","it works for everyone, including people the brief forgot"],["C","Converts","it moves the number the business cares about"]];
   const run=`<span class="tk-lead">A good design must be</span>`+faac.map(f=>`<span class="tk-item"><b>${f[0]}</b><strong>${f[1]}</strong> — ${esc(f[2])}</span>`).join("");
+  const years = PROJECTS.map(p=>+p.year).filter(Boolean);
   return `
   <div class="ticker" aria-label="A good design must be: functional, aesthetically pleasing, accessible, and it converts">
     <span class="tk-tag">Editorial</span>
     <div class="tk-window" aria-hidden="true"><div class="tk-track"><div class="tk-run">${run}</div><div class="tk-run">${run}</div></div></div>
   </div>
+  <div class="ix-intro"><p>Product designer and engineer. Four sections in this edition; start wherever you like.</p><span class="kicker">In this edition</span></div>
+  <nav class="ix-grid" aria-label="Sections">
+    <a class="ix" href="#projects">
+      <span class="num" aria-hidden="true">I</span>
+      <div class="txt"><span class="kicker">Section I</span><h2>My projects</h2>
+        <p>${PROJECTS.length} case studies in fintech, banking, edtech and e-commerce, ${Math.min(...years)}–${Math.max(...years)}.</p>
+        <ul>${PROJECTS.map(p=>`<li><span>${esc(p.short)}</span><span>${esc(p.year)}</span></li>`).join("")}</ul></div>
+      <span class="more">Open projects <span aria-hidden="true">→</span></span>
+    </a>
+    <a class="ix" href="#about">
+      <span class="num" aria-hidden="true">II</span>
+      <div class="txt"><span class="kicker">Section II</span><h2>Profile &amp; work history</h2>
+        <p>Who I am, what I do, the teams I've worked with, and what they say about it.</p></div>
+      <span class="more">Read the profile <span aria-hidden="true">→</span></span>
+      ${cutting("Group-2.webp","Joshua Nwabogor", true)}
+    </a>
+    <a class="ix" href="#process">
+      <span class="num" aria-hidden="true">III</span>
+      <div class="txt"><span class="kicker">Section III</span><h2>Process</h2>
+        <p>Four stages from research to handover, and the methods behind every case study.</p></div>
+      <span class="more">See my process <span aria-hidden="true">→</span></span>
+    </a>
+    <div class="ix ix-social">
+      <span class="num" aria-hidden="true">IV</span>
+      <div class="txt"><span class="kicker">Section IV</span><h2>Socials</h2>
+        <ul>
+          <li><a href="https://www.linkedin.com/in/joshuanwabogor/" target="_blank" rel="noopener"><span>LinkedIn</span><span>↗</span></a></li>
+          <li><a href="https://www.behance.net/joshbogs/" target="_blank" rel="noopener"><span>Behance</span><span>↗</span></a></li>
+          <li><a href="https://twitter.com/josh_bogs" target="_blank" rel="noopener"><span>X / Twitter</span><span>↗</span></a></li>
+          <li><a href="https://www.instagram.com/josh.bogs/" target="_blank" rel="noopener"><span>Instagram</span><span>↗</span></a></li>
+        </ul>
+        <div class="mailrow"><span class="addr" id="addr">${EMAIL}</span><button class="btn solid" id="copy" type="button">Copy email</button><span class="toast" id="toast" aria-live="polite"></span></div>
+      </div>
+    </div>
+  </nav>`;
+}
+
+function viewProjects(){
+  const [lead, ...rest] = PROJECTS;
+  const faac=[["F","Functional","it solves the actual problem, checked with users before it's polished"],["A","Aesthetically pleasing","it appeals to the people it's for, not the design team"],["A","Accessible","it works for everyone, including people the brief forgot"],["C","Converts","it moves the number the business cares about"]];
+  const run=`<span class="tk-lead">A good design must be</span>`+faac.map(f=>`<span class="tk-item"><b>${f[0]}</b><strong>${f[1]}</strong> — ${esc(f[2])}</span>`).join("");
+  return `
+  <header class="feature-head">
+    <span class="kicker">Section I · Projects</span>
+    <h1>My projects</h1>
+    <p class="deck" style="max-width:52ch">${PROJECTS.length} case studies, from research and testing through to shipped interfaces.</p>
+  </header>
   <section class="front">
     <div class="lead">
       <a class="story" href="#${lead.id}">
@@ -940,27 +1031,7 @@ function viewWork(){
     <span class="more">See my process <span aria-hidden="true">→</span></span>
   </a>
 
-  <div class="sechead"><h2>Letters to the editor</h2></div>
-  <section class="letters">${TESTIMONIALS.map(q=>`
-    <article>
-      <h3>“${esc(q.h)}”</h3>
-      <p>${esc(q.t)}</p>
-      <div class="sig">${cutting(q.photo, q.by, true)}<div><b>${esc(q.by)}</b><span>${esc(q.role)}</span></div></div>
-    </article>`).join("")}
-  </section>
-
-  <section class="desk">
-    <div class="note">
-      <span class="kicker">From the desk of Joshua</span>
-      <h2 style="font-size:clamp(28px,3.4vw,40px);margin-top:6px">Thanks for reading</h2>
-      <div class="cols">
-        <p class="drop">I've spent years on products in financial technology, simplifying complex flows and building with user-centred design, plus a little gamification where it helps.</p>
-        <p>Colleagues describe me as dedicated, animated, focused and fun. When I bribe them with cupcakes or deliver early, they describe me as awesome.</p>
-        <p>Thanks for your time. If there's anything else you'd like to know, ask.</p>
-      </div>
-    </div>
-    <div class="classified">${adBox()}</div>
-  </section>`;
+  `;
 }
 
 function adBox(big){
@@ -990,7 +1061,7 @@ function viewCase(p){
     </div>${figs}</div>`;
   }).join("");
   return `
-  <a class="back" href="#work">← Front page</a>
+  <a class="back" href="#projects">← All projects</a>
   <header class="art-head">
     <span class="kicker">Page ${i+2} · ${esc(p.short)}</span>
     <h1>${esc(p.headline)}</h1>
@@ -1068,7 +1139,7 @@ function viewProcess(){
 function viewAbout(){
   return `
   <header class="feature-head">
-    <span class="kicker">Profile</span>
+    <span class="kicker">Section II · Profile &amp; work history</span>
     <h1>The designer who builds what he draws</h1>
     <p class="deck" style="max-width:52ch">Joshua Nwabogor on people-first products, fintech, and designing with the build in mind.</p>
   </header>
@@ -1087,6 +1158,20 @@ function viewAbout(){
         <div><h4>Tools</h4><ul><li>Figma</li><li>Sketch</li><li>Adobe XD</li><li>InVision</li><li>Principle</li></ul></div>
       </div>
     </div>
+  </section>
+  <section class="wh">
+    <div class="sechead" style="margin-top:0"><h2>Work history</h2></div>
+    ${[...PROJECTS].sort((a,b)=>(+b.year||0)-(+a.year||0)).map(p=>`
+    <a class="wh-row" href="#${p.id}"><b>${esc(p.year)}</b><strong>${esc(p.client)}</strong><span class="r">${esc(p.role)}</span><span class="pr">${esc(p.title)}</span></a>`).join("")}
+    <p class="wh-note">Years are the years of each project.</p>
+  </section>
+  <div class="sechead"><h2>Letters to the editor</h2></div>
+  <section class="letters">${TESTIMONIALS.map(q=>`
+    <article>
+      <h3>“${esc(q.h)}”</h3>
+      <p>${esc(q.t)}</p>
+      <div class="sig">${cutting(q.photo, q.by, true)}<div><b>${esc(q.by)}</b><span>${esc(q.role)}</span></div></div>
+    </article>`).join("")}
   </section>`;
 }
 
@@ -1146,7 +1231,7 @@ function drawMap(){
   const out = [];
   /* keep routes and contours out from behind text */
   const mTop = mapEl.getBoundingClientRect().top;
-  const TEXT = ".kicker,.lead h2,.deck,.byline,.lead .cols,.figures,.art-head h1,.feature-head h1,.stories h3,.stories p,.strip,.letters h3,.letters p,.desk .cols,.desk h2,.blk>h2,.blk .txt p,.blk .txt li,.callout,.pills,.facts,.steps h3,.steps p,.profile .cols,.cgrid p,.next h3";
+  const TEXT = ".ix .txt,.ix .more,.ix-intro p,.wh-row,.kicker,.lead h2,.deck,.byline,.lead .cols,.figures,.art-head h1,.feature-head h1,.stories h3,.stories p,.strip,.letters h3,.letters p,.desk .cols,.desk h2,.blk>h2,.blk .txt p,.blk .txt li,.callout,.pills,.facts,.steps h3,.steps p,.profile .cols,.cgrid p,.next h3";
   let holes = "";
   document.querySelectorAll(TEXT).forEach(el => { const r = el.getBoundingClientRect(); if(!r.width || !r.height) return;
     holes += `<rect x="${(r.left-14).toFixed(0)}" y="${(r.top-mTop-12).toFixed(0)}" width="${(r.width+28).toFixed(0)}" height="${(r.height+24).toFixed(0)}" rx="10" fill="#000"/>`; });
@@ -1242,7 +1327,7 @@ const dockItems = [...dock.querySelectorAll(".dk-item")];
 const dockReduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
 function updateDock(navId, id){
-  const key = id==="contact" ? "contact" : PROJECTS.some(p=>p.id===id) ? "cases" : navId;
+  const key = id==="contact" ? "contact" : (id==="projects" || PROJECTS.some(p=>p.id===id)) ? "cases" : navId;
   dockItems.forEach(a=>{ if(a.dataset.dock===key) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
 }
 if (finePointer && !dockReduce){
@@ -1254,11 +1339,6 @@ if (finePointer && !dockReduce){
   dock.addEventListener("mouseleave", ()=>dockItems.forEach(a=>a.style.removeProperty("--s")));
 }
 let wantCases = false;
-dock.querySelector('[data-dock="cases"]').addEventListener("click", e=>{
-  e.preventDefault();
-  const go = ()=>{ const t=document.querySelector(".sechead"); if(t) scrollTo({top:t.getBoundingClientRect().top+scrollY-80, behavior: dockReduce?"auto":"smooth"}); };
-  if ((location.hash||"#work")==="#work" || location.hash===""){ go(); } else { wantCases = true; location.hash = "work"; }
-});
 let lastY = scrollY, idle = 0, hovering = false;
 dock.addEventListener("mouseenter", ()=>{ hovering=true; dock.classList.remove("mini"); });
 dock.addEventListener("mouseleave", ()=>{ hovering=false; });
@@ -1272,7 +1352,7 @@ addEventListener("scroll", ()=>{
 }, {passive:true});
 
 /* ---------- Scroll reveal ---------- */
-const ROWS = ".front,.sechead,.stories>a,.strip,.letters>article,.desk>div,.art-head,.facts,.art-hero,.blk,.next,.feature-head,.feature-head+div,.steps>div,.profile>div,.skills,.contact>*,.cgrid>div";
+const ROWS = ".ix,.wh-row,.front,.sechead,.stories>a,.strip,.letters>article,.desk>div,.art-head,.facts,.art-hero,.blk,.next,.feature-head,.feature-head+div,.steps>div,.profile>div,.skills,.contact>*,.cgrid>div";
 let pending = [];
 function checkReveal(){
   if (!pending.length) return;
@@ -1302,8 +1382,9 @@ let firstPaint = true;
 
 function viewFor(id){
   const p = PROJECTS.find(x=>x.id===id);
-  if (p) return [viewCase(p), "work", `${p.short} · Joshua Nwabogor`];
+  if (p) return [viewCase(p), "projects", `${p.short} · Joshua Nwabogor`];
   if (id==="process") return [viewProcess(),"process","Process · Joshua Nwabogor"];
+  if (id==="projects") return [viewProjects(),"projects","Projects · Joshua Nwabogor"];
   if (id==="about") return [viewAbout(),"about","Profile · Joshua Nwabogor"];
   if (id==="contact") return [viewContact(),"contact","Contact · Joshua Nwabogor"];
   return [viewWork(),"work","Joshua Nwabogor"];
