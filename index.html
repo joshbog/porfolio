@@ -1440,9 +1440,9 @@ function drawMap(){
     `<text x="${small?W-8:W*.5}" y="${(ye-9).toFixed(0)}" font-size="${small?10:12}" ${small?'text-anchor="end"':'text-anchor="middle"'} fill="${INK(.5)}" letter-spacing="5">THE EQUATOR · 0°00′</text>` +
     named(-23.44,"TROPIC OF CAPRICORN · 23°26′S","9 6",.17,1) + named(-66.56,"ANTARCTIC CIRCLE · 66°33′S","2 6",.14,1));
 
-  /* accent tracks: dotted routes with waypoints and an X */
+  /* accent tracks: removed, they distracted from the content */
   let tr = "";
-  for(let r=0; r<3; r++){
+  for(let r=0; r<0; r++){
     const pts=[]; let x = r===1 ? W*(.75+R()*.2) : W*(.05+R()*.25), y = 260 + R()*240;
     while(y < H-120){ pts.push([x,y]); y += 300 + R()*420; x = Math.min(W-28, Math.max(28, x + (R()-.5)*W*.75)); }
     if(pts.length < 2) continue;
