@@ -559,7 +559,10 @@ body{position:relative}
 .stations.rows{grid-template-columns:1fr}
 .stations.rows li{grid-template-columns:44px minmax(0,190px) minmax(0,1fr);align-items:baseline;gap:4px 14px}
 .stations.rows li:last-child{border-bottom:0}
-@media (max-width:560px){.stations.rows li{grid-template-columns:36px minmax(0,1fr)}.stations.rows li span{grid-column:2}}
+.stations.rows li .anat{grid-column:2/-1;margin:10px 0 4px;width:100%;max-width:var(--w);border:1px solid var(--hair);background:#FBF6EE}
+.stations.rows li .anat img{display:block;width:100%;height:auto}
+@media (max-width:560px){.stations.rows li .anat.wide{overflow-x:auto}.stations.rows li .anat.wide img{width:640px;max-width:none}}
+@media (max-width:560px){.stations.rows li{grid-template-columns:36px minmax(0,1fr)}.stations.rows li span,.stations.rows li .anat{grid-column:2}}
 .quote{border-left:3px solid var(--red);padding:4px 0 4px 16px;display:grid;gap:4px}
 .quote p{font-family:var(--f-head);font-style:italic;font-size:20px;line-height:1.35}
 .quote span{font-size:14.5px;color:var(--muted)}
@@ -591,8 +594,8 @@ body{position:relative}
 .dg-n{font-family:var(--f-mast);font-size:28px;fill:var(--red)}
 .dg-n.me{fill:#FFFCF6}
 .blk .txt .diagram{max-width:none}
-.blk .txt:has(.diagram){max-width:none}
-.blk .txt:has(.diagram)>:not(.diagram){max-width:var(--read)}
+.blk .txt:has(.diagram),.blk .txt:has(.anat){max-width:none}
+.blk .txt:has(.diagram)>:not(.diagram),.blk .txt:has(.anat)>:not(.stations){max-width:var(--read)}
 @media (min-width:701px){.dg-scroll{overflow:visible}.dg-scroll>div{min-width:0!important}}
 
 /* ---- home: a simple navigational front page ---- */
@@ -735,8 +738,8 @@ const PROJECTS = [
         html:`<div class="ledger-wrap"><table class="ledger q"><thead><tr><th style="width:26%"></th><th>Current or upcoming care</th><th>Past care</th></tr></thead><tbody class="quad">
           <tr><td><b>New to Enmero</b></td><td><b>Add referral flow</b><span>Referral Manager</span></td><td><b>Add service user record</b><span>Service Users</span></td></tr>
           <tr><td><b>Already in Enmero</b></td><td><b>Add service package</b><span>Service Package</span></td><td><b>Add package record</b><span>Service Package</span></td></tr></tbody></table></div>`},
-      {h:"One guide template", p:["I designed one shape for all 32 guides, so readers learn it once and know where to look on any page."],
-        html:`<ol class="stations rows"><li><b>1</b><strong>Breadcrumb</strong><span>Where you are, up to five levels deep</span></li><li><b>2</b><strong>Sections sidebar</strong><span>Jump to the part of the job you're on</span></li><li><b>3</b><strong>Numbered stages</strong><span>One action per step, with the screen it happens on</span></li><li><b>4</b><strong>Troubleshooting</strong><span>What to do when the screen doesn't match</span></li><li><b>5</b><strong>FAQ</strong><span>The rules and terms behind the flow</span></li></ol>`},
+      {h:"One guide template", p:["I designed one shape for all 32 guides, so readers learn it once and know where to look on any page. Each part below is cropped from the live Help Centre."],
+        html:`<ol class="stations rows"><li><b>1</b><strong>Breadcrumb</strong><span>Where you are, up to five levels deep</span><figure class="anat wide" style="--w:870px"><img src="img/enmero-anat-breadcrumb.webp" alt="Breadcrumb: Help Centre, Modules, Service Users, Service user profile, Service Package, Assessment Overview, 6. Update the On Going Care status" loading="lazy"></figure></li><li><b>2</b><strong>Sections sidebar</strong><span>Jump to the part of the job you're on</span><figure class="anat" style="--w:250px"><img src="img/enmero-anat-sidebar.webp" alt="Sections sidebar for End of Service Summary: five numbered sections, then Troubleshooting" loading="lazy"></figure></li><li><b>3</b><strong>Numbered stages</strong><span>One action per step, with the screen it happens on</span><figure class="anat" style="--w:720px"><img src="img/enmero-anat-stage.webp" alt="Stage 1, Open End of Service Summary: two numbered steps with UI labels styled as buttons, then the screen" loading="lazy"></figure></li><li><b>4</b><strong>Troubleshooting</strong><span>What to do when the screen doesn't match</span><figure class="anat" style="--w:330px"><img src="img/enmero-anat-trouble.webp" alt="Troubleshooting entry: END CARE stays greyed out, with the fields to fill first" loading="lazy"></figure></li><li><b>5</b><strong>FAQ</strong><span>The rules and terms behind the flow</span><figure class="anat" style="--w:330px"><img src="img/enmero-anat-faq.webp" alt="FAQ entry: What does END POC mean?" loading="lazy"></figure></li></ol>`},
       {h:"Staff words, app words", p:["Staff and the app describe the same things differently, and a manual in only one of those languages fails half its readers. I built the vocabulary around both."],
         html:`<div class="ledger-wrap"><table class="ledger"><thead><tr><th>Staff say</th><th>The app says</th></tr></thead><tbody>
           <tr><td>POC, END POC</td><td>END CARE (End Package of Care)</td></tr>
