@@ -681,17 +681,31 @@ a.wh-row:hover strong{color:var(--red)}
 }
 
 
-/* ---- dock: liquid glass ---- */
-.dock{background:linear-gradient(135deg,rgba(255,255,255,.58),rgba(255,252,246,.24) 55%,rgba(255,255,255,.4));
-  -webkit-backdrop-filter:blur(22px) saturate(185%);backdrop-filter:blur(22px) saturate(185%);
-  border:1px solid rgba(255,255,255,.8);border-radius:22px;
-  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(27,23,18,.07),inset 0 0 18px rgba(255,255,255,.28),0 12px 32px rgba(27,23,18,.16),0 2px 6px rgba(27,23,18,.08)}
+/* ---- dock: liquid glass, dark tint ---- */
+.dock{background:linear-gradient(135deg,rgba(43,37,30,.46),rgba(27,23,18,.30) 55%,rgba(43,37,30,.40));
+  -webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);
+  border:1px solid rgba(255,255,255,.28);border-radius:22px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 1px rgba(0,0,0,.18),inset 0 0 20px rgba(255,255,255,.06),0 14px 34px rgba(27,23,18,.26),0 2px 6px rgba(27,23,18,.14)}
 .dock::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:radial-gradient(120% 90% at 18% -10%,rgba(255,255,255,.7),rgba(255,255,255,0) 55%),radial-gradient(80% 70% at 100% 120%,rgba(255,255,255,.35),rgba(255,255,255,0) 60%)}
+  background:radial-gradient(120% 90% at 18% -10%,rgba(255,255,255,.22),rgba(255,255,255,0) 55%),radial-gradient(80% 70% at 100% 120%,rgba(255,255,255,.10),rgba(255,255,255,0) 60%)}
 .dock.mini{border-radius:17px}
-@media (max-width:600px){.dock{border-radius:22px}.dock.mini{border-radius:18px}}
-@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.dock{background:rgba(255,252,246,.94)}}
-
+.dock .dk-sep{border-left-color:rgba(255,252,246,.55)}
+.dk-item[aria-current="page"]::after{background:#FF8B73;box-shadow:0 0 0 3px rgba(255,139,115,.25)}
+/* colourful tiles: each icon's own hue */
+.dk-item svg>g:first-of-type>rect{fill:var(--tile,#FFFCF6)}
+[data-dock="work"]{--tile:#FFB9A3}
+[data-dock="cases"]{--tile:#9CCBFF}
+[data-dock="about"]{--tile:#CDB2FF}
+[data-dock="process"]{--tile:#FFD873}
+[data-dock="linkedin"]{--tile:#9BE0AA}
+[data-dock="contact"]{--tile:#8ED8EA}
+@media (max-width:760px){
+  .dock{border-radius:22px}.dock.mini{border-radius:18px}
+  .dk-tip{color:#F6EFE4}
+  .dk-item[aria-current="page"] .dk-tip{color:#FF9B85}
+  .dk-item:active{background:rgba(255,255,255,.10)}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.dock{background:rgba(35,30,24,.9)}}
 /* ---- case-study header: back, section menu, logo ---- */
 body.case .mast,body.case .navbar{display:none}
 .casebar{position:sticky;top:env(safe-area-inset-top,0px);z-index:12;margin:-28px 0 0;background:var(--paper) var(--noise);border-bottom:3px double var(--ink)}
@@ -1721,8 +1735,7 @@ dock.addEventListener("mouseleave", ()=>{ hovering=false; });
 dock.addEventListener("focusin", ()=>dock.classList.remove("mini"));
 addEventListener("scroll", ()=>{
   const y = scrollY, nearEnd = innerHeight + y > document.body.scrollHeight - 160;
-  if (!hovering && y > lastY + 4 && y > 200 && !nearEnd) dock.classList.add("mini");
-  else if (y < lastY - 4 || nearEnd) dock.classList.remove("mini");
+  dock.classList.remove("mini");
   lastY = y;
   clearTimeout(idle); idle = setTimeout(()=>dock.classList.remove("mini"), 900);
 }, {passive:true});
