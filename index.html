@@ -721,7 +721,8 @@ body.case .mast,body.case .navbar{display:none}
 .cb-logo{display:block;line-height:0;border-radius:50%;transition:transform .2s ease}
 .cb-logo img{width:40px;height:40px;display:block}
 .cb-logo:hover{transform:rotate(-8deg)}
-body.case .art-head{padding-top:28px}
+body.case .art-head,body.case .feature-head{padding-top:28px}
+.feature-head h1.blackletter{font-family:var(--f-mast);font-weight:400;letter-spacing:0;line-height:1;font-size:clamp(52px,8vw,104px)}
 @media (max-width:760px){
   .cb-in{grid-template-columns:1fr auto;gap:6px 12px;padding-block:8px 0}
   .cb-back{font-size:13px}
@@ -1369,17 +1370,28 @@ function viewWork(){
   </nav>`;
 }
 
+const BACK_ICON = `<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3.2c8.6-.3 14.6 6 14.8 14.6.2 8.4-6.1 15-14.6 15C9.6 32.9 3.3 26.7 3.2 18.2 3.1 9.6 9.4 3.5 18 3.2z" fill="#FFFCF6" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M21.5 11.5 14.5 18l7 6.5M15 18h11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const HOME_ICON = `<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3.2c8.6-.3 14.6 6 14.8 14.6.2 8.4-6.1 15-14.6 15C9.6 32.9 3.3 26.7 3.2 18.2 3.1 9.6 9.4 3.5 18 3.2z" fill="#FFFCF6" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18.2 18 11l8 7.2"/><path d="M12.6 16.4v8.8h10.8v-8.8"/><path d="M16.4 25.2v-4.6h3.2v4.6"/></g></svg>`;
+/* slim page header: back or home on the left, this page's sections in the centre, logo on the right */
+function subbar(back, items){
+  return `<div class="casebar"><div class="cb-in">
+    <a class="cb-back" href="${back.href}">${back.icon}<span>${esc(back.label)}</span></a>
+    <nav class="cb-nav" aria-label="On this page"><div class="cb-track">${items.map(it=>`<button type="button" data-jump="${it[0]}">${esc(it[1])}</button>`).join("")}</div></nav>
+    <a class="cb-logo" href="#work" aria-label="Joshua Nwabogor, front page"><img src="img/favicon-192.png" alt="" width="40" height="40"></a>
+  </div></div>`;
+}
 function viewProjects(){
   const [lead, ...rest] = PROJECTS;
   const faac=[["F","Functional","it solves the actual problem, checked with users before it's polished"],["A","Aesthetically pleasing","it appeals to the people it's for, not the design team"],["A","Accessible","it works for everyone, including people the brief forgot"],["C","Converts","it moves the number the business cares about"]];
   const run=`<span class="tk-lead">A good design must be</span>`+faac.map(f=>`<span class="tk-item"><b>${f[0]}</b><strong>${f[1]}</strong> — ${esc(f[2])}</span>`).join("");
   return `
+  ${subbar({href:"#work",label:"Home",icon:HOME_ICON}, [["pj-lead",lead.short], ...rest.map(p=>["pj-"+p.id,p.short]), ["pj-process","How the work gets done"]])}
   <header class="feature-head">
     <span class="kicker">Section I · Projects</span>
-    <h1>My projects</h1>
+    <h1 class="blackletter">My projects</h1>
     <p class="deck" style="max-width:52ch">${PROJECTS.length} case studies, from research and testing through to shipped interfaces.</p>
   </header>
-  <section class="front">
+  <section class="front" id="pj-lead">
     <div class="lead">
       <a class="story" href="#${lead.id}">
         <span class="kicker">Lead story · ${esc(lead.industry)}</span>
@@ -1400,7 +1412,7 @@ function viewProjects(){
 
   <div class="sechead"><h2>More case studies</h2></div>
   <section class="stories">${rest.map(p=>`
-    <a href="#${p.id}">
+    <a href="#${p.id}" id="pj-${p.id}">
       <span class="kicker">${esc(p.industry)} · ${esc(p.client)}</span>
       ${cutting(p.cover, p.short)}
       <h3>${esc(p.title)}</h3>
@@ -1408,7 +1420,7 @@ function viewProjects(){
       <span class="more">Read case study <span aria-hidden="true">→</span></span>
     </a>`).join("")}
   </section>
-  <a href="#process" class="strip">
+  <a href="#process" class="strip" id="pj-process">
     <div class="strip-head"><span class="kicker">Inside this edition</span><h3>How the work gets done</h3></div>
     <p>Four stages from research to handover, and the methods behind every case study.</p>
     <span class="more">See my process <span aria-hidden="true">→</span></span>
@@ -1444,11 +1456,7 @@ function viewCase(p){
     </div>${figs}</div>`;
   }).join("");
   return `
-  <div class="casebar"><div class="cb-in">
-    <a class="cb-back" href="#projects"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3.2c8.6-.3 14.6 6 14.8 14.6.2 8.4-6.1 15-14.6 15C9.6 32.9 3.3 26.7 3.2 18.2 3.1 9.6 9.4 3.5 18 3.2z" fill="#FFFCF6" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M21.5 11.5 14.5 18l7 6.5M15 18h11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>All projects</span></a>
-    <nav class="cb-nav" aria-label="On this page"><div class="cb-track">${p.sections.map((s,si)=>`<button type="button" data-jump="${si}">${esc(s.h)}</button>`).join("")}</div></nav>
-    <a class="cb-logo" href="#work" aria-label="Joshua Nwabogor, front page"><img src="img/favicon-192.png" alt="" width="40" height="40"></a>
-  </div></div>
+  ${subbar({href:"#projects",label:"All projects",icon:BACK_ICON}, p.sections.map((s,si)=>["s-"+si,s.h]))}
   <header class="art-head">
     <span class="kicker">Page ${i+2} · ${esc(p.short)}</span>
     <h1>${esc(p.title)}</h1>
@@ -1804,7 +1812,7 @@ function route(){
     window.scrollTo({top:0, behavior:"instant"});
     document.querySelectorAll("[data-nav]").forEach(a=>{ if(a.dataset.nav===navId) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
     document.title = title;
-    document.body.classList.toggle("case", !!PROJECTS.find(x=>x.id===id));
+    document.body.classList.toggle("case", id==="projects" || !!PROJECTS.find(x=>x.id===id));
     spy();
     renderResults();
     revealRows();
@@ -1825,10 +1833,12 @@ addEventListener("scroll", ()=>document.body.classList.toggle("scrolled", nav.ge
 addEventListener("hashchange", route);
 /* case-study sub nav: jump to a section, and keep the current one highlighted */
 function barH(){ const b=document.querySelector(".casebar"); return b ? b.getBoundingClientRect().height : 0; }
+let spyHold = 0;
 function spy(){
   const nav=document.querySelector(".cb-nav"); if(!nav) return;
-  const off=barH()+60; let cur=0;
-  document.querySelectorAll(".art-body>.blk[id]").forEach((b,i)=>{ if(b.getBoundingClientRect().top<=off) cur=i; });
+  if (Date.now() < spyHold) return;
+  const off=barH()+60; let cur=0, best=-Infinity;
+  nav.querySelectorAll("button").forEach((b,i)=>{ const t=document.getElementById(b.dataset.jump); if(!t) return; const y=t.getBoundingClientRect().top; if(y<=off && y>best+1){ best=y; cur=i; } });
   nav.querySelectorAll("button").forEach((b,i)=>{
     const on=i===cur; if(on===b.hasAttribute("aria-current")) return;
     if(on){ b.setAttribute("aria-current","true"); const t=nav.querySelector(".cb-track"); nav.scrollTo({left:b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2, behavior:reduce?"auto":"smooth"}); }
@@ -1837,7 +1847,9 @@ function spy(){
 }
 addEventListener("scroll", spy, {passive:true});
 document.addEventListener("click", e=>{ const b=e.target.closest("[data-jump]"); if(!b) return;
-  const el=document.getElementById("s-"+b.dataset.jump); if(!el) return;
+  const el=document.getElementById(b.dataset.jump); if(!el) return;
+  spyHold = Date.now()+1800;
+  b.parentNode.querySelectorAll("button").forEach(x=>{ if(x===b) x.setAttribute("aria-current","true"); else x.removeAttribute("aria-current"); });
   el.querySelectorAll("img[loading=lazy]").forEach(i=>i.loading="eager");
   const go=(bh)=>scrollTo({top:el.getBoundingClientRect().top+scrollY-barH()-16, behavior:bh});
   go(reduce?"auto":"smooth");
