@@ -956,7 +956,7 @@ const PROJECTS = [
     tags:["Product design","Content design","Information architecture"],
     cover:"enmero-hc-home.webp", video:"enmero-hc-live", live:"help.enmero.com",
     stats:[["7/7","Modules covered"],["32","Guide pages"],["211","Anonymised screenshots"]],
-    summary:"The help centre for Enmero, the care management system I lead and designed: a task-first structure, one guide template and a staff-language vocabulary across 32 guides.",
+    summary:"A self-serve manual for every module of Enmero, the care management system: a task-first structure, one guide template and the words staff actually use.",
     lede:"A self-serve manual for every module of Enmero, the care management system I lead as product lead and designer. I mapped the rules the screens don't show, designed the structure, the guide template and the vocabulary, and set the privacy rules for every screenshot. AI handled production to those rules.",
     meta:[["My role","Product lead and designer of Enmero; for the Help Centre, IA, content model, terminology and editing"],["Production","Claude, for drafting, redaction and build"],["Releases","65 published versions"]],
     sections:[
@@ -1447,7 +1447,6 @@ function viewProjects(){
             <div class="byline">By Joshua Nwabogor · ${esc(lead.role)} · ${esc(lead.client)}, ${esc(lead.year)}</div>
           </div>
           <div class="lead-text" style="display:grid;gap:12px">
-            <div class="cols" style="column-count:1"><p class="drop">${esc(lead.lede)}</p></div>
             ${(lead.stats||[]).length?`<div class="figures">${lead.stats.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div>`:""}
             <span class="more">Read the full story <span aria-hidden="true">→</span></span>
           </div>
