@@ -6,6 +6,7 @@
 <meta name="description" content="Joshua Nwabogor: product designer and engineer. Case studies in fintech, banking, edtech and e-commerce.">
 <style>:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>Joshua Nwabogor</title>
+<meta name="claude:search" content="Portfolio of a product designer, styled as a retro broadsheet newspaper on cream paper with blackletter mastheads. Visitors browse case studies, a profile, a process page and a contact page through a colourful glass dock. Some case studies play looping screen recordings of the live product inside a sketched browser window.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
@@ -97,6 +98,24 @@ main>.view-work .ticker{}
 a:hover .tear img,a:focus-visible .tear img{filter:grayscale(1) contrast(1.1)}
 a:hover .tear{transform:rotate(0deg) scale(1.01)}
 .sig .tear{width:60px;flex:none}
+/* live screen recordings in a sketched browser window */
+.scr{position:absolute;inset:0;display:flex;flex-direction:column;background:var(--sheet)}
+.scr-bar{flex:none;display:flex;align-items:center;gap:5px;height:26px;padding:0 10px;background:var(--paper-2);border-bottom:1.5px solid var(--ink)}
+.scr-bar i{flex:none;width:8px;height:8px;border:1.5px solid var(--ink);border-radius:50%}
+.scr-bar i:first-child{background:var(--red);border-color:var(--red)}
+.scr-bar span{margin-left:8px;min-width:0;font:12px/1 var(--f-type);color:var(--ink);background:var(--sheet);border:1px solid var(--ink);border-radius:20px;padding:3px 12px 3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scr-bar span::before{content:"\1F512\FE0E";font-size:9px;margin-right:6px;opacity:.6}
+.scr-bar em{margin-left:auto;flex:none;font:700 10px/1 var(--f-type);letter-spacing:.08em;text-transform:uppercase;color:var(--red)}
+.scr-bar em::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:5px;vertical-align:1px;animation:live 1.6s ease-in-out infinite}
+@keyframes live{50%{opacity:.25}}
+.scr video{display:block;width:100%;flex:1;min-height:0;object-fit:cover;object-position:top;background:#fff;filter:none;transition:filter .5s ease}
+a:hover .tear video,a:focus-visible .tear video{filter:grayscale(1) contrast(1.1)}
+.patch .frame.vid{border:1.5px solid var(--ink)}
+.tear .frame:has(.scr){background:var(--sheet)}
+.tear .scr{inset:6.5% 5.5% 6%;border:1.5px solid var(--ink);box-shadow:3px 3px 0 rgba(27,23,18,.12)}
+.patch .scr{position:relative}
+.patch .scr video{flex:none;aspect-ratio:16/10;height:auto}
+.patch figcaption a{color:inherit}
 a:hover .patch{transform:rotate(0deg) scale(1.01)}
 
 /* ---- front page ---- */
@@ -157,25 +176,25 @@ a:hover .patch{transform:rotate(0deg) scale(1.01)}
 .sechead{display:flex;align-items:center;gap:14px;margin:34px 0 0}
 .sechead h2{font-family:var(--f-head);font-size:15px;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
 .sechead::before,.sechead::after{content:"";flex:1;border-top:3px double var(--ink)}
-.stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-bottom:1px solid var(--ink)}
+.stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--ink)}
 .stories>a{text-decoration:none;display:grid;gap:12px;align-content:start;grid-template-rows:auto auto auto 1fr auto;padding:22px 22px 26px;border-right:1px solid var(--hair);min-width:0}
-.stories>a:nth-child(3n){border-right:0}
-.stories>a:nth-child(n+4){border-top:1px solid var(--hair)}
+.stories>a:nth-child(2n){border-right:0}
+.stories>a:nth-child(n+3){border-top:1px solid var(--hair)}
 .stories h3{font-size:clamp(22px,2.2vw,27px)}
 .stories>a:hover h3{color:var(--red)}
 .stories p{font-size:16.5px;color:var(--ink-2)}
 .stories>a:first-child{padding-left:0}
-.stories>a:nth-child(3n+1){padding-left:0}.stories>a:nth-child(3n){padding-right:0}
+.stories>a:nth-child(2n+1){padding-left:0}.stories>a:nth-child(2n){padding-right:0}
 @media (max-width:900px){.stories{grid-template-columns:repeat(2,minmax(0,1fr))}.stories>a{padding:20px 0!important;border-right:0}.stories>a:nth-child(odd){padding-right:20px!important;border-right:1px solid var(--hair)}.stories>a:nth-child(even){padding-left:20px!important}.stories>a:nth-child(n+3){border-top:1px solid var(--hair)}}
 @media (max-width:600px){.stories{grid-template-columns:1fr}.stories>a{padding:20px 0!important;border-right:0!important}.stories>a+a{border-top:1px solid var(--hair)}}
 
 
-/* stories: rows of three */
+/* stories: rows of two */
 @media (min-width:901px){
-  .stories{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .stories>a{padding-left:22px;padding-right:22px;border-right:1px solid var(--hair)}
-  .stories>a:nth-child(3n+1){padding-left:0}
-  .stories>a:nth-child(3n){padding-right:0;border-right:0}
+  .stories{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .stories>a{padding-left:36px;padding-right:36px;border-right:1px solid var(--hair)}
+  .stories>a:nth-child(2n+1){padding-left:0}
+  .stories>a:nth-child(2n){padding-right:0;border-right:0}
 }
 .strip{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) auto;align-items:center;gap:20px 36px;text-decoration:none;
   border:3px double var(--ink);background:var(--sheet);padding:22px 28px;margin-top:28px}
@@ -661,9 +680,18 @@ a.wh-row:hover strong{color:var(--red)}
 .lead a.story{gap:14px}
 .lead-body{margin-top:14px;gap:40px}
 .lead-body>div{gap:18px!important}
+/* lead story: recording and text start on one line, text at reading size */
+.lead .deck{font-size:clamp(18px,1.7vw,21px);max-width:62ch}
+.lead-body{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}
+.lead-body>div{padding-top:6px}
+.lead .cols{font-size:clamp(16.5px,1.3vw,18px);line-height:1.6;text-align:left;hyphens:manual}
+.lead .drop::first-letter{font-size:3.3em;line-height:.8;padding:4px 8px 0 0}
+.lead .figures b{font-size:26px}
+.lead .figures div{padding:10px 12px 11px}
+@media (max-width:900px){.lead-body{grid-template-columns:1fr}.lead-body>div{padding-top:0}}
 .stories>a{gap:22px}
 .stories>a .more{margin-top:14px}
-.stories>a:nth-child(n+4){padding-top:64px}
+.stories>a:nth-child(n+3){padding-top:64px}
 .sechead{margin-bottom:28px}
 .strip{padding:34px 32px}
 .letters article{gap:20px}
@@ -923,7 +951,7 @@ const PROJECTS = [
     title:"Enmero Help Centre", short:"Enmero Help Centre",
     year:"2026", client:"Enmero", role:"Product lead & Designer (Content & Architecture)", industry:"Health & social care",
     tags:["Product design","Content design","Information architecture"],
-    cover:"enmero-hc-home.webp",
+    cover:"enmero-hc-home.webp", video:"enmero-hc-live", live:"help.enmero.com",
     stats:[["7/7","Modules covered"],["32","Guide pages"],["211","Anonymised screenshots"]],
     summary:"The help centre for Enmero, the care management system I lead and designed: a task-first structure, one guide template and a staff-language vocabulary across 32 guides.",
     lede:"A self-serve manual for every module of Enmero, the care management system I lead as product lead and designer. I mapped the rules the screens don't show, designed the structure, the guide template and the vocabulary, and set the privacy rules for every screenshot. AI handled production to those rules.",
@@ -1097,7 +1125,7 @@ if (ok) out.push({e: e, s: score * e.w + (e.faq ? 1 : 0)});</pre><h4 class="ds-h
 
   { id:"rebrand", headline:"Ten years on, a design school gets a new face", title:"Designlab rebrand", short:"Designlab rebrand",
     year:"2022", client:"Designlab", role:"Growth designer", industry:"Edtech",
-    tags:["Rebrand","Design system","Web"], cover:"rebrand.webp",
+    tags:["Rebrand","Design system","Web"], cover:"rebrand.webp", video:"designlab-live", live:"designlab.com",
     summary:"Taking a ten-year-old design school brand into a new identity across the website and course pages.",
     lede:"Designlab was founded in 2013 and its original logo and fonts had stayed in place ever since. The rebrand was months of deliberate work to give the company an identity that matched where it had grown. I led growth design on the website side.",
     hero:"65b94511b01b4416a55fde53_Screenshot-2024-01-30-at-12.50.23-PM.webp",
@@ -1311,13 +1339,26 @@ function jag(seed, inset, amp, step){
   for(let y=100;y>0;y-=step) pts.push(`${off(3,y).toFixed(2)}% ${cl(y).toFixed(1)}%`);
   return `polygon(${pts.join(",")})`;
 }
-function cutting(file, alt, sq){
+function screen(p){
+  return `<div class="scr"><div class="scr-bar"><i></i><i></i><i></i><span>${esc(p.live)}</span><em>Live</em></div>
+    <video src="img/${esc(p.video)}.mp4" poster="img/${esc(p.video)}.jpg" muted loop playsinline preload="metadata" aria-label="Screen recording of ${esc(p.live)}"></video></div>`;
+}
+function livePatch(p){
+  return `<figure class="patch t2" style="--tilt:${tilt(p.video,.5).toFixed(2)}deg"><div class="frame vid">${screen(p)}</div>
+    <figcaption><b>Live</b><span>Recorded on <a href="https://${esc(p.live)}" target="_blank" rel="noopener">${esc(p.live)} ↗</a></span></figcaption></figure>`;
+}
+/* play recordings only while on screen, and never for reduced motion */
+const vidIO = "IntersectionObserver" in window ? new IntersectionObserver(es=>es.forEach(e=>{
+  const v=e.target; if(e.isIntersecting && !matchMedia("(prefers-reduced-motion: reduce)").matches){ const pr=v.play(); if(pr&&pr.catch) pr.catch(()=>{}); } else v.pause();
+}), {threshold:.25}) : null;
+function initVideos(){ document.querySelectorAll(".scr video").forEach(v=>{ v.muted=true; if(vidIO) vidIO.observe(v); }); }
+function cutting(file, alt, sq, p){
   const h=hash(file), k=sq?2.4:1;
   const outer=jag(h,0,1.6*k,.7*k), inner=jag(h+11,1.6*k,3.2*k,.9*k), inner2=jag(h+11,1.1*k,3.2*k,.9*k);
   const t=tilt(file, sq?3:1.2);
   return `<figure class="tear" style="--tilt:${t.toFixed(2)}deg;--outer:${outer};--inner:${inner};--inner2:${inner2}">
     <div class="paper"><i></i><b></b></div>
-    <div class="frame${sq?" sq":""}"><img src="img/${esc(file)}" alt="${esc(alt||"")}" loading="lazy" onerror="this.parentNode.classList.add('missing')"></div>
+    <div class="frame${sq?" sq":""}">${p&&p.video?screen(p):`<img src="img/${esc(file)}" alt="${esc(alt||"")}" loading="lazy" onerror="this.parentNode.classList.add('missing')">`}</div>
   </figure>`;
 }
 
@@ -1399,7 +1440,7 @@ function viewProjects(){
         <p class="deck">${esc(lead.summary)}</p>
         <div class="byline">By Joshua Nwabogor · ${esc(lead.role)} · ${esc(lead.client)}, ${esc(lead.year)}</div>
         <div class="lead-body">
-          ${cutting(lead.cover, lead.short)}
+          ${cutting(lead.cover, lead.short, false, lead)}
           <div style="display:grid;gap:12px">
             <div class="cols" style="column-count:1"><p class="drop">${esc(lead.lede)}</p></div>
             ${(lead.stats||[]).length?`<div class="figures">${lead.stats.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div>`:""}
@@ -1414,7 +1455,7 @@ function viewProjects(){
   <section class="stories">${rest.map(p=>`
     <a href="#${p.id}" id="pj-${p.id}">
       <span class="kicker">${esc(p.industry)} · ${esc(p.client)}</span>
-      ${cutting(p.cover, p.short)}
+      ${cutting(p.cover, p.short, false, p)}
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.summary)}</p>
       <span class="more">Read case study <span aria-hidden="true">→</span></span>
@@ -1464,7 +1505,7 @@ function viewCase(p){
     <div class="byline">By Joshua Nwabogor · ${esc(p.role)} · ${meta(p)}</div>
   </header>
   <dl class="facts">${facts.map(m=>`<div><dt>${esc(m[0])}</dt><dd>${esc(m[1])}</dd></div>`).join("")}</dl>
-  <div class="art-hero">${patch(p.hero||p.cover, p.title, {max:.5, tape:"t2"})}</div>
+  <div class="art-hero">${p.video?livePatch(p):patch(p.hero||p.cover, p.title, {max:.5, tape:"t2"})}</div>
   <div class="art-body">
     ${secs}
     ${p.locked?`<div class="blk"><h2>Full story</h2><div class="txt"><p class="notice">This project is under NDA. I'm happy to walk through it on a call. <a href="#contact">Get in touch</a>.</p></div></div>`:""}
@@ -1831,6 +1872,7 @@ function route(){
     spy();
     renderResults();
     revealRows();
+    initVideos();
     updateDock(navId, id);
     drawMap();
     if (wantCases){ wantCases = false; setTimeout(()=>{ const t=document.querySelector(".sechead"); if(t) scrollTo({top:t.getBoundingClientRect().top+scrollY-80}); }, 60); }
