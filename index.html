@@ -109,7 +109,6 @@ a:hover .tear{transform:rotate(0deg) scale(1.01)}
 .scr-bar em::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red);margin-right:5px;vertical-align:1px;animation:live 1.6s ease-in-out infinite}
 @keyframes live{50%{opacity:.25}}
 .scr video{display:block;width:100%;flex:1;min-height:0;object-fit:cover;object-position:top;background:#fff;filter:none;transition:filter .5s ease}
-a:hover .tear video,a:focus-visible .tear video{filter:grayscale(1) contrast(1.1)}
 .patch .frame.vid{border:1.5px solid var(--ink)}
 .tear .frame:has(.scr){background:var(--sheet)}
 .tear .scr{inset:6.5% 5.5% 6%;border:1.5px solid var(--ink);box-shadow:3px 3px 0 rgba(27,23,18,.12)}
@@ -682,13 +681,17 @@ a.wh-row:hover strong{color:var(--red)}
 .lead-body>div{gap:18px!important}
 /* lead story: recording and text start on one line, text at reading size */
 .lead .deck{font-size:clamp(18px,1.7vw,21px);max-width:62ch}
-.lead-body{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);align-items:start}
-.lead-body>div{padding-top:6px}
+.lead-body{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"vid head" "vid text";grid-template-rows:auto 1fr;align-items:start;row-gap:22px!important;margin-top:6px}
+.lead-body>.tear{grid-area:vid}
+.lead-head{grid-area:head;display:grid;gap:14px}
+.lead-text{grid-area:text}
+.lead-head h2{font-size:clamp(34px,3.6vw,54px)}
+.lead-head .byline{line-height:1.5}
 .lead .cols{font-size:clamp(16.5px,1.3vw,18px);line-height:1.6;text-align:left;hyphens:manual}
 .lead .drop::first-letter{font-size:3.3em;line-height:.8;padding:4px 8px 0 0}
 .lead .figures b{font-size:26px}
 .lead .figures div{padding:10px 12px 11px}
-@media (max-width:900px){.lead-body{grid-template-columns:1fr}.lead-body>div{padding-top:0}}
+@media (max-width:900px){.lead-body{grid-template-columns:1fr;grid-template-areas:"head" "vid" "text";grid-template-rows:auto}.lead-head h2{font-size:clamp(36px,7vw,56px)}}
 .stories>a{gap:22px}
 .stories>a .more{margin-top:14px}
 .stories>a:nth-child(n+3){padding-top:64px}
@@ -1436,12 +1439,14 @@ function viewProjects(){
     <div class="lead">
       <a class="story" href="#${lead.id}">
         <span class="kicker">Lead story · ${esc(lead.industry)}</span>
-        <h2>${esc(lead.title)}</h2>
-        <p class="deck">${esc(lead.summary)}</p>
-        <div class="byline">By Joshua Nwabogor · ${esc(lead.role)} · ${esc(lead.client)}, ${esc(lead.year)}</div>
         <div class="lead-body">
           ${cutting(lead.cover, lead.short, false, lead)}
-          <div style="display:grid;gap:12px">
+          <div class="lead-head">
+            <h2>${esc(lead.title)}</h2>
+            <p class="deck">${esc(lead.summary)}</p>
+            <div class="byline">By Joshua Nwabogor · ${esc(lead.role)} · ${esc(lead.client)}, ${esc(lead.year)}</div>
+          </div>
+          <div class="lead-text" style="display:grid;gap:12px">
             <div class="cols" style="column-count:1"><p class="drop">${esc(lead.lede)}</p></div>
             ${(lead.stats||[]).length?`<div class="figures">${lead.stats.map(x=>`<div><b>${esc(x[0])}</b><span>${esc(x[1])}</span></div>`).join("")}</div>`:""}
             <span class="more">Read the full story <span aria-hidden="true">→</span></span>
