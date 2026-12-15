@@ -110,6 +110,7 @@ a:hover .tear{transform:rotate(0deg) scale(1.01)}
 @keyframes live{50%{opacity:.25}}
 .scr video{display:block;width:100%;flex:1;min-height:0;object-fit:cover;object-position:top;background:#fff;filter:none;transition:filter .5s ease}
 .patch .frame.vid{border:1.5px solid var(--ink)}
+.tear:has(.scr),.patch:has(.frame.vid){--tilt:0deg!important}
 .tear .frame:has(.scr){background:var(--sheet)}
 .tear .scr{inset:6.5% 5.5% 6%;border:1.5px solid var(--ink);box-shadow:3px 3px 0 rgba(27,23,18,.12)}
 .patch .scr{position:relative}
