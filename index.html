@@ -366,6 +366,14 @@ footer a:hover{color:var(--red)}
 .leaf::after{content:"";position:absolute;top:0;bottom:0;right:0;width:40px;background:linear-gradient(90deg,transparent,rgba(255,250,240,.6))}
 @keyframes turn{0%{transform:perspective(2200px) rotateY(0)}100%{transform:perspective(2200px) rotateY(-112deg)}}
 @keyframes shade{from{opacity:0}to{opacity:1}}
+/* going back (.rev, since .back is the text link style): the previous page swings in from the left, over the one you leave */
+.leaf.rev{animation:turnback .85s cubic-bezier(.45,0,.3,1) forwards}
+.leaf.rev .shade{animation:shadeback .85s ease forwards}
+@keyframes turnback{0%{transform:perspective(2200px) rotateY(-112deg)}100%{transform:perspective(2200px) rotateY(0)}}
+@keyframes shadeback{from{opacity:1}to{opacity:0}}
+.leaf.stay{z-index:19;animation:dim .85s ease forwards}
+.leaf.stay::after{display:none}
+@keyframes dim{from{filter:none}to{filter:brightness(.88)}}
 .under{animation:under .85s ease both}
 @keyframes under{from{filter:brightness(.88)}to{filter:none}}
 .first{animation:settle .7s ease both}
@@ -375,6 +383,7 @@ footer a:hover{color:var(--red)}
 /* ---- scroll reveal: each row rises onto the page ---- */
 .rv{opacity:0;transform:translateY(34px);transition:opacity .75s cubic-bezier(.2,.7,.2,1) var(--rd,0ms),transform .85s cubic-bezier(.2,.7,.2,1) var(--rd,0ms)}
 .rv.in{opacity:1;transform:none}
+.measuring .rv,.measuring .tear,.measuring .patch{transform:none!important;transition:none!important}
 .rv .tear,.rv .patch{transition:transform 1s cubic-bezier(.2,.8,.2,1) calc(var(--rd,0ms) + 120ms)}
 .rv:not(.in) .tear,.rv:not(.in) .patch{transform:rotate(calc(var(--tilt,0deg) * 3 + 2.5deg)) translateY(14px) scale(.97)}
 .sechead.rv::before,.sechead.rv::after{transition:transform .9s cubic-bezier(.2,.7,.2,1) calc(var(--rd,0ms) + 150ms)}
@@ -1713,10 +1722,12 @@ function drawMap(){
 
   /* equator, tropics, polar circles: each slides to the nearest clear gap, never under text or images */
   const busy = [];
+  document.documentElement.classList.add("measuring");   /* measure rows where they settle, not mid-reveal */
   document.querySelectorAll("body :is(h1,h2,h3,h4,h5,h6,p,li,dt,dd,figure,figcaption,blockquote,pre,table,img,svg,picture,video,canvas,iframe,button,a,.callout,.pills,.kicker,.byline,.deck,.strip,.codebox,.tree,.stations,.flow,.anat,.spec,.diagram,.ledger-wrap,.ds,.facts)").forEach(el => {
     if(el.closest("#map,#coords,#dock,.leaf,.zoom,.navbar,.casebar")) return;
     const r = el.getBoundingClientRect(); if(!r.width || !r.height) return;
     busy.push([r.top - mTop - 12, r.bottom - mTop + 12]); });
+  document.documentElement.classList.remove("measuring");
   busy.sort((a,b) => a[0]-b[0]);
   const gaps = []; let cur = 0;
   for(const [a,b] of busy){ if(a > cur) gaps.push([cur,a]); cur = Math.max(cur,b); }
@@ -1845,8 +1856,32 @@ function viewFor(id){
   return [viewWork(),"work","Joshua Nwabogor"];
 }
 
-function turnPage(render){
+function snapshot(top, cls){
+  const r = app.getBoundingClientRect();
+  const leaf = document.createElement("div");
+  leaf.className = "leaf "+cls; leaf.style.top = top+"px";
+  const copy = app.cloneNode(true);
+  copy.removeAttribute("id"); copy.classList.remove("under","first");
+  copy.querySelectorAll(".rv").forEach(e=>e.classList.add("in"));
+  Object.assign(copy.style,{position:"absolute",left:r.left+"px",top:(r.top-top)+"px",width:r.width+"px",margin:"0"});
+  leaf.appendChild(copy);
+  const sh=document.createElement("div"); sh.className="shade"; leaf.appendChild(sh);
+  document.body.appendChild(leaf);
+  return leaf;
+}
+function turnBack(render){
+  const top = Math.max(0, nav.getBoundingClientRect().bottom);
+  const old = snapshot(top, "stay");
+  render();
+  const top2 = Math.max(0, nav.getBoundingClientRect().bottom);
+  const leaf = snapshot(top2, "rev");
+  const done=()=>{ leaf.remove(); old.remove(); };
+  leaf.addEventListener("animationend", e=>{ if(e.target===leaf) done(); });
+  setTimeout(done, 1400);
+}
+function turnPage(render, back){
   if (reduce || firstPaint){ render(); return; }
+  if (back) return turnBack(render);
   const top = Math.max(0, nav.getBoundingClientRect().bottom);
   const r = app.getBoundingClientRect();
   const leaf = document.createElement("div");
@@ -1864,9 +1899,43 @@ function turnPage(render){
   setTimeout(done, 1400);
 }
 
+/* direction: browser history entries carry an index, so Back (or the browser's back button) turns the page in reverse */
+let curIdx = 0, backClick = false;
+addEventListener("click", e=>{ if (e.target.closest(".cb-back")) backClick = true; }, true);
+/* page-turn sound, made in the browser: a crinkly paper swish, then a soft landing */
+let actx = null;
+function paperSound(back){
+  try{
+    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
+    if (actx.state === "suspended") actx.resume();
+    const t0 = actx.currentTime + .02, dur = .55, sr = actx.sampleRate;
+    const buf = actx.createBuffer(1, Math.ceil(sr*dur), sr), d = buf.getChannelData(0);
+    let crinkle = 0;
+    for (let i=0;i<d.length;i++){ if (Math.random() < .004) crinkle = 1; crinkle *= .996; d[i] = (Math.random()*2-1) * (.55 + crinkle*.9); }
+    const src = actx.createBufferSource(); src.buffer = buf;
+    const bp = actx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = .8;
+    bp.frequency.setValueAtTime(back?3200:900, t0); bp.frequency.exponentialRampToValueAtTime(back?900:3200, t0+dur*.7);
+    const hp = actx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 350;
+    const g = actx.createGain(); g.gain.setValueAtTime(0, t0);
+    g.gain.linearRampToValueAtTime(.16, t0+.08); g.gain.linearRampToValueAtTime(.09, t0+.32); g.gain.exponentialRampToValueAtTime(.001, t0+dur);
+    src.connect(bp).connect(hp).connect(g).connect(actx.destination); src.start(t0); src.stop(t0+dur);
+    /* the page settling */
+    const tl = t0 + .62, lb = actx.createBuffer(1, Math.ceil(sr*.12), sr), ld = lb.getChannelData(0);
+    for (let i=0;i<ld.length;i++) ld[i] = (Math.random()*2-1) * Math.pow(1 - i/ld.length, 3);
+    const ls = actx.createBufferSource(); ls.buffer = lb;
+    const lp = actx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400;
+    const lg = actx.createGain(); lg.gain.value = .12;
+    ls.connect(lp).connect(lg).connect(actx.destination); ls.start(tl);
+  }catch(e){}
+}
 function route(){
   const id = (location.hash||"#work").slice(1) || "work";
   const [html, navId, title] = viewFor(id);
+  let back = backClick; backClick = false;
+  const st = history.state;
+  if (st && typeof st.i === "number"){ if (st.i < curIdx) back = true; curIdx = st.i; }
+  else { curIdx += 1; try{ history.replaceState({i:curIdx}, ""); }catch(e){} }
+  if (!firstPaint) paperSound(back);
   turnPage(()=>{
     app.innerHTML = html;
     if (firstPaint) app.classList.add("first");
@@ -1887,7 +1956,7 @@ function route(){
       const fallback = ()=>{ const rg=document.createRange(); rg.selectNodeContents(document.getElementById("addr")); const s=getSelection(); s.removeAllRanges(); s.addRange(rg); toast.textContent="Selected. Press Ctrl/Cmd+C to copy"; };
       try { navigator.clipboard.writeText(EMAIL).then(()=>toast.textContent="Copied to clipboard", fallback); } catch(e){ fallback(); }
     });
-  });
+  }, back);
   firstPaint = false;
 }
 document.getElementById("today").textContent = new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
