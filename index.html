@@ -524,7 +524,8 @@ footer{padding-bottom:calc(26px + 90px + env(safe-area-inset-bottom,0px))}
 }
 @media (prefers-reduced-motion: reduce){.dock,.dk-item,.dk-item svg,.dk-item::before{transition:none!important}}
 /* desktop: the dock replaces the top navigation bar; phones keep it */
-@media (min-width:761px){.navbar{display:none}.ticker{border-top:0;margin-top:-28px}}
+.navbar{display:none}
+@media (min-width:761px){.ticker{border-top:0;margin-top:-28px}}
 /* phones & small tablets: the dock becomes a full-width tab bar with labels */
 @media (max-width:760px){
   .dock{--sz:34px;left:10px;right:10px;transform:none;bottom:calc(10px + env(safe-area-inset-bottom,0px));
