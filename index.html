@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Courier+Prime:wght@400;700&family=Caveat:wght@500;700&family=Jost:wght@500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Caveat:wght@500;700&family=Jost:wght@500;600&display=swap">
 <style>
 /* Layout: a broadsheet. Masthead + dateline, ruled columns, articles with taped paper cuttings; page-turn between views. Single paper look (Enmero's #F9F2E9 ground). */
 :root{
@@ -22,9 +22,9 @@
   --ink:#1B1712; --ink-2:#3F382F; --muted:#6D6253; --red:#A3301F; --tape:rgba(222,203,146,.82);
   --f-mast:"UnifrakturMaguntia", "Old English Text MT", Georgia, serif;
   --f-head:"Old Standard TT", "Times New Roman", Georgia, serif;
-  --f-body:"Newsreader", Georgia, "Times New Roman", serif;
+  --f-body:"Onest", system-ui, Georgia, "Times New Roman", serif;
   --f-hand:"Caveat", "Bradley Hand", "Segoe Print", cursive;
-  --f-type:"Courier Prime", "Courier New", ui-monospace, monospace;
+  --f-type:"Onest", system-ui, "Courier New", ui-monospace, monospace;
   --wrap:1240px; --read:68ch;
   --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .32 0 0 0 0 .22 0 0 0 0 .1 0 0 0 .11 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   color-scheme:light;
@@ -127,6 +127,8 @@ a:hover .patch{transform:rotate(0deg) scale(1.01)}
 .front{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
 .front>*{padding-block:22px 28px}
 .front .lead{padding-right:0}
+/* lead story sits on a slightly darker sheet of paper */
+#pj-lead{background:#F0E6D6 var(--noise);border:1px solid var(--hair);padding:clamp(22px,3vw,40px) clamp(18px,3vw,44px) clamp(28px,3.5vw,48px);margin-top:clamp(20px,3vw,36px)}
 .front aside{padding-left:28px}
 @media (max-width:900px){.front{grid-template-columns:1fr}.front .lead{padding-right:0;border-right:0}.front aside{padding-left:0}}
 .lead a.story{text-decoration:none;display:grid;gap:14px}
@@ -182,24 +184,25 @@ a:hover .patch{transform:rotate(0deg) scale(1.01)}
 .sechead h2{font-family:var(--f-head);font-size:15px;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
 .sechead::before,.sechead::after{content:"";flex:1;border-top:3px double var(--ink)}
 .stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--ink)}
-.stories>a{text-decoration:none;display:grid;gap:12px;align-content:start;grid-template-rows:auto auto auto 1fr auto;padding:22px 22px 26px;border-right:1px solid var(--hair);min-width:0}
-.stories>a:nth-child(2n){border-right:0}
-.stories>a:nth-child(n+3){border-top:1px solid var(--hair)}
+.stories>article{text-decoration:none;display:grid;gap:12px;align-content:start;grid-template-rows:auto auto auto 1fr auto;padding:22px 22px 26px;border-right:1px solid var(--hair);min-width:0}
+.stories>article:nth-child(2n){border-right:0}
+.stories>article:nth-child(n+3){border-top:1px solid var(--hair)}
 .stories h3{font-size:clamp(22px,2.2vw,27px)}
-.stories>a:hover h3{color:var(--red)}
+.stories .pic{display:block;text-decoration:none}
+.stories>article:has(.pic:hover) h3,.stories>article:has(.more:hover) h3{color:var(--red)}
 .stories p{font-size:16.5px;color:var(--ink-2)}
-.stories>a:first-child{padding-left:0}
-.stories>a:nth-child(2n+1){padding-left:0}.stories>a:nth-child(2n){padding-right:0}
-@media (max-width:900px){.stories{grid-template-columns:repeat(2,minmax(0,1fr))}.stories>a{padding:20px 0!important;border-right:0}.stories>a:nth-child(odd){padding-right:20px!important;border-right:1px solid var(--hair)}.stories>a:nth-child(even){padding-left:20px!important}.stories>a:nth-child(n+3){border-top:1px solid var(--hair)}}
-@media (max-width:600px){.stories{grid-template-columns:1fr}.stories>a{padding:20px 0!important;border-right:0!important}.stories>a+a{border-top:1px solid var(--hair)}}
+.stories>article:first-child{padding-left:0}
+.stories>article:nth-child(2n+1){padding-left:0}.stories>article:nth-child(2n){padding-right:0}
+@media (max-width:900px){.stories{grid-template-columns:repeat(2,minmax(0,1fr))}.stories>article{padding:20px 0!important;border-right:0}.stories>article:nth-child(odd){padding-right:20px!important;border-right:1px solid var(--hair)}.stories>article:nth-child(even){padding-left:20px!important}.stories>article:nth-child(n+3){border-top:1px solid var(--hair)}}
+@media (max-width:600px){.stories{grid-template-columns:1fr}.stories>article{padding:20px 0!important;border-right:0!important}.stories>article+article{border-top:1px solid var(--hair)}}
 
 
 /* stories: rows of two */
 @media (min-width:901px){
   .stories{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .stories>a{padding-left:36px;padding-right:36px;border-right:1px solid var(--hair)}
-  .stories>a:nth-child(2n+1){padding-left:0}
-  .stories>a:nth-child(2n){padding-right:0;border-right:0}
+  .stories>article{padding-left:36px;padding-right:36px;border-right:1px solid var(--hair)}
+  .stories>article:nth-child(2n+1){padding-left:0}
+  .stories>article:nth-child(2n){padding-right:0;border-right:0}
 }
 .strip{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.4fr) auto;align-items:center;gap:20px 36px;text-decoration:none;
   border:3px double var(--ink);background:var(--sheet);padding:22px 28px;margin-top:28px}
@@ -434,8 +437,8 @@ footer a:hover{color:var(--red)}
   .back{display:inline-block;padding:12px 0}
 }
 @media (max-width:600px){
-  .stories>a:nth-child(n){padding:22px 0!important;border-right:0!important;border-left:0!important}
-  .stories>a:nth-child(n+2){border-top:1px solid var(--hair)}
+  .stories>article:nth-child(n){padding:22px 0!important;border-right:0!important;border-left:0!important}
+  .stories>article:nth-child(n+2){border-top:1px solid var(--hair)}
   .stats{grid-template-columns:1fr}
   .stats div{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:14px;border-right:0;border-bottom:1px solid var(--hair)}
   .stats div:last-child{border-bottom:0}
@@ -459,9 +462,12 @@ main,.mast,footer{overflow-x:clip}
 .front>*{padding-block:28px var(--gap-in)}
 .sechead{margin-top:var(--gap-row);margin-bottom:12px}
 .front>*{padding-bottom:32px}
-.front+.sechead{margin-top:28px}
-.stories>a{padding-top:40px;padding-bottom:var(--gap-in)}
-.stories>a.house{padding-top:40px}
+.front+.sechead{margin-top:clamp(64px,8vw,112px)}
+.ix-grid+.sechead{margin-top:clamp(150px,16vw,240px)}
+.sechead.sh-sans h2{font-family:var(--f-body);font-weight:600;letter-spacing:.2em}
+@media (max-width:600px){.sechead h2{white-space:normal;text-align:center;letter-spacing:.14em;line-height:1.4}}
+.stories>article{padding-top:40px;padding-bottom:var(--gap-in)}
+.stories>article.house{padding-top:40px}
 .strip{margin-top:var(--gap-row)}
 .letters article{padding-top:40px;padding-bottom:var(--gap-in)}
 .desk{margin-top:var(--gap-row)}
@@ -481,9 +487,9 @@ main{padding-bottom:0}
 .skills{margin-top:48px}
 .contact{gap:56px;padding-block:var(--gap-in)}
 .cgrid div{padding-block:28px}
-@media (max-width:900px){.stories>a{padding-top:40px!important;padding-bottom:var(--gap-in)!important}}
+@media (max-width:900px){.stories>article{padding-top:40px!important;padding-bottom:var(--gap-in)!important}}
 @media (max-width:600px){
-  .stories>a:nth-child(n){padding:40px 0 var(--gap-in)!important}
+  .stories>article:nth-child(n){padding:40px 0 var(--gap-in)!important}
   .letters article{padding:40px 0 var(--gap-in)!important}
   .steps div{padding:40px 0 var(--gap-in)!important}
 }
@@ -735,9 +741,9 @@ a.wh-row:hover strong{color:var(--red)}
 .lead .figures b{font-size:26px}
 .lead .figures div{padding:10px 12px 11px}
 @media (max-width:900px){.lead-body{grid-template-columns:1fr;grid-template-areas:"head" "vid" "text";grid-template-rows:auto}.lead-head h2{font-size:clamp(36px,7vw,56px)}}
-.stories>a{gap:22px}
-.stories>a .more{margin-top:14px}
-.stories>a:nth-child(n+3){padding-top:64px}
+.stories>article{gap:22px}
+.stories>article .more{margin-top:14px}
+.stories>article:nth-child(n+3){padding-top:64px}
 .sechead{margin-bottom:28px}
 .strip{padding:34px 32px}
 .letters article{gap:20px}
@@ -751,7 +757,7 @@ a.wh-row:hover strong{color:var(--red)}
 .steps>div{gap:16px}
 .profile .cols p+p{margin-top:.9em}
 @media (max-width:600px){
-  .stories>a:nth-child(n){padding:52px 0 var(--gap-in)!important}
+  .stories>article:nth-child(n){padding:52px 0 var(--gap-in)!important}
   .lead-body{gap:32px}
   .blk .figs{gap:52px}
 }
@@ -947,6 +953,37 @@ code.kbd{font-family:var(--f-type);font-size:.8em;border:1px solid var(--ink);bo
 .blk .hcx .i-t{background:#1F1A6B;color:#fff}
 .blk .hcx :is(a,button,summary):focus-visible{outline:3px solid #F4C84A;outline-offset:2px;border-radius:6px}
 @media (prefers-reduced-motion:reduce){.blk .hcx .card{transition:none}}
+/* ---- in-page editor (pencil → passcode → edit text → save to GitHub content.json) ---- */
+#ed-pen{position:fixed;right:18px;bottom:22px;z-index:60;width:44px;height:44px;border-radius:50%;border:1.5px solid var(--ink);background:var(--sheet,#FDFBF6);display:grid;place-items:center;opacity:.55;transition:opacity .2s,transform .2s;box-shadow:2px 2px 0 var(--ink)}
+#ed-pen:hover,#ed-pen:focus-visible{opacity:1;transform:translateY(-1px)}
+#ed-pen svg{width:20px;height:20px}
+html.editing #ed-pen{display:none}
+#ed-bar{position:fixed;left:50%;top:12px;transform:translateX(-50%);z-index:70;display:none;align-items:center;gap:8px;flex-wrap:wrap;justify-content:center;background:var(--ink);color:#F9F2E9;padding:8px 10px 8px 16px;box-shadow:3px 3px 0 #A3301F;font:500 14px/1.2 "Onest",system-ui,sans-serif;max-width:calc(100vw - 24px)}
+html.editing #ed-bar{display:flex}
+#ed-bar .ed-msg{margin-right:6px}
+#ed-bar .ed-n{color:#FFD873}
+#ed-bar button,.ed-modal button{font:600 13px/1 "Onest",system-ui,sans-serif;letter-spacing:.04em;padding:9px 12px;border:1.5px solid #F9F2E9;background:transparent;color:#F9F2E9;cursor:pointer}
+#ed-bar button.pri,.ed-modal button.pri{background:#A3301F;border-color:#A3301F;color:#F9F2E9}
+#ed-bar button:disabled{opacity:.45;cursor:default}
+html.editing [data-ek]{outline:1.5px dashed rgba(163,48,31,.45);outline-offset:3px;cursor:text!important;border-radius:1px}
+html.editing [data-ek]:hover{outline-color:#A3301F;background:rgba(163,48,31,.05)}
+html.editing [data-ek]:focus{outline:2px solid #A3301F;background:rgba(255,216,115,.18)}
+html.editing [data-ek].ed-dirty{outline-style:solid;outline-color:#C79A22}
+html.editing [data-ek] *{cursor:text!important}
+.ed-modal{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:rgba(27,23,18,.45);padding:16px}
+.ed-modal form{background:var(--paper,#F9F2E9);color:var(--ink);border:1.5px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:24px;width:min(440px,100%);display:grid;gap:12px;font:400 15px/1.5 "Onest",system-ui,sans-serif;max-height:90vh;overflow:auto}
+.ed-modal h3{font:700 22px/1.2 var(--f-head);margin:0}
+.ed-modal p{margin:0;font-size:14px;color:#3F382F}
+.ed-modal label{display:grid;gap:4px;font-weight:600;font-size:13px;letter-spacing:.03em}
+.ed-modal input{font:400 15px/1.3 "Onest",system-ui,sans-serif;padding:10px 12px;border:1.5px solid var(--ink);background:#FDFBF6;color:var(--ink)}
+.ed-modal .row{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:4px}
+.ed-modal button{border-color:var(--ink);color:var(--ink)}
+.ed-modal .err{color:#A3301F;font-weight:600;min-height:1.2em}
+.ed-modal hr{border:0;border-top:1px solid var(--hair,#d8cfc2);margin:4px 0}
+.ed-modal a{color:#A3301F}
+#ed-toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%);z-index:90;background:var(--ink);color:#F9F2E9;padding:10px 16px;font:500 14px/1.3 "Onest",system-ui,sans-serif;box-shadow:3px 3px 0 #A3301F;max-width:min(520px,calc(100vw - 32px));text-align:center}
+@media (max-width:600px){#ed-pen{bottom:96px;right:12px}#ed-bar .ed-msg{width:100%;text-align:center;margin:0 0 4px}}
+
 </style>
 
 </head>
@@ -959,7 +996,7 @@ code.kbd{font-family:var(--f-type);font-size:.8em;border:1px solid var(--ink);bo
 </symbol></svg>
 <header class="mast wrap">
   <h1><a href="#work" class="lockup" aria-label="Joshua Nwabogor, front page"><svg class="mark" aria-hidden="true"><use href="#joshmark"/></svg><span class="sr">Joshua Nwabogor</span></a></h1>
-  <p class="motto">Technical Product Lead &amp; Design</p>
+  <p class="motto">Technical Product Lead &amp; Design Engineer</p>
 </header>
 <nav class="navbar" aria-label="Main"><div class="wrap">
   <span class="date"><a class="mini" href="#work" aria-label="Joshua Nwabogor, front page"><svg class="mark" aria-hidden="true"><use href="#joshmark"/></svg></a><span id="today"></span></span>
@@ -1437,7 +1474,7 @@ function viewWork(){
   ${lettersHTML()}`;
 }
 function lettersHTML(){
-  return `<div class="sechead"><h2>What people think about Joshua</h2></div>
+  return `<div class="sechead sh-sans"><h2>Testimonials</h2></div>
   <section class="letters">${TESTIMONIALS.map(q=>`
     <article>
       <h3>“${esc(q.h)}”</h3>
@@ -1495,13 +1532,13 @@ function viewProjects(){
 
   <div class="sechead"><h2>More case studies</h2></div>
   <section class="stories">${rest.map(p=>`
-    <a href="#${p.id}" id="pj-${p.id}">
+    <article id="pj-${p.id}">
       <span class="kicker">${esc(p.industry)} · ${esc(p.client)}</span>
-      ${cutting(p.cover, p.short, false, p)}
+      <a class="pic" href="#${p.id}" tabindex="-1" aria-hidden="true">${cutting(p.cover, p.short, false, p)}</a>
       <h3>${esc(p.title)}</h3>
       <p>${esc(p.summary)}</p>
-      <span class="more">Read case study <span aria-hidden="true">→</span></span>
-    </a>`).join("")}
+      <a class="more" href="#${p.id}">Read case study <span aria-hidden="true">→</span></a>
+    </article>`).join("")}
   </section>
   <a href="#process" class="strip" id="pj-process">
     <div class="strip-head"><span class="kicker">Inside this edition</span><h3>How the work gets done</h3></div>
@@ -1644,7 +1681,7 @@ function viewAbout(){
     <a class="wh-row" href="#${p.id}"><b>${esc(p.year)}</b><strong>${esc(p.client)}</strong><span class="r">${esc(p.role)}</span><span class="pr">${esc(p.title)}</span></a>`).join("")}
     <p class="wh-note">Years are the years of each project.</p>
   </section>
-  <div class="sechead"><h2>What people think about Joshua</h2></div>
+  <div class="sechead sh-sans"><h2>Testimonials</h2></div>
   <section class="letters">${TESTIMONIALS.map(q=>`
     <article>
       <h3>“${esc(q.h)}”</h3>
@@ -1753,6 +1790,8 @@ function drawMap(){
     if(el.closest("#map,#coords,#dock,.leaf,.zoom,.navbar,.casebar")) return;
     const r = el.getBoundingClientRect(); if(!r.width || !r.height) return;
     busy.push([r.top - mTop - 12, r.bottom - mTop + 12]); });
+  /* on the Case Studies page the equator runs along the bottom edge of the darker lead-story panel */
+  const leadEl = document.getElementById("pj-lead"), leadY = leadEl ? leadEl.getBoundingClientRect().bottom - mTop : null;
   document.documentElement.classList.remove("measuring");
   busy.sort((a,b) => a[0]-b[0]);
   const gaps = []; let cur = 0;
@@ -1764,15 +1803,19 @@ function drawMap(){
       const y = Math.min(Math.max(want, a+up), b-down), d = Math.abs(y-want);
       if(d < bd && !used.some(u => Math.abs(u-y) < 60)){ bd = d; best = y; } }
     if(best !== null) used.push(best); return best; };
-  const named = (lat, name, dash, a, w) => { const y=fit(yAtLat(lat), 20, 6); if(y===null||y<20||y>H-20) return "";
+  const named = (lat, name, dash, a, w, pre) => { const y = pre != null ? pre : fit(yAtLat(lat), 20, 6); if(y===null||y<20||y>H-20) return "";
     return `<path d="${line(0,y,W,y,.6,60)}" stroke="${INK(a)}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:""} fill="none"/>` + (y<260?"":
       `<text x="${small?W-8:W*.5}" y="${(y-7).toFixed(0)}" font-size="${small?9:10.5}" ${small?'text-anchor="end"':'text-anchor="middle"'} fill="${INK(a+.18)}" letter-spacing="3">${name}</text>`); };
-  const ye = fit(yAtLat(0), 26, 12); let eq = "";
+  /* on the home page the equator sits directly under the Tropic of Cancer, clear of the testimonials */
+  const tyHome = (leadY === null && document.querySelector(".ix-three")) ? fit(yAtLat(23.44), 20, 90) : null;
+  const ye = leadY !== null ? leadY + 2 : tyHome !== null ? tyHome + 38 : fit(yAtLat(0), 26, 12); let eq = "";
+  if (leadY !== null) used.push(ye);
+  const eqLabelY = leadY !== null ? ye + 24 : ye - 9;
   for(let x=0;x<W;x+=26) eq += `<rect x="${x}" y="${(ye+1).toFixed(1)}" width="13" height="3.2" fill="${INK(.16)}"/>`;
-  out.push(named(66.56,"ARCTIC CIRCLE · 66°33′N","2 6",.14,1) + named(23.44,"TROPIC OF CANCER · 23°26′N","9 6",.17,1) + (ye===null ? "" :
+  out.push(named(66.56,"ARCTIC CIRCLE · 66°33′N","2 6",.14,1) + named(23.44,"TROPIC OF CANCER · 23°26′N","9 6",.17,1,tyHome) + (ye===null ? "" :
     `<path d="${line(0,ye-1,W,ye-1,.5,60)}" stroke="${INK(.3)}" stroke-width="1.2" fill="none"/><path d="${line(0,ye+5.5,W,ye+5.5,.5,60)}" stroke="${INK(.22)}" fill="none"/>${eq}` +
-    `<text x="${small?W-8:W*.5}" y="${(ye-9).toFixed(0)}" font-size="${small?10:12}" ${small?'text-anchor="end"':'text-anchor="middle"'} fill="${INK(.5)}" letter-spacing="5">THE EQUATOR · 0°00′</text>`) +
-    named(-23.44,"TROPIC OF CAPRICORN · 23°26′S","9 6",.17,1) + named(-66.56,"ANTARCTIC CIRCLE · 66°33′S","2 6",.14,1));
+    `<text x="${small?W-8:W*.5}" y="${eqLabelY.toFixed(0)}" font-size="${small?10:12}" ${small?'text-anchor="end"':'text-anchor="middle"'} fill="${INK(.5)}" letter-spacing="5">THE EQUATOR · 0°00′</text>`) +
+    named(-23.44,"TROPIC OF CAPRICORN · 23°26′S","9 6",.17,1,tyHome !== null ? tyHome + 76 : null) + named(-66.56,"ANTARCTIC CIRCLE · 66°33′S","2 6",.14,1));
 
   /* accent tracks: removed, they distracted from the content */
   let tr = "";
@@ -1844,7 +1887,7 @@ addEventListener("scroll", ()=>{
 }, {passive:true});
 
 /* ---------- Scroll reveal ---------- */
-const ROWS = ".ix,.wh-row,.front,.sechead,.stories>a,.strip,.letters>article,.desk>div,.art-head,.facts,.art-hero,.blk,.next,.feature-head,.feature-head+div,.steps>div,.profile>div,.skills,.contact>*,.cgrid>div";
+const ROWS = ".ix,.wh-row,.front,.sechead,.stories>article,.strip,.letters>article,.desk>div,.art-head,.facts,.art-hero,.blk,.next,.feature-head,.feature-head+div,.steps>div,.profile>div,.skills,.contact>*,.cgrid>div";
 let pending = [];
 function checkReveal(){
   if (!pending.length) return;
@@ -1937,6 +1980,7 @@ function route(){
   else { curIdx += 1; try{ history.replaceState({i:curIdx}, ""); }catch(e){} }
   turnPage(()=>{
     app.innerHTML = html;
+    applyEdits(app);
     if (firstPaint) app.classList.add("first");
     window.scrollTo({top:0, behavior:"instant"});
     document.querySelectorAll("[data-nav]").forEach(a=>{ if(a.dataset.nav===navId) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
@@ -2008,6 +2052,177 @@ document.addEventListener("click", e=>{const b=e.target.closest(".flow .shot, .a
   const z=document.createElement("div"); z.className="zoom"; z.setAttribute("role","dialog"); z.setAttribute("aria-label",im.alt);
   z.innerHTML=`<img src="${im.src}" alt="${im.alt.replace(/"/g,"&quot;")}">`; const close=()=>{z.remove();removeEventListener("keydown",k)}; const k=ev=>{if(ev.key==="Escape")close()};
   z.addEventListener("click",close); addEventListener("keydown",k); document.body.appendChild(z);});
+/* ---- in-page editor ----------------------------------------------------------
+   The pencil (bottom right) asks for the passcode, then every block of text on the
+   page can be clicked and rewritten. Save writes the changes to content.json in the
+   GitHub repo (needs a GitHub access key, kept only in this browser). On load the
+   site reads content.json and swaps the saved text in. Each text is keyed by its page
+   and its original wording, so changing that wording in the code resets the edit. */
+const ED = { repo:"joshbog/porfolio", branch:"main", file:"content.json", salt:"josh-portfolio:" };
+let OVR = {}, OVR_PASS = null, PENDING = {}, NEWPASS = null, editing = false;
+const ED_SKIP = "#dock,#map,#coords,.leaf,#ed-bar,#ed-pen,.ed-modal,#ed-toast,.navbar,script,style,svg,video,.scr .bar,[aria-hidden='true'],.sr";
+const ED_INLINE = new Set(["A","B","STRONG","I","EM","BR","SPAN","CODE","SUP","SUB","SMALL","ABBR","MARK","U","S","Q","TIME","KBD"]);
+const edHash = s => { let h = 5381; for (let i=0;i<s.length;i++) h = ((h<<5)+h+s.charCodeAt(i))|0; return (h>>>0).toString(36); };
+const edText = el => el.textContent.replace(/\s+/g," ").trim();
+function edBlocks(root){
+  const out = [];
+  const walk = el => {
+    if (el.matches && el.matches(ED_SKIP)) return;
+    let own = false, inlineOnly = true;
+    for (const n of el.childNodes){
+      if (n.nodeType === 3 && n.textContent.trim()) own = true;
+      else if (n.nodeType === 1 && !ED_INLINE.has(n.tagName)) inlineOnly = false;
+    }
+    if (own && inlineOnly && edText(el).length > 1){ out.push(el); return; }
+    for (const c of el.children) walk(c);
+  };
+  walk(root); return out;
+}
+function edClean(html){
+  const t = document.createElement("template"); t.innerHTML = html;
+  const fix = node => { for (const c of [...node.childNodes]){
+    if (c.nodeType === 1){
+      if (!ED_INLINE.has(c.tagName) || c.tagName === "SCRIPT"){ c.replaceWith(document.createTextNode(c.textContent)); continue; }
+      for (const a of [...c.attributes]){ const keep = (a.name==="href" && /^(https:|mailto:|#)/i.test(a.value)) || a.name==="class" || a.name==="target" || a.name==="rel"; if(!keep) c.removeAttribute(a.name); }
+      fix(c);
+    } else if (c.nodeType !== 3) c.remove(); } };
+  fix(t.content); return t.innerHTML.replace(/&nbsp;/g," ");
+}
+function edScopeKey(root){ return root === app ? ((location.hash||"#work").slice(1)||"work") : "site"; }
+function applyEdits(root){
+  const scope = edScopeKey(root), seen = {};
+  for (const el of edBlocks(root)){
+    if (!el.dataset.eo) el.dataset.eo = edHash(edText(el));
+    const base = scope+"~"+el.dataset.eo; seen[base] = (seen[base]||0)+1;
+    const key = base+"~"+seen[base]; el.dataset.ek = key;
+    const v = key in PENDING ? PENDING[key] : OVR[key];
+    if (typeof v === "string" && el.innerHTML !== v) el.innerHTML = edClean(v);
+    if (editing) edArm(el);
+  }
+}
+function edArm(el){
+  el.contentEditable = "true"; el.spellcheck = true;
+  el.classList.toggle("ed-dirty", el.dataset.ek in PENDING);
+}
+function edAllRoots(){ return [document.querySelector("header.mast"), app, document.querySelector("footer")].filter(Boolean); }
+function edRefresh(){ edAllRoots().forEach(applyEdits); edCount(); }
+async function edLoad(){
+  const tries = [
+    ()=>fetch(`https://api.github.com/repos/${ED.repo}/contents/${ED.file}?ref=${ED.branch}`,{headers:{Accept:"application/vnd.github.raw+json"},cache:"no-store"}),
+    ()=>fetch(ED.file+"?v="+Date.now(),{cache:"no-store"})
+  ];
+  for (const t of tries){
+    try { const r = await t(); if (!r.ok) continue; const j = await r.json();
+      OVR = (j && typeof j.texts === "object") ? j.texts : {}; OVR_PASS = j && j.pass || null;
+      edRefresh(); try{ drawMap(); }catch(e){} return; } catch(e){}
+  }
+}
+async function edSha(s){ const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(ED.salt+s)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(""); }
+const edKey = { get(){ try{ return localStorage.getItem("ed-gh")||""; }catch(e){ return ""; } }, set(v){ try{ v ? localStorage.setItem("ed-gh",v) : localStorage.removeItem("ed-gh"); }catch(e){} } };
+function edToast(msg, ms=3200){ let t = document.getElementById("ed-toast"); if(!t){ t=document.createElement("div"); t.id="ed-toast"; t.setAttribute("role","status"); document.body.appendChild(t); } t.textContent = msg; clearTimeout(t._h); t._h = setTimeout(()=>t.remove(), ms); }
+function edModal(html, onSubmit){
+  const m = document.createElement("div"); m.className = "ed-modal";
+  m.innerHTML = `<form>${html}</form>`; document.body.appendChild(m);
+  const f = m.querySelector("form"), close = ()=>m.remove();
+  f.addEventListener("submit", async e=>{ e.preventDefault(); const err = f.querySelector(".err"); if(err) err.textContent=""; try{ if (await onSubmit(f) !== false) close(); }catch(x){ if(err) err.textContent = x.message||String(x); } });
+  f.querySelectorAll("[data-close]").forEach(b=>b.addEventListener("click", close));
+  m.addEventListener("click", e=>{ if(e.target===m) close(); });
+  addEventListener("keydown", function k(e){ if(e.key==="Escape"){ close(); removeEventListener("keydown",k); } });
+  setTimeout(()=>{ const i=f.querySelector("input"); if(i) i.focus(); }, 30);
+  return f;
+}
+function edOpen(){
+  if (!OVR_PASS){
+    edModal(`<h3>Set up editing</h3><p>Choose a passcode. You'll type it each time you start editing. It's saved with your first change.</p>
+      <label>New passcode<input type="password" name="a" autocomplete="new-password" required minlength="4"></label>
+      <label>Type it again<input type="password" name="b" autocomplete="new-password" required></label>
+      <p class="err"></p><div class="row"><button type="button" data-close>Cancel</button><button class="pri">Start editing</button></div>`,
+      async f=>{ const a=f.a.value, b=f.b.value; if(a!==b) throw new Error("The two passcodes don't match."); NEWPASS = await edSha(a); edStart(); });
+    return;
+  }
+  edModal(`<h3>Edit this site</h3><p>Enter your passcode to start editing.</p>
+    <label>Passcode<input type="password" name="a" autocomplete="current-password" required></label>
+    <p class="err"></p><div class="row"><button type="button" data-close>Cancel</button><button class="pri">Start editing</button></div>`,
+    async f=>{ if (await edSha(f.a.value) !== OVR_PASS) throw new Error("That passcode isn't right."); edStart(); });
+}
+function edStart(){
+  editing = true; document.documentElement.classList.add("editing"); edRefresh();
+  edToast("Click any text to change it. Press Save when you're done.");
+}
+function edStop(){
+  editing = false; document.documentElement.classList.remove("editing");
+  document.querySelectorAll("[data-ek]").forEach(el=>{ el.removeAttribute("contenteditable"); el.classList.remove("ed-dirty"); });
+}
+function edCount(){ const n = Object.keys(PENDING).length + (NEWPASS && NEWPASS!==OVR_PASS ? 1 : 0);
+  const c = document.querySelector("#ed-bar .ed-n"); if(c) c.textContent = n ? `${n} unsaved` : "No changes";
+  const s = document.getElementById("ed-save"); if(s) s.disabled = !n; return n; }
+function edSettings(){
+  edModal(`<h3>Editor settings</h3>
+    <label>GitHub access key<input type="password" name="k" autocomplete="off" placeholder="github_pat_…" value=""></label>
+    <p>Needed to save. Create a fine-grained key on GitHub with access to the <b>porfolio</b> repository only and <b>Contents: Read and write</b>. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a key</a>. It stays in this browser only. ${edKey.get() ? "A key is saved on this device; leave blank to keep it." : "No key saved on this device yet."}</p>
+    <hr><label>New passcode (optional)<input type="password" name="p" autocomplete="new-password" minlength="4"></label>
+    <hr><p>Undo edits that aren't saved yet, or put this page's text back to how it was before any saved edits.</p>
+    <div class="row" style="justify-content:flex-start"><button type="button" data-act="discard">Discard unsaved</button><button type="button" data-act="reset">Restore this page's original text</button>${edKey.get()?'<button type="button" data-act="forget">Remove key from this device</button>':""}</div>
+    <p class="err"></p><div class="row"><button type="button" data-close>Close</button><button class="pri">Done</button></div>`,
+    async f=>{ if (f.k.value.trim()) edKey.set(f.k.value.trim()); if (f.p.value){ NEWPASS = await edSha(f.p.value); } edCount(); });
+  const f = document.querySelector(".ed-modal:last-child form");
+  f.querySelector("[data-act=discard]").onclick = ()=>{ PENDING = {}; NEWPASS = null; f.parentNode.remove(); route(); edToast("Unsaved changes discarded."); };
+  f.querySelector("[data-act=reset]").onclick = ()=>{ const scope = (location.hash||"#work").slice(1)||"work";
+    Object.keys(OVR).forEach(k=>{ if(k.startsWith(scope+"~")) PENDING[k] = null; }); Object.keys(PENDING).forEach(k=>{ if(k.startsWith(scope+"~") && PENDING[k]!==null) delete PENDING[k]; });
+    f.parentNode.remove(); route(); edCount(); edToast("This page's original text is back. Press Save to keep it."); };
+  const fg = f.querySelector("[data-act=forget]"); if (fg) fg.onclick = ()=>{ edKey.set(""); f.parentNode.remove(); edToast("Key removed from this device."); };
+}
+async function edSave(){
+  if (!edCount()) return;
+  /* the claude.ai copy of the site can't reach GitHub (its pages may only load their own files):
+     there the changes are copied so they can be pasted into the Claude chat and published from there */
+  const handBack = async ()=>{ const texts = {}; for (const [k,v] of Object.entries(PENDING)) texts[k] = v;
+    const out = JSON.stringify({ "site-edits": texts, ...(NEWPASS ? {pass:NEWPASS} : {}) });
+    try{ await navigator.clipboard.writeText(out); edToast("This copy can't save to GitHub. Your changes are copied: paste them into the Claude chat and they'll be published.", 9000); }
+    catch(e){ edModal(`<h3>Copy your changes</h3><p>This copy of the site can't save to GitHub. Copy the text below and paste it into the Claude chat.</p><label>Changes<input name="c" readonly></label><div class="row"><button class="pri">Done</button></div>`, ()=>{}).c.value = out; } };
+  if (/(^|\.)claude\.(ai|site)$|claudeusercontent|anthropic/.test(location.hostname)) return handBack();
+  const key = edKey.get(); if (!key){ edSettings(); edToast("Add your GitHub access key to save."); return; }
+  const btn = document.getElementById("ed-save"); btn.disabled = true; btn.textContent = "Saving…";
+  const api = `https://api.github.com/repos/${ED.repo}/contents/${ED.file}`, H = {Authorization:"Bearer "+key, Accept:"application/vnd.github+json"};
+  try{
+    let sha, remote = {texts:{}, pass:null};
+    const g = await fetch(api+"?ref="+ED.branch, {headers:H, cache:"no-store"});
+    if (g.ok){ const j = await g.json(); sha = j.sha; try{ remote = JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,""))))); }catch(e){} }
+    else if (g.status === 401 || g.status === 403) throw new Error("GitHub didn't accept the key. Check it in Settings.");
+    else if (g.status !== 404) throw new Error("Couldn't reach GitHub ("+g.status+").");
+    if (remote.pass && OVR_PASS && remote.pass !== OVR_PASS) throw new Error("The passcode was changed elsewhere. Reload the page and try again.");
+    const texts = Object.assign({}, remote.texts||{});
+    for (const [k,v] of Object.entries(PENDING)){ if (v === null) delete texts[k]; else texts[k] = v; }
+    const body = { texts, pass: NEWPASS || remote.pass || OVR_PASS, updated: new Date().toISOString() };
+    const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(body, null, 1))));
+    const n = Object.keys(PENDING).length;
+    const p = await fetch(api, {method:"PUT", headers:H, body: JSON.stringify({message:`Edit site text (${n} change${n===1?"":"s"}) from the in-page editor`, content:b64, branch:ED.branch, ...(sha?{sha}:{})})});
+    if (!p.ok) throw new Error(p.status===401||p.status===403||p.status===404 ? "GitHub didn't accept the key. It needs Contents: Read and write on the porfolio repo." : p.status===409 ? "Someone saved at the same time. Press Save again." : "Saving failed ("+p.status+").");
+    OVR = texts; OVR_PASS = body.pass; PENDING = {}; NEWPASS = null;
+    document.querySelectorAll(".ed-dirty").forEach(el=>el.classList.remove("ed-dirty"));
+    edToast("Saved to GitHub. Visitors see it in about a minute.", 4200);
+  }catch(x){ if (x instanceof TypeError){ btn.textContent = "Save"; edCount(); return handBack(); } edToast(x.message||"Saving failed.", 6000); }
+  btn.textContent = "Save"; edCount();
+}
+(function edInit(){
+  const pen = document.createElement("button"); pen.id = "ed-pen"; pen.type = "button"; pen.setAttribute("aria-label","Edit this site"); pen.title = "Edit";
+  pen.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 013 3L8 18.5 4 20z"/><path d="M14.5 6l3.5 3.5"/></svg>`;
+  pen.addEventListener("click", edOpen); document.body.appendChild(pen);
+  const bar = document.createElement("div"); bar.id = "ed-bar"; bar.setAttribute("role","toolbar"); bar.setAttribute("aria-label","Editor");
+  bar.innerHTML = `<span class="ed-msg">Editing · <span class="ed-n">No changes</span></span><button type="button" id="ed-set">Settings</button><button type="button" id="ed-done">Done</button><button type="button" class="pri" id="ed-save" disabled>Save</button>`;
+  document.body.appendChild(bar);
+  bar.querySelector("#ed-set").onclick = edSettings; bar.querySelector("#ed-save").onclick = edSave;
+  bar.querySelector("#ed-done").onclick = ()=>{ if (edCount() && !confirm("You have unsaved changes. Stop editing anyway? They stay on this page until you reload.")) return; edStop(); };
+  addEventListener("input", e=>{ const el = e.target.closest && e.target.closest("[data-ek]"); if(!editing || !el) return;
+    PENDING[el.dataset.ek] = edClean(el.innerHTML); el.classList.add("ed-dirty"); edCount(); });
+  addEventListener("click", e=>{ if (editing && e.target.closest("[data-ek]")) { e.preventDefault(); } }, true);
+  addEventListener("paste", e=>{ if(!editing || !e.target.closest || !e.target.closest("[data-ek]")) return; e.preventDefault();
+    document.execCommand("insertText", false, (e.clipboardData||window.clipboardData).getData("text/plain").replace(/\s*\n\s*/g," ")); });
+  addEventListener("keydown", e=>{ if(editing && e.key==="Enter" && e.target.closest && e.target.closest("[data-ek]")){ e.preventDefault(); e.target.closest("[data-ek]").blur(); } });
+  addEventListener("beforeunload", e=>{ if (editing && Object.keys(PENDING).length){ e.preventDefault(); e.returnValue=""; } });
+  edLoad();
+})();
+
 route();
 </script>
 
