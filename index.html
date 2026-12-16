@@ -681,6 +681,18 @@ body{position:relative}
 .ix-three .ix:last-child{border-bottom:0}
 .ix-three h2{font-size:clamp(34px,4.6vw,64px)}
 .ix-three p{max-width:60ch}
+/* home: masthead and the three section rows fit in the first screen */
+body.home .lockup .mark{width:clamp(64px,min(7vw,10vh),104px);height:clamp(64px,min(7vw,10vh),104px)}
+body.home .lockup{padding-block:clamp(4px,1vh,12px) 0}
+body.home .mast{padding-block:clamp(10px,1.6vh,18px) 2px}
+body.home .motto{font-size:clamp(17px,min(1.9vw,3vh),26px);margin:4px 0 8px}
+body.home #app{padding-top:0}
+body.home .ix-three{margin-top:clamp(6px,1.2vh,14px)}
+body.home .ix-three .ix,body.home .ix-three .ix:nth-child(n){padding:clamp(14px,3.2vh,34px) 0}
+body.home .ix-three h2{font-size:clamp(32px,min(4.2vw,7.4vh),60px)}
+body.home .ix-three .txt{gap:8px}
+body.home .ix-three p{font-size:16px}
+body.home .ix .num{font-size:clamp(40px,min(4.4vw,7.4vh),60px)}
 .ix .go{font-family:var(--f-head);font-size:.95em;line-height:.8;vertical-align:-.02em;margin-left:.08em;color:var(--red);display:inline-block;transition:transform .2s ease}
 a.ix:hover .go{transform:translateX(4px)}
 .ix{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-content:start;text-decoration:none;color:inherit;
@@ -1805,18 +1817,27 @@ function drawMap(){
       if(d < bd && !used.some(u => Math.abs(u-y) < 60)){ bd = d; best = y; } }
     if(best !== null) used.push(best); return best; };
   const named = (lat, name, dash, a, w, pre) => { const y = pre != null ? pre : fit(yAtLat(lat), 20, 6); if(y===null||y<20||y>H-20) return "";
-    return `<path d="${line(0,y,W,y,.6,60)}" stroke="${INK(a)}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:""} fill="none"/>` + (y<260?"":
+    return `<path d="${line(0,y,W,y,.6,60)}" stroke="${INK(a)}" stroke-width="${w}" ${dash?`stroke-dasharray="${dash}"`:""} fill="none"/>` + ((y<260 && pre==null) || y<22 ?"":
       `<text x="${small?W-8:W*.5}" y="${(y-7).toFixed(0)}" font-size="${small?9:10.5}" ${small?'text-anchor="end"':'text-anchor="middle"'} fill="${INK(a+.18)}" letter-spacing="3">${name}</text>`); };
   /* on the home page the equator sits directly under the Tropic of Cancer, clear of the testimonials */
-  const tyHome = (leadY === null && document.querySelector(".ix-three")) ? fit(yAtLat(23.44), 20, 90) : null;
-  const ye = leadY !== null ? leadY + 2 : tyHome !== null ? tyHome + 38 : fit(yAtLat(0), 26, 12); let eq = "";
+  /* home: the equator alone in the gap above the testimonials, the Tropic of Cancer at the top of the page,
+     the Tropic of Capricorn after the testimonials */
+  const homeEl = leadY === null && document.querySelector(".ix-three"), relY = el => el ? el.getBoundingClientRect() : null;
+  let tyHome = null, tsHome = null, yeHome = null;
+  if (homeEl){
+    const sh = relY(document.querySelector(".ix-grid+.sechead")), lt = relY(document.querySelector(".letters"));
+    yeHome = homeEl.getBoundingClientRect().bottom - mTop + 2; used.push(yeHome);   /* right on the rule under the three rows */
+    tyHome = 26; used.push(tyHome);   /* above the JOSH mark */
+    if (lt) tsHome = fit(lt.bottom - mTop + 40, 20, 6);
+  }
+  const ye = leadY !== null ? leadY + 2 : homeEl ? yeHome : fit(yAtLat(0), 26, 12); let eq = "";
   if (leadY !== null) used.push(ye);
-  const eqLabelY = leadY !== null ? ye + 24 : ye - 9;
+  const eqLabelY = (leadY !== null || homeEl) ? ye + 24 : ye - 9;
   for(let x=0;x<W;x+=26) eq += `<rect x="${x}" y="${(ye+1).toFixed(1)}" width="13" height="3.2" fill="${INK(.16)}"/>`;
-  out.push(named(66.56,"ARCTIC CIRCLE · 66°33′N","2 6",.14,1) + named(23.44,"TROPIC OF CANCER · 23°26′N","9 6",.17,1,tyHome) + (ye===null ? "" :
+  out.push((homeEl ? "" : named(66.56,"ARCTIC CIRCLE · 66°33′N","2 6",.14,1)) + (homeEl && tyHome === null ? "" : named(23.44,"TROPIC OF CANCER · 23°26′N","9 6",.17,1,tyHome)) + (ye===null ? "" :
     `<path d="${line(0,ye-1,W,ye-1,.5,60)}" stroke="${INK(.3)}" stroke-width="1.2" fill="none"/><path d="${line(0,ye+5.5,W,ye+5.5,.5,60)}" stroke="${INK(.22)}" fill="none"/>${eq}` +
     `<text x="${small?W-8:W*.5}" y="${eqLabelY.toFixed(0)}" font-size="${small?10:12}" ${small?'text-anchor="end"':'text-anchor="middle"'} fill="${INK(.5)}" letter-spacing="5">THE EQUATOR · 0°00′</text>`) +
-    named(-23.44,"TROPIC OF CAPRICORN · 23°26′S","9 6",.17,1,tyHome !== null ? tyHome + 76 : null) + named(-66.56,"ANTARCTIC CIRCLE · 66°33′S","2 6",.14,1));
+    (homeEl && tsHome === null ? "" : named(-23.44,"TROPIC OF CAPRICORN · 23°26′S","9 6",.17,1,tsHome)) + named(-66.56,"ANTARCTIC CIRCLE · 66°33′S","2 6",.14,1));
 
   /* accent tracks: removed, they distracted from the content */
   let tr = "";
@@ -1987,6 +2008,7 @@ function route(){
     document.querySelectorAll("[data-nav]").forEach(a=>{ if(a.dataset.nav===navId) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
     document.title = title;
     document.body.classList.toggle("case", id==="projects" || !!PROJECTS.find(x=>x.id===id));
+    document.body.classList.toggle("home", navId==="work");
     spy();
     renderResults();
     revealRows();
