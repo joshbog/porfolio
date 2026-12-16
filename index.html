@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Courier+Prime:wght@400;700&family=Caveat:wght@500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Old+Standard+TT:ital,wght@0,400;0,700;1,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Courier+Prime:wght@400;700&family=Caveat:wght@500;700&family=Jost:wght@500;600&display=swap">
 <style>
 /* Layout: a broadsheet. Masthead + dateline, ruled columns, articles with taped paper cuttings; page-turn between views. Single paper look (Enmero's #F9F2E9 ground). */
 :root{
@@ -49,7 +49,11 @@ p{margin:0}
 .mast{padding-block:22px 4px;border-bottom:3px double var(--ink)}
 .mast h1{font-family:var(--f-mast);font-weight:400;font-size:clamp(46px,9.4vw,124px);line-height:.95;text-align:center;letter-spacing:0;white-space:nowrap}
 .mast h1 a{text-decoration:none}
-.motto{text-align:center;font-family:var(--f-head);font-style:italic;font-size:17px;color:var(--ink-2);margin:4px 0 12px}
+/* the JOSH mark lockup, in the favicon's style: crossed circle + geometric caps */
+.lockup{display:inline-flex;align-items:center;justify-content:center;gap:clamp(14px,2vw,28px);font-family:"Jost",Futura,"Century Gothic",sans-serif;font-weight:500;text-transform:uppercase;letter-spacing:.14em;font-size:clamp(26px,5.6vw,76px);line-height:1;padding-block:clamp(8px,1.4vw,18px)}
+.lockup .mark{width:clamp(88px,10vw,140px);height:clamp(88px,10vw,140px);flex:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.motto{text-align:center;font-family:var(--f-head);font-weight:700;font-size:clamp(20px,2.3vw,30px);letter-spacing:.04em;color:var(--ink);margin:8px 0 14px}
 .navbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--paper) var(--noise);border-bottom:1px solid var(--ink)}
 .navbar .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px 20px;padding-block:8px}
 .navbar .date{font-family:var(--f-type);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-2);display:flex;align-items:center;gap:14px;min-width:0}
@@ -57,8 +61,9 @@ p{margin:0}
 .navbar .links a{font-family:var(--f-type);font-size:13px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;padding:4px 2px;border-bottom:2px solid transparent}
 .navbar .links a:hover{color:var(--red)}
 .navbar .links a[aria-current="page"]{border-bottom-color:var(--red);color:var(--red)}
-.navbar .mini{font-family:var(--f-mast);font-size:22px;letter-spacing:0;text-transform:none;text-decoration:none;color:var(--ink);display:none;line-height:1}
-.scrolled .navbar .mini{display:inline}
+.navbar .mini{font-family:"Jost",Futura,"Century Gothic",sans-serif;font-weight:500;font-size:15px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--ink);display:none;line-height:1;align-items:center;gap:9px;white-space:nowrap}
+.navbar .mini .mark{width:28px;height:28px;flex:none}
+.scrolled .navbar .mini{display:inline-flex}
 .scrolled .navbar #today{display:none}
 .navbar .cta{justify-self:end}
 @media (max-width:760px){
@@ -232,6 +237,12 @@ a:hover .patch{transform:rotate(0deg) scale(1.01)}
   box-shadow:4px 4px 0 var(--red);transition:transform .15s ease,box-shadow .15s ease,background .15s ease;justify-self:start;width:max-content;max-width:100%}
 .btn:hover,.more:hover,.cta:hover,a:hover>.more,a:hover .more,.btn:focus-visible,.cta:focus-visible{transform:translate(-2px,-2px);box-shadow:6px 6px 0 var(--ink);background:var(--red);border-color:var(--red);color:var(--paper)}
 .btn:active,.cta:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--ink)}
+.btn.resume{font-size:clamp(16px,1.6vw,19px);padding:20px 32px 20px 26px;gap:14px;background:var(--red);border-color:var(--red);color:var(--paper);box-shadow:6px 6px 0 var(--ink)}
+.btn.resume svg{width:28px;height:28px;flex:none}
+.btn.resume:hover,.btn.resume:focus-visible{background:var(--ink);border-color:var(--ink);box-shadow:8px 8px 0 var(--red)}
+.resume-row{display:flex;justify-content:center;padding-block:clamp(28px,4vw,48px) clamp(12px,2vw,24px)}
+.feature-head .resume-row{padding-block:22px 0}
+@media (max-width:600px){.btn.resume{width:100%}}
 .btn.ghost{background:transparent;color:var(--ink);box-shadow:4px 4px 0 var(--ink)}
 .btn.ghost:hover{background:var(--ink);color:var(--paper);border-color:var(--ink);box-shadow:6px 6px 0 var(--red)}
 .cta{padding:9px 16px;min-height:40px;font-size:12.5px;box-shadow:3px 3px 0 var(--red)}
@@ -383,6 +394,16 @@ footer a:hover{color:var(--red)}
 /* ---- scroll reveal: each row rises onto the page ---- */
 .rv{opacity:0;transform:translateY(34px);transition:opacity .75s cubic-bezier(.2,.7,.2,1) var(--rd,0ms),transform .85s cubic-bezier(.2,.7,.2,1) var(--rd,0ms)}
 .rv.in{opacity:1;transform:none}
+/* footsteps: tiny prints trail the mouse and fade almost at once */
+.steps-trail{position:fixed;inset:0;pointer-events:none;z-index:45;overflow:hidden}
+.steps-trail i{position:absolute;left:0;top:0;width:11px;height:20px;margin:-10px 0 0 -5.5px;background:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 18'%3E%3Cpath d='M5 .8C7.6.8 8.6 3.4 8.4 6.2 8.2 8.6 7 10 5 10S1.7 8.6 1.6 6.2C1.4 3.4 2.4.8 5 .8z' fill='%231B1712'/%3E%3Cpath d='M5 11.6c1.7 0 2.6 1.2 2.5 2.7C7.4 16 6.4 17.2 5 17.2S2.6 16 2.5 14.3C2.4 12.8 3.3 11.6 5 11.6z' fill='%231B1712'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.38;animation:stepfade .7s ease-out forwards}
+@keyframes stepfade{0%{opacity:.42}60%{opacity:.18}100%{opacity:0}}
+/* sketched cursor: cream arrow everywhere, red arrow on anything you can click (hatched, double-stroked like a pen sketch) */
+@media (pointer:fine){
+  html{cursor:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='42' viewBox='0 0 40 42'%3E%3Cpath d='M5.5 3.5C5.2 12 5.6 22.8 6.4 31.6c2.4-2.5 4.6-4.9 7-7.3 2 4 3.9 8.1 6.3 11.8 1.7-.7 3.3-1.5 4.8-2.4-1.9-4-3.9-7.9-5.9-11.9 3.3-.3 6.7-.3 10.1-.8C22.4 15.4 13.8 9.2 5.5 3.5z' fill='%23FFFCF6'/%3E%3Cpath d='M8.5 10l2-2M8.6 14.2l4.6-4.4M8.8 18.5l7.4-6.8M9 22.6l9.8-8.9M9.4 26.4l12.3-10.9M12.6 27.6l5.6-5' fill='none' stroke='%231B1712' stroke-width='.8' stroke-linecap='round' opacity='.35'/%3E%3Cpath d='M5.5 3.5C5.2 12 5.6 22.8 6.4 31.6c2.4-2.5 4.6-4.9 7-7.3 2 4 3.9 8.1 6.3 11.8 1.7-.7 3.3-1.5 4.8-2.4-1.9-4-3.9-7.9-5.9-11.9 3.3-.3 6.7-.3 10.1-.8C22.4 15.4 13.8 9.2 5.5 3.5z' fill='none' stroke='%231B1712' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M6.4 4.6C6.6 13.4 6.9 22.4 7.3 30.4M7.6 30.2c2.1-2.3 4.1-4.4 6.2-6.6M13.9 24.4c2.1 3.9 3.8 7.9 6 11.3M20.1 35.3c1.5-.6 3-1.4 4.3-2.2M24.2 32.8c-2-4-4-7.8-6-11.7M18.4 20.9c3.2-.4 6.6-.5 9.8-1M28.1 19.6C21.8 14.7 13.6 9 6.6 4.4' fill='none' stroke='%231B1712' stroke-width='1' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E") 6 4, auto}
+  a,button,summary,label,[role=button],[data-jump],.dk-item{cursor:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='42' viewBox='0 0 40 42'%3E%3Cpath d='M5.5 3.5C5.2 12 5.6 22.8 6.4 31.6c2.4-2.5 4.6-4.9 7-7.3 2 4 3.9 8.1 6.3 11.8 1.7-.7 3.3-1.5 4.8-2.4-1.9-4-3.9-7.9-5.9-11.9 3.3-.3 6.7-.3 10.1-.8C22.4 15.4 13.8 9.2 5.5 3.5z' fill='%23C2412B'/%3E%3Cpath d='M8.5 10l2-2M8.6 14.2l4.6-4.4M8.8 18.5l7.4-6.8M9 22.6l9.8-8.9M9.4 26.4l12.3-10.9M12.6 27.6l5.6-5' fill='none' stroke='%231B1712' stroke-width='.8' stroke-linecap='round' opacity='.35'/%3E%3Cpath d='M5.5 3.5C5.2 12 5.6 22.8 6.4 31.6c2.4-2.5 4.6-4.9 7-7.3 2 4 3.9 8.1 6.3 11.8 1.7-.7 3.3-1.5 4.8-2.4-1.9-4-3.9-7.9-5.9-11.9 3.3-.3 6.7-.3 10.1-.8C22.4 15.4 13.8 9.2 5.5 3.5z' fill='none' stroke='%231B1712' stroke-width='2.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M6.4 4.6C6.6 13.4 6.9 22.4 7.3 30.4M7.6 30.2c2.1-2.3 4.1-4.4 6.2-6.6M13.9 24.4c2.1 3.9 3.8 7.9 6 11.3M20.1 35.3c1.5-.6 3-1.4 4.3-2.2M24.2 32.8c-2-4-4-7.8-6-11.7M18.4 20.9c3.2-.4 6.6-.5 9.8-1M28.1 19.6C21.8 14.7 13.6 9 6.6 4.4' fill='none' stroke='%231B1712' stroke-width='1' stroke-linecap='round' opacity='.6'/%3E%3C/svg%3E") 6 4, pointer}
+  input,textarea,[contenteditable]{cursor:text}
+}
 .measuring .rv,.measuring .tear,.measuring .patch{transform:none!important;transition:none!important}
 .rv .tear,.rv .patch{transition:transform 1s cubic-bezier(.2,.8,.2,1) calc(var(--rd,0ms) + 120ms)}
 .rv:not(.in) .tear,.rv:not(.in) .patch{transform:rotate(calc(var(--tilt,0deg) * 3 + 2.5deg)) translateY(14px) scale(.97)}
@@ -645,6 +666,14 @@ body{position:relative}
 .ix-intro{display:flex;justify-content:space-between;align-items:baseline;gap:12px 24px;flex-wrap:wrap;padding-block:clamp(40px,6vw,72px) 22px;border-bottom:4px solid var(--ink)}
 .ix-intro p{font-family:var(--f-head);font-style:italic;font-size:clamp(20px,2.4vw,28px);color:var(--ink-2);max-width:40ch}
 .ix-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-bottom:1px solid var(--ink)}
+/* home: three sections, titles only */
+.ix-three{grid-template-columns:1fr;margin-top:clamp(20px,3vw,40px)}
+.ix-three .ix,.ix-three .ix:nth-child(n){min-height:0;padding:clamp(28px,3.6vw,52px) 0;border-right:0;border-bottom:1px solid var(--hair)}
+.ix-three .ix:last-child{border-bottom:0}
+.ix-three h2{font-size:clamp(34px,4.6vw,64px)}
+.ix-three p{max-width:60ch}
+.ix .go{font-family:var(--f-head);font-size:.95em;line-height:.8;vertical-align:-.02em;margin-left:.08em;color:var(--red);display:inline-block;transition:transform .2s ease}
+a.ix:hover .go{transform:translateX(4px)}
 .ix{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-content:start;text-decoration:none;color:inherit;
   padding:clamp(32px,4vw,56px) clamp(20px,3vw,40px) clamp(36px,4.5vw,64px);border-bottom:1px solid var(--hair);min-width:0}
 .ix:nth-child(odd){padding-left:0;border-right:1px solid var(--hair)}
@@ -667,7 +696,9 @@ a.ix:hover h2{color:var(--red)}
 .ix-social .mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding-top:14px}
 .ix-social .addr{font-family:var(--f-type);font-weight:700;font-size:15px;user-select:all;word-break:break-all}
 @media (max-width:820px){
-  .ix-grid{grid-template-columns:1fr}
+  .ix-grid,.ix-three{grid-template-columns:1fr}
+  .ix-three .ix,.ix-three .ix:nth-child(n){padding-inline:0;border-right:0;min-height:0;border-bottom:1px solid var(--hair)}
+  .ix-three .ix:last-child{border-bottom:0}
   .ix,.ix:nth-child(odd),.ix:nth-child(even){padding-inline:0;border-right:0;border-bottom:1px solid var(--hair)}
   .ix:last-child{border-bottom:0}
   .ix .tear,.ix .patch{grid-row:auto;grid-column:1;width:150px;justify-self:start}
@@ -918,12 +949,18 @@ code.kbd{font-family:var(--f-type);font-size:.8em;border:1px solid var(--ink);bo
 
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="joshmark" viewBox="0 0 100 100">
+  <circle cx="50" cy="50" r="49" fill="#E6DED2"/>
+  <path d="M25 25L75 75M75 25L25 75" stroke="#1B1712" stroke-width="4.2" stroke-linecap="butt"/>
+  <g font-family="Jost,Futura,'Century Gothic',sans-serif" font-weight="500" font-size="21" fill="#1B1712" text-anchor="middle">
+    <text x="50" y="29">J</text><text x="76" y="57.5">O</text><text x="50" y="86">S</text><text x="24" y="57.5">H</text></g>
+</symbol></svg>
 <header class="mast wrap">
-  <h1><a href="#work">Joshua Nwabogor</a></h1>
-  <p class="motto">Product design and engineering, from first interview to shipped interface</p>
+  <h1><a href="#work" class="lockup" aria-label="Joshua Nwabogor, front page"><svg class="mark" aria-hidden="true"><use href="#joshmark"/></svg><span class="sr">Joshua Nwabogor</span></a></h1>
+  <p class="motto">Technical Product Lead &amp; Design</p>
 </header>
 <nav class="navbar" aria-label="Main"><div class="wrap">
-  <span class="date"><a class="mini" href="#work">Joshua Nwabogor</a><span id="today"></span></span>
+  <span class="date"><a class="mini" href="#work" aria-label="Joshua Nwabogor, front page"><svg class="mark" aria-hidden="true"><use href="#joshmark"/></svg></a><span id="today"></span></span>
   <span class="links">
     <a href="#work" data-nav="work">Home</a>
     <a href="#projects" data-nav="projects">Projects</a>
@@ -943,14 +980,13 @@ code.kbd{font-family:var(--f-type);font-size:.8em;border:1px solid var(--ink);bo
   <a class="dk-item" data-dock="cases" href="#projects" aria-label="Case studies" style="--dot:#3E6A9A"><span class="dk-tip">Case studies</span><svg viewBox="0 0 60 60" aria-hidden="true"><defs><pattern id="dkh2" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3.6" stroke="#3E6A9A" stroke-width="1.8"/></pattern></defs><g stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="54" height="54" rx="12" fill="#FFFCF6" stroke="#1B1712" stroke-width="2.2"/><path d="M15 4.2C26 3.4 38 3.6 46 4c6 .4 9.6 3.8 9.9 10.2.5 10 .3 22-.2 32-.4 5.8-4 9.5-10 9.7-11 .5-21 .3-31-.2-6-.4-9.4-4-9.6-9.8C4.6 35 4.7 25 5 14.5 5.4 8 8.8 4.6 15 4.2z" fill="none" stroke="#1B1712" stroke-width="1" opacity=".45"/></g><g filter="url(#dkInk)" stroke="#1B1712" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21.5h10l3 3.5h15.5V41.5H15z" fill="url(#dkh2)"/><path d="M15 27.5h28.5" fill="none"/><g transform="translate(.9 .7)" opacity=".35" fill="none"><path d="M15 21.5h10l3 3.5h15.5V41.5H15z" fill="none"/><path d="M15 27.5h28.5" fill="none"/></g></g></svg></a>
   <a class="dk-item" data-dock="about" href="#about" aria-label="Profile" style="--dot:#6B4E8A"><span class="dk-tip">Profile</span><svg viewBox="0 0 60 60" aria-hidden="true"><defs><pattern id="dkh3" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3.6" stroke="#6B4E8A" stroke-width="1.8"/></pattern></defs><g stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="54" height="54" rx="12" fill="#FFFCF6" stroke="#1B1712" stroke-width="2.2"/><path d="M15 4.2C26 3.4 38 3.6 46 4c6 .4 9.6 3.8 9.9 10.2.5 10 .3 22-.2 32-.4 5.8-4 9.5-10 9.7-11 .5-21 .3-31-.2-6-.4-9.4-4-9.6-9.8C4.6 35 4.7 25 5 14.5 5.4 8 8.8 4.6 15 4.2z" fill="none" stroke="#1B1712" stroke-width="1" opacity=".45"/></g><g filter="url(#dkInk)" stroke="#1B1712" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="30" cy="24.5" r="6.5" fill="url(#dkh3)"/><path d="M17.5 43.5c1.5-7.5 6.5-10.5 12.5-10.5s11 3 12.5 10.5" fill="url(#dkh3)"/><g transform="translate(.9 .7)" opacity=".35" fill="none"><circle cx="30" cy="24.5" r="6.5" fill="none"/><path d="M17.5 43.5c1.5-7.5 6.5-10.5 12.5-10.5s11 3 12.5 10.5" fill="none"/></g></g></svg></a>
   <a class="dk-item" data-dock="process" href="#process" aria-label="Process" style="--dot:#C79A22"><span class="dk-tip">Process</span><svg viewBox="0 0 60 60" aria-hidden="true"><defs><pattern id="dkh4" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3.6" stroke="#C79A22" stroke-width="1.8"/></pattern></defs><g stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="54" height="54" rx="12" fill="#FFFCF6" stroke="#1B1712" stroke-width="2.2"/><path d="M15 4.2C26 3.4 38 3.6 46 4c6 .4 9.6 3.8 9.9 10.2.5 10 .3 22-.2 32-.4 5.8-4 9.5-10 9.7-11 .5-21 .3-31-.2-6-.4-9.4-4-9.6-9.8C4.6 35 4.7 25 5 14.5 5.4 8 8.8 4.6 15 4.2z" fill="none" stroke="#1B1712" stroke-width="1" opacity=".45"/></g><g filter="url(#dkInk)" stroke="#1B1712" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 16.5h26V44H17z" fill="#FFFCF6"/><path d="M17 16.5h26v7H17z" fill="url(#dkh4)"/><path d="M21.5 30h17M21.5 35h17M21.5 40h11" fill="none"/><g transform="translate(.9 .7)" opacity=".35" fill="none"><path d="M17 16.5h26V44H17z" fill="none"/><path d="M17 16.5h26v7H17z" fill="none"/><path d="M21.5 30h17M21.5 35h17M21.5 40h11" fill="none"/></g></g></svg></a>
-  <a class="dk-item" data-dock="linkedin" href="https://www.linkedin.com/in/joshuanwabogor/" target="_blank" rel="noopener" aria-label="LinkedIn" style="--dot:#4E7A57"><span class="dk-tip">LinkedIn</span><svg viewBox="0 0 60 60" aria-hidden="true"><defs><pattern id="dkh5" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3.6" stroke="#4E7A57" stroke-width="1.8"/></pattern></defs><g stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="54" height="54" rx="12" fill="#FFFCF6" stroke="#1B1712" stroke-width="2.2"/><path d="M15 4.2C26 3.4 38 3.6 46 4c6 .4 9.6 3.8 9.9 10.2.5 10 .3 22-.2 32-.4 5.8-4 9.5-10 9.7-11 .5-21 .3-31-.2-6-.4-9.4-4-9.6-9.8C4.6 35 4.7 25 5 14.5 5.4 8 8.8 4.6 15 4.2z" fill="none" stroke="#1B1712" stroke-width="1" opacity=".45"/></g><g filter="url(#dkInk)" stroke="#1B1712" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="16.5" y="16.5" width="27" height="27" rx="4" fill="url(#dkh5)"/><path d="M23 28v9.5M23 23.3v.2M28.5 37.5V28M28.5 31.5c0-2.4 1.8-3.8 3.9-3.8s3.6 1.4 3.6 3.8v6" fill="none" stroke-width="2.6"/><g transform="translate(.9 .7)" opacity=".35" fill="none"><rect x="16.5" y="16.5" width="27" height="27" rx="4" fill="none"/><path d="M23 28v9.5M23 23.3v.2M28.5 37.5V28M28.5 31.5c0-2.4 1.8-3.8 3.9-3.8s3.6 1.4 3.6 3.8v6" fill="none" stroke-width="2.6"/></g></g></svg></a>
   <span class="dk-sep" aria-hidden="true"></span>
   <a class="dk-item" data-dock="contact" href="#contact" aria-label="Let's talk" style="--dot:#2F6E8E"><span class="dk-tip">Let's talk</span><svg viewBox="0 0 60 60" aria-hidden="true"><defs><pattern id="dkh6" width="3.6" height="3.6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="3.6" stroke="#2F6E8E" stroke-width="1.8"/></pattern></defs><g stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="54" height="54" rx="12" fill="#FFFCF6" stroke="#1B1712" stroke-width="2.2"/><path d="M15 4.2C26 3.4 38 3.6 46 4c6 .4 9.6 3.8 9.9 10.2.5 10 .3 22-.2 32-.4 5.8-4 9.5-10 9.7-11 .5-21 .3-31-.2-6-.4-9.4-4-9.6-9.8C4.6 35 4.7 25 5 14.5 5.4 8 8.8 4.6 15 4.2z" fill="none" stroke="#1B1712" stroke-width="1" opacity=".45"/></g><g filter="url(#dkInk)" stroke="#1B1712" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 20.5h30v20H15z" fill="url(#dkh6)"/><path d="M15.5 21 30 32.5 44.5 21" fill="none"/><path d="M15.5 40 25.5 30.5M44.5 40 34.5 30.5" fill="none" stroke-width="1.6"/><g transform="translate(.9 .7)" opacity=".35" fill="none"><path d="M15 20.5h30v20H15z" fill="none"/><path d="M15.5 21 30 32.5 44.5 21" fill="none"/><path d="M15.5 40 25.5 30.5M44.5 40 34.5 30.5" fill="none" stroke-width="1.6"/></g></g></svg></a>
 </nav>
 
 <footer><div class="wrap">
   <span>Printed in Canada · © 2026 Joshua Nwabogor</span>
-  <span><a href="https://www.linkedin.com/in/joshuanwabogor/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://www.behance.net/joshbogs/" target="_blank" rel="noopener">Behance</a> · <a href="https://twitter.com/josh_bogs" target="_blank" rel="noopener">X</a> · <a href="https://www.instagram.com/josh.bogs/" target="_blank" rel="noopener">Instagram</a></span>
+  <span><a href="https://www.linkedin.com/in/joshuanwabogor/" target="_blank" rel="noopener">LinkedIn</a></span>
 </div></footer>
 
 <script>
@@ -962,7 +998,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":
 const PROJECTS = [
   { id:"enmero", headline:"Enmero Help Centre",
     title:"Enmero Help Centre", short:"Enmero Help Centre",
-    year:"2026", client:"Enmero", role:"Product lead & Designer (Content & Architecture)", industry:"Health & social care",
+    year:"2026", client:"Enmero", role:"Technical Product Lead", industry:"Health & social care",
     tags:["Product design","Content design","Information architecture"],
     cover:"enmero-hc-home.webp", video:"enmero-hc-live", live:"help.enmero.com",
     stats:[["7/7","Modules covered"],["32","Guide pages"],["211","Anonymised screenshots"]],
@@ -977,7 +1013,7 @@ const PROJECTS = [
         callout:"A self-serve manual that matches the app exactly, protects every real person in it, and is easy to keep current."},
       {h:"The content problem", p:["Underneath the brief was a content problem, in three parts:"],
         list:["The rules lived in people's heads.","Staff used shorthand the app never shows: POC, OGC, H2A.","The menu said where things were, not how to get a job done."]},
-      {h:"My role", html:`<div class="aud one"><div><span class="type">Me</span><h4>Product lead & Designer (Content & Architecture)</h4><p>Lead Enmero and designed the app and its design language. For the Help Centre: mapped every flow and its business rules, designed the structure, the guide template and the vocabulary, wrote the privacy rules, and edited and approved every release.</p></div></div>`},
+      {h:"My role", html:`<div class="aud one"><div><span class="type">Me</span><h4>Technical Product Lead</h4><p>Lead Enmero and designed the app and its design language. For the Help Centre: mapped every flow and its business rules, designed the structure, the guide template and the vocabulary, wrote the privacy rules, and edited and approved every release.</p></div></div>`},
       {h:"Mapping the rules", p:["Before anything was written, I walked every flow end to end and captured it as an ordered, labelled set of screenshots. Each set became the source of truth for one guide.","Where the app hid a rule, I wrote it down in plain words: one active Reablement package per person, credential checks before approval, four different ways to add someone. Where the order of a flow was ambiguous, I settled it before drafting began, so no guide was built on a guess."]},
       {h:"Information architecture", p:["I made four structural calls:"],
 
@@ -1379,49 +1415,39 @@ function cutting(file, alt, sq, p){
 const meta = p => [p.client, p.industry, p.year].filter(Boolean).map(esc).join(" · ");
 
 function viewWork(){
-  const faac=[["F","Functional","it solves the actual problem, checked with users before it's polished"],["A","Aesthetically pleasing","it appeals to the people it's for, not the design team"],["A","Accessible","it works for everyone, including people the brief forgot"],["C","Converts","it moves the number the business cares about"]];
-  const run=`<span class="tk-lead">A good design must be</span>`+faac.map(f=>`<span class="tk-item"><b>${f[0]}</b><strong>${f[1]}</strong> — ${esc(f[2])}</span>`).join("");
-  const years = PROJECTS.map(p=>+p.year).filter(Boolean);
+  const industries = ["fintech","banking","health","edtech","e-commerce"];
   return `
-  <div class="ticker" aria-label="A good design must be: functional, aesthetically pleasing, accessible, and it converts">
-    <span class="tk-tag">Editorial</span>
-    <div class="tk-window" aria-hidden="true"><div class="tk-track"><div class="tk-run">${run}</div><div class="tk-run">${run}</div></div></div>
-  </div>
-  <div class="ix-intro"><p>Product designer and engineer. Four sections in this edition; start wherever you like.</p><span class="kicker">In this edition</span></div>
-  <nav class="ix-grid" aria-label="Sections">
+  <nav class="ix-grid ix-three" aria-label="Sections">
     <a class="ix" href="#projects">
       <span class="num" aria-hidden="true">I</span>
-      <div class="txt"><span class="kicker">Section I</span><h2>My projects</h2>
-        <p>${PROJECTS.length} case studies in fintech, banking, health, edtech and e-commerce, ${Math.min(...years)}–${Math.max(...years)}.</p>
-        <ul>${PROJECTS.map(p=>`<li><span>${esc(p.short)}</span><span>${esc(p.year)}</span></li>`).join("")}</ul></div>
-      <span class="more">Open projects <span aria-hidden="true">→</span></span>
+      <div class="txt"><h2>My projects <span class="go" aria-hidden="true">→</span></h2>
+        <p>${PROJECTS.length} case studies across ${industries.length} industries: ${industries.slice(0,-1).join(", ")} and ${industries[industries.length-1]}.</p></div>
     </a>
     <a class="ix" href="#about">
       <span class="num" aria-hidden="true">II</span>
-      <div class="txt"><span class="kicker">Section II</span><h2>Profile &amp; work history</h2>
-        <p>Who I am, what I do, the teams I've worked with, and what they say about it.</p></div>
-      <span class="more">Read the profile <span aria-hidden="true">→</span></span>
-      ${cutting("Group-2.webp","Joshua Nwabogor", true)}
+      <div class="txt"><h2>Profile &amp; work history <span class="go" aria-hidden="true">→</span></h2></div>
     </a>
     <a class="ix" href="#process">
       <span class="num" aria-hidden="true">III</span>
-      <div class="txt"><span class="kicker">Section III</span><h2>Process</h2>
-        <p>Four stages from research to handover, and the methods behind every case study.</p></div>
-      <span class="more">See my process <span aria-hidden="true">→</span></span>
+      <div class="txt"><h2>Process &amp; education <span class="go" aria-hidden="true">→</span></h2></div>
     </a>
-    <div class="ix ix-social">
-      <span class="num" aria-hidden="true">IV</span>
-      <div class="txt"><span class="kicker">Section IV</span><h2>Socials</h2>
-        <ul>
-          <li><a href="https://www.linkedin.com/in/joshuanwabogor/" target="_blank" rel="noopener"><span>LinkedIn</span><span>↗</span></a></li>
-          <li><a href="https://www.behance.net/joshbogs/" target="_blank" rel="noopener"><span>Behance</span><span>↗</span></a></li>
-          <li><a href="https://twitter.com/josh_bogs" target="_blank" rel="noopener"><span>X / Twitter</span><span>↗</span></a></li>
-          <li><a href="https://www.instagram.com/josh.bogs/" target="_blank" rel="noopener"><span>Instagram</span><span>↗</span></a></li>
-        </ul>
-        <div class="mailrow"><span class="addr" id="addr">${EMAIL}</span><button class="btn solid" id="copy" type="button">Copy email</button><span class="toast" id="toast" aria-live="polite"></span></div>
-      </div>
-    </div>
-  </nav>`;
+  </nav>
+  ${lettersHTML()}`;
+}
+function lettersHTML(){
+  return `<div class="sechead"><h2>What people think about Joshua</h2></div>
+  <section class="letters">${TESTIMONIALS.map(q=>`
+    <article>
+      <h3>“${esc(q.h)}”</h3>
+      <p>${esc(q.t)}</p>
+      <div class="sig">${cutting(q.photo, q.by, true)}<div><b>${esc(q.by)}</b><span>${esc(q.role)}</span></div></div>
+    </article>`).join("")}
+  </section>`;
+}
+/* résumé: opens the PDF in a new tab (artifact pages can't start downloads) */
+const RESUME = "https://github.com/joshbog/porfolio/raw/main/Joshua-Nwabogor-Resume.pdf";
+function resumeBtn(){
+  return `<a class="btn resume" href="${RESUME}" target="_blank" rel="noopener"><svg viewBox="0 0 28 28" aria-hidden="true"><path d="M14.2 3.6c-.3 5.6-.1 11.3.1 16.9M7.8 14.6c2.1 2.2 4.2 4.4 6.4 6.4 2.1-2.2 4.2-4.4 6.2-6.6M5.4 24.6c5.8-.4 11.6-.3 17.3.1" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Download résumé</a>`;
 }
 
 const BACK_ICON = `<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3.2c8.6-.3 14.6 6 14.8 14.6.2 8.4-6.1 15-14.6 15C9.6 32.9 3.3 26.7 3.2 18.2 3.1 9.6 9.4 3.5 18 3.2z" fill="#FFFCF6" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M21.5 11.5 14.5 18l7 6.5M15 18h11" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
@@ -1592,6 +1618,7 @@ function viewAbout(){
     <span class="kicker">Section II · Profile &amp; work history</span>
     <h1>The designer who builds what he draws</h1>
     <p class="deck" style="max-width:52ch">Joshua Nwabogor on people-first products, fintech, and designing with the build in mind.</p>
+    <div class="resume-row">${resumeBtn()}</div>
   </header>
   <section class="profile">
     ${patch("Group-2.webp","Joshua Nwabogor",{tilt:-1.6,tape:"t2"})}
@@ -1615,7 +1642,7 @@ function viewAbout(){
     <a class="wh-row" href="#${p.id}"><b>${esc(p.year)}</b><strong>${esc(p.client)}</strong><span class="r">${esc(p.role)}</span><span class="pr">${esc(p.title)}</span></a>`).join("")}
     <p class="wh-note">Years are the years of each project.</p>
   </section>
-  <div class="sechead"><h2>Letters to the editor</h2></div>
+  <div class="sechead"><h2>What people think about Joshua</h2></div>
   <section class="letters">${TESTIMONIALS.map(q=>`
     <article>
       <h3>“${esc(q.h)}”</h3>
@@ -1633,10 +1660,7 @@ function viewContact(){
     <div class="cgrid">
       <div><span class="kicker">Location</span><p>Canada.<br>Working remotely from anywhere.</p></div>
       <div><span class="kicker">Elsewhere</span>
-        <a href="https://www.linkedin.com/in/joshuanwabogor/" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <a href="https://www.behance.net/joshbogs/" target="_blank" rel="noopener">Behance ↗</a>
-        <a href="https://twitter.com/josh_bogs" target="_blank" rel="noopener">X / Twitter ↗</a>
-        <a href="https://www.instagram.com/josh.bogs/" target="_blank" rel="noopener">Instagram ↗</a></div>
+        <a href="https://www.linkedin.com/in/joshuanwabogor/" target="_blank" rel="noopener">LinkedIn ↗</a></div>
       <div><span class="kicker">Good fit</span><p>Fintech and banking, SaaS and enterprise tools, conversion work on growth teams.</p></div>
     </div>
   </section>`;
@@ -1902,32 +1926,6 @@ function turnPage(render, back){
 /* direction: browser history entries carry an index, so Back (or the browser's back button) turns the page in reverse */
 let curIdx = 0, backClick = false;
 addEventListener("click", e=>{ if (e.target.closest(".cb-back")) backClick = true; }, true);
-/* page-turn sound, made in the browser: a crinkly paper swish, then a soft landing */
-let actx = null;
-function paperSound(back){
-  try{
-    actx = actx || new (window.AudioContext||window.webkitAudioContext)();
-    if (actx.state === "suspended") actx.resume();
-    const t0 = actx.currentTime + .02, dur = .55, sr = actx.sampleRate;
-    const buf = actx.createBuffer(1, Math.ceil(sr*dur), sr), d = buf.getChannelData(0);
-    let crinkle = 0;
-    for (let i=0;i<d.length;i++){ if (Math.random() < .004) crinkle = 1; crinkle *= .996; d[i] = (Math.random()*2-1) * (.55 + crinkle*.9); }
-    const src = actx.createBufferSource(); src.buffer = buf;
-    const bp = actx.createBiquadFilter(); bp.type = "bandpass"; bp.Q.value = .8;
-    bp.frequency.setValueAtTime(back?3200:900, t0); bp.frequency.exponentialRampToValueAtTime(back?900:3200, t0+dur*.7);
-    const hp = actx.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 350;
-    const g = actx.createGain(); g.gain.setValueAtTime(0, t0);
-    g.gain.linearRampToValueAtTime(.16, t0+.08); g.gain.linearRampToValueAtTime(.09, t0+.32); g.gain.exponentialRampToValueAtTime(.001, t0+dur);
-    src.connect(bp).connect(hp).connect(g).connect(actx.destination); src.start(t0); src.stop(t0+dur);
-    /* the page settling */
-    const tl = t0 + .62, lb = actx.createBuffer(1, Math.ceil(sr*.12), sr), ld = lb.getChannelData(0);
-    for (let i=0;i<ld.length;i++) ld[i] = (Math.random()*2-1) * Math.pow(1 - i/ld.length, 3);
-    const ls = actx.createBufferSource(); ls.buffer = lb;
-    const lp = actx.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 1400;
-    const lg = actx.createGain(); lg.gain.value = .12;
-    ls.connect(lp).connect(lg).connect(actx.destination); ls.start(tl);
-  }catch(e){}
-}
 function route(){
   const id = (location.hash||"#work").slice(1) || "work";
   const [html, navId, title] = viewFor(id);
@@ -1935,7 +1933,6 @@ function route(){
   const st = history.state;
   if (st && typeof st.i === "number"){ if (st.i < curIdx) back = true; curIdx = st.i; }
   else { curIdx += 1; try{ history.replaceState({i:curIdx}, ""); }catch(e){} }
-  if (!firstPaint) paperSound(back);
   turnPage(()=>{
     app.innerHTML = html;
     if (firstPaint) app.classList.add("first");
@@ -1962,6 +1959,25 @@ function route(){
 document.getElementById("today").textContent = new Date().toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
 addEventListener("scroll", ()=>document.body.classList.toggle("scrolled", nav.getBoundingClientRect().top<=1 && scrollY>40), {passive:true});
 addEventListener("hashchange", route);
+/* footsteps behind the mouse (mouse only, never with reduced motion) */
+(()=>{
+  if (reduce || !matchMedia("(hover:hover) and (pointer:fine)").matches) return;
+  const box = document.createElement("div"); box.className = "steps-trail"; box.setAttribute("aria-hidden","true"); document.body.appendChild(box);
+  let lx = null, ly = 0, left = false, acc = 0; const STRIDE = 30;
+  addEventListener("mousemove", e => {
+    if (lx === null){ lx = e.clientX; ly = e.clientY; return; }
+    const dx = e.clientX-lx, dy = e.clientY-ly, d = Math.hypot(dx,dy); if (!d) return;
+    acc += d; if (acc < STRIDE) { lx = e.clientX; ly = e.clientY; return; }
+    acc = 0; left = !left;
+    const a = Math.atan2(dy,dx), side = left ? -7 : 7;
+    const x = e.clientX + Math.cos(a+Math.PI/2)*side, y = e.clientY + Math.sin(a+Math.PI/2)*side;
+    const s = document.createElement("i");
+    s.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${(a*180/Math.PI+90).toFixed(0)}deg)`;
+    s.addEventListener("animationend", ()=>s.remove());
+    box.appendChild(s); if (box.childElementCount > 40) box.firstChild.remove();
+    lx = e.clientX; ly = e.clientY;
+  }, {passive:true});
+})();
 /* case-study sub nav: jump to a section, and keep the current one highlighted */
 function barH(){ const b=document.querySelector(".casebar"); return b ? b.getBoundingClientRect().height : 0; }
 let spyHold = 0;
