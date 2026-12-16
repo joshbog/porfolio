@@ -463,7 +463,7 @@ main,.mast,footer{overflow-x:clip}
 .sechead{margin-top:var(--gap-row);margin-bottom:12px}
 .front>*{padding-bottom:32px}
 .front+.sechead{margin-top:clamp(64px,8vw,112px)}
-.ix-grid+.sechead{margin-top:160px}
+.ix-grid+.sechead{margin-top:120px}
 .sechead.sh-sans h2{font-family:var(--f-body);font-weight:600;letter-spacing:.2em}
 @media (max-width:600px){.sechead h2{white-space:normal;text-align:center;letter-spacing:.14em;line-height:1.4}}
 .stories>article{padding-top:40px;padding-bottom:var(--gap-in)}
@@ -688,13 +688,14 @@ body.home .mast{padding-block:clamp(12px,2.2vh,22px) 2px}
 body.home .motto{font-size:clamp(17px,min(1.9vw,3vh),26px);margin:4px 0 8px}
 body.home #app{padding-top:0}
 body.home .ix-three{margin-top:clamp(6px,1.2vh,14px)}
-body.home .ix-three .ix,body.home .ix-three .ix:nth-child(n){padding:clamp(10px,1.9vh,28px) 0}
+body.home .ix-three .ix,body.home .ix-three .ix:nth-child(n){padding:clamp(16px,3vh,36px) 0}
 body.home .ix-three h2{font-size:clamp(30px,min(4.2vw,6.4vh),60px)}
 body.home .ix-three .txt{gap:8px}
 body.home .ix-three p{font-size:16px}
 body.home .ix .num{font-size:clamp(36px,min(4.4vw,6.4vh),60px)}
 .ix .go{font-family:var(--f-head);font-size:.95em;line-height:.8;vertical-align:-.02em;margin-left:.08em;color:var(--red);display:inline-block;transition:transform .2s ease}
 a.ix:hover .go{transform:translateX(4px)}
+.ix .go{-webkit-text-stroke:.045em currentColor;paint-order:stroke fill}
 .ix{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px 28px;align-content:start;text-decoration:none;color:inherit;
   padding:clamp(32px,4vw,56px) clamp(20px,3vw,40px) clamp(36px,4.5vw,64px);border-bottom:1px solid var(--hair);min-width:0}
 .ix:nth-child(odd){padding-left:0;border-right:1px solid var(--hair)}
