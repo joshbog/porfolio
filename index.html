@@ -841,16 +841,16 @@ body.case .mast,body.case .navbar{display:none}
 .cb-nav::-webkit-scrollbar{display:none}
 /* header: counter + current section + reading progress; the full list drops down */
 
-.casebar .cb-mid{position:relative;justify-self:center;min-width:0;max-width:100%}
-.casebar .cb-now{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;max-width:100%;padding:8px 14px;border-radius:20px;font-family:var(--f-type);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);transition:background .2s ease}
+.casebar .cb-mid{position:relative;justify-self:center;width:min(440px,100%);min-width:0}
+.casebar .cb-now{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:12px;width:100%;padding:8px 14px;border-radius:20px;font-family:var(--f-type);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);transition:background .2s ease}
 .casebar .cb-now:hover,.casebar .cb-now[aria-expanded="true"]{background:rgba(27,23,18,.06)}
 .casebar .cb-now:focus-visible{outline:3px solid var(--red);outline-offset:2px}
 .casebar .cb-count{flex:none;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums;letter-spacing:.06em}
-.casebar .cb-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.casebar .cb-chev{flex:none;width:12px;height:12px;transition:transform .2s ease}
+.casebar .cb-title{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.casebar .cb-chev{flex:none;width:12px;height:12px;margin-left:auto;transition:transform .2s ease}
 .casebar .cb-now[aria-expanded="true"] .cb-chev{transform:rotate(180deg)}
 .casebar .cb-prog{position:absolute;left:0;right:0;bottom:-3px;height:3px;pointer-events:none}
-.casebar .cb-prog i{display:block;height:100%;width:var(--p,0%);background:var(--red)}
+.casebar .cb-prog i{display:block;height:100%;width:100%;background:var(--red);transform:scaleX(var(--p,0));transform-origin:0 50%;will-change:transform}
 .casebar .cb-nav{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);width:min(380px,92vw);max-height:min(70vh,640px);overflow-y:auto;overflow-x:hidden;-webkit-mask-image:none;mask-image:none;scrollbar-width:thin;
   border-radius:18px;background:#FFFCF6;border:1px solid rgba(27,23,18,.14);
   box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(27,23,18,.07)}
@@ -861,7 +861,7 @@ body.case .mast,body.case .navbar{display:none}
 .casebar .cb-nav button:hover{color:var(--red);background:rgba(27,23,18,.04)}
 .casebar .cb-nav button[aria-current]{color:var(--ink);font-weight:700;border-bottom-color:transparent;background:rgba(163,48,31,.07)}
 .casebar .cb-nav button[aria-current] .n{color:var(--red)}
-@media (max-width:760px){.casebar .cb-mid{grid-column:1/-1;order:3;justify-self:stretch;border-top:1px solid var(--hair);display:flex;justify-content:center}.cb-nav{border-top:0}.cb-now{font-size:11.5px;padding:10px 8px}.cb-nav button{padding:9px 12px;font-size:15px}}
+@media (max-width:760px){.casebar .cb-mid{grid-column:1/-1;order:3;justify-self:stretch;width:auto;border-top:1px solid var(--hair);display:flex}.cb-nav{border-top:0}.cb-now{font-size:11.5px;padding:10px 8px}.cb-nav button{padding:9px 12px;font-size:15px}}
 /* left section rail: dashes, expanding to section names on hover */
 .rail{display:none;position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:40}
 @media (min-width:1360px){body.case .rail{display:block}}
@@ -2107,6 +2107,7 @@ function turnPage(render, back){
 /* direction: browser history entries carry an index, so Back (or the browser's back button) turns the page in reverse */
 let curIdx = 0, backClick = false;
 addEventListener("click", e=>{ if (e.target.closest(".cb-back")) backClick = true; }, true);
+app.addEventListener("animationend", e=>{ if(e.target===app) app.classList.remove("first","under"); });
 function route(){
   const id = (location.hash||"#work").slice(1) || "work";
   const [html, navId, title] = viewFor(id);
@@ -2169,13 +2170,13 @@ let spyHold = 0;
 function cbNow(i){
   const bs=document.querySelectorAll("#app .cb-nav button"); if(!bs.length) return;
   const c=document.querySelector("#app .cb-count"), t=document.querySelector("#app .cb-title"), pad=n=>String(n).padStart(2,"0");
-  if(c) c.textContent=`${pad(i+1)} / ${pad(bs.length)}`;
-  if(t && bs[i]) t.textContent=bs[i].lastChild.textContent;
+  const cv=`${pad(i+1)} / ${pad(bs.length)}`; if(c && c.textContent!==cv) c.textContent=cv;
+  if(t && bs[i] && t.textContent!==bs[i].lastChild.textContent) t.textContent=bs[i].lastChild.textContent;
 }
 function cbProg(){
   const bar=document.querySelector("#app .cb-prog i"); if(!bar) return;
   const max=document.documentElement.scrollHeight-innerHeight;
-  bar.style.setProperty("--p", (max>0 ? Math.min(100, Math.max(0, scrollY/max*100)) : 0).toFixed(2)+"%");
+  bar.style.setProperty("--p", (max>0 ? Math.min(1, Math.max(0, scrollY/max)) : 0).toFixed(4));
 }
 addEventListener("scroll", ()=>requestAnimationFrame(cbProg), {passive:true});
 addEventListener("resize", cbProg);
