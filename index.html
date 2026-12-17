@@ -733,6 +733,16 @@ a.ix:hover .go{transform:translateX(4px)}
 .ix .more{grid-column:1;margin-top:8px}
 .ix .tear,.ix .patch{grid-column:2;grid-row:3/6;width:clamp(120px,14vw,180px);align-self:end}
 a.ix:hover h2{color:var(--red)}
+/* home: testimonials open in place */
+.ix-acc{display:block}
+.ix-acc summary{list-style:none;cursor:pointer}
+.ix-acc summary::-webkit-details-marker{display:none}
+.ix-acc summary:hover h2{color:var(--red)}
+.ix-acc summary:hover .go{transform:translateX(4px)}
+.ix-acc[open] .go,.ix-acc[open] summary:hover .go{transform:rotate(90deg)}
+.ix-acc summary:focus-visible{outline:3px solid var(--red);outline-offset:6px}
+.ix-acc .letters{margin-top:clamp(20px,3vh,32px);border-top:1px solid var(--hair)}
+.ix-acc .sig .tear{width:60px;grid-column:auto;grid-row:auto;align-self:auto}
 .ix-social li{padding:0;border:0}
 .ix-social a{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;text-decoration:none;font-size:clamp(20px,2.2vw,26px);font-family:var(--f-head);border-bottom:1px dotted var(--hair);padding:10px 0;min-height:44px}
 .ix-social a span:last-child{font-family:var(--f-type);font-size:12px;color:var(--muted)}
@@ -821,7 +831,7 @@ a.wh-row:hover strong{color:var(--red)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.dock{background:rgba(255,252,246,.94)}}
 /* ---- case-study header: back, section menu, logo ---- */
 body.case .mast,body.case .navbar{display:none}
-.casebar{position:sticky;top:env(safe-area-inset-top,0px);z-index:12;margin:-28px 0 0;background:var(--paper) var(--noise);border-bottom:3px double var(--ink)}
+.casebar{position:sticky;top:env(safe-area-inset-top,0px);z-index:38;margin:-28px 0 0;background:var(--paper) var(--noise);border-bottom:3px double var(--ink)}
 .cb-in{max-width:var(--wrap);margin-inline:auto;padding:10px 0;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:24px}
 .cb-back{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-family:var(--f-type);font-weight:700;font-size:14.5px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;padding:4px 0}
 .cb-back svg{width:36px;height:36px;flex:none;transition:transform .2s ease}
@@ -829,6 +839,52 @@ body.case .mast,body.case .navbar{display:none}
 .cb-back:hover svg{transform:translateX(-3px)}
 .cb-nav{overflow-x:auto;scrollbar-width:none;-webkit-mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,transparent,#000 28px,#000 calc(100% - 28px),transparent)}
 .cb-nav::-webkit-scrollbar{display:none}
+/* header: counter + current section + reading progress; the full list drops down */
+
+.casebar .cb-mid{position:relative;justify-self:center;min-width:0;max-width:100%}
+.casebar .cb-now{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;max-width:100%;padding:8px 14px;border-radius:20px;font-family:var(--f-type);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink);transition:background .2s ease}
+.casebar .cb-now:hover,.casebar .cb-now[aria-expanded="true"]{background:rgba(27,23,18,.06)}
+.casebar .cb-now:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.casebar .cb-count{flex:none;font-weight:700;color:var(--red);font-variant-numeric:tabular-nums;letter-spacing:.06em}
+.casebar .cb-title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.casebar .cb-chev{flex:none;width:12px;height:12px;transition:transform .2s ease}
+.casebar .cb-now[aria-expanded="true"] .cb-chev{transform:rotate(180deg)}
+.casebar .cb-prog{position:absolute;left:0;right:0;bottom:-3px;height:3px;pointer-events:none}
+.casebar .cb-prog i{display:block;height:100%;width:var(--p,0%);background:var(--red)}
+.casebar .cb-nav{position:absolute;top:calc(100% + 12px);left:50%;transform:translateX(-50%);width:min(380px,92vw);max-height:min(70vh,640px);overflow-y:auto;overflow-x:hidden;-webkit-mask-image:none;mask-image:none;scrollbar-width:thin;
+  border-radius:18px;background:#FFFCF6;border:1px solid rgba(27,23,18,.14);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(27,23,18,.07)}
+.casebar .cb-nav[hidden]{display:none}
+.casebar .cb-track{display:grid;gap:1px;width:auto;margin:0;padding:8px}
+.casebar .cb-nav button{display:flex;gap:12px;align-items:baseline;padding:8px 12px;border-bottom:0;border-radius:10px;font-family:var(--f-body);font-size:15px;letter-spacing:0;text-transform:none;color:var(--ink-2);white-space:normal}
+.casebar .cb-nav button .n{flex:none;font-family:var(--f-type);font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums}
+.casebar .cb-nav button:hover{color:var(--red);background:rgba(27,23,18,.04)}
+.casebar .cb-nav button[aria-current]{color:var(--ink);font-weight:700;border-bottom-color:transparent;background:rgba(163,48,31,.07)}
+.casebar .cb-nav button[aria-current] .n{color:var(--red)}
+@media (max-width:760px){.casebar .cb-mid{grid-column:1/-1;order:3;justify-self:stretch;border-top:1px solid var(--hair);display:flex;justify-content:center}.cb-nav{border-top:0}.cb-now{font-size:11.5px;padding:10px 8px}.cb-nav button{padding:9px 12px;font-size:15px}}
+/* left section rail: dashes, expanding to section names on hover */
+.rail{display:none;position:fixed;left:16px;top:50%;transform:translateY(-50%);z-index:40}
+@media (min-width:1360px){body.case .rail{display:block}}
+.rail-in{position:relative;display:grid;gap:1px;padding:12px 10px;max-height:78vh;overflow-y:auto;scrollbar-width:none}
+.rail-in::-webkit-scrollbar{display:none}
+.rail button{all:unset;cursor:pointer;display:flex;align-items:center;gap:12px;padding:5px 6px;border-radius:3px;font:14px/1.25 var(--f-body);color:var(--ink-2)}
+.rail .d{flex:none;width:18px;height:3px;border-radius:2px;background:rgba(27,23,18,.25);transition:width .2s ease,background .2s ease}
+.rail .t{max-width:0;opacity:0;overflow:hidden;white-space:nowrap;transition:max-width .25s ease,opacity .2s ease}
+.rail button[aria-current] .d{width:30px;background:var(--red)}
+.rail button[aria-current]{color:var(--ink);font-weight:700}
+/* same liquid glass as the dock */
+.rail{border-radius:20px;background:linear-gradient(135deg,rgba(255,255,255,.58),rgba(255,252,246,.24) 55%,rgba(255,255,255,.4));
+  -webkit-backdrop-filter:blur(22px) saturate(185%);backdrop-filter:blur(22px) saturate(185%);border:1px solid rgba(255,255,255,.8);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 1px rgba(27,23,18,.07),inset 0 0 18px rgba(255,255,255,.28);
+  transition:background .2s ease}
+.rail::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(120% 90% at 18% -10%,rgba(255,255,255,.7),rgba(255,255,255,0) 55%),radial-gradient(80% 70% at 100% 120%,rgba(255,255,255,.35),rgba(255,255,255,0) 60%)}
+.rail:hover,.rail:focus-within{background:linear-gradient(135deg,rgba(255,255,255,.78),rgba(255,252,246,.55) 55%,rgba(255,255,255,.7))}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.rail{background:rgba(255,252,246,.94)}}
+.rail:hover .t,.rail:focus-within .t{max-width:280px;opacity:1}
+.rail button:hover{color:var(--red)}.rail button:hover .d{background:var(--red)}
+.rail button:focus-visible{outline:3px solid var(--red);outline-offset:1px}
+@media (prefers-reduced-motion:reduce){.rail .d,.rail .t,.rail-in{transition:none}}
 .cb-track{display:flex;gap:4px;width:max-content;margin-inline:auto;padding:0 28px}
 .cb-nav button{all:unset;cursor:pointer;font-family:var(--f-type);font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap;padding:8px 10px;border-bottom:2px solid transparent}
 .cb-nav button:hover{color:var(--red)}
@@ -1525,24 +1581,28 @@ function viewWork(){
   return `
   <nav class="ix-grid ix-three" aria-label="Sections">
     <a class="ix" href="#projects">
-      <span class="num" aria-hidden="true">I</span>
       <div class="txt"><h2>My projects <span class="go" aria-hidden="true">→</span></h2>
         <p>${PROJECTS.length} case studies across ${industries.length} industries: ${industries.slice(0,-1).join(", ")} and ${industries[industries.length-1]}.</p></div>
     </a>
     <a class="ix" href="#about">
-      <span class="num" aria-hidden="true">II</span>
       <div class="txt"><h2>Profile &amp; work history <span class="go" aria-hidden="true">→</span></h2></div>
     </a>
     <a class="ix" href="#process">
-      <span class="num" aria-hidden="true">III</span>
       <div class="txt"><h2>Process &amp; education <span class="go" aria-hidden="true">→</span></h2></div>
     </a>
-  </nav>
-  ${lettersHTML()}`;
+    <details class="ix ix-acc">
+      <summary><div class="txt"><h2>Testimonials <span class="go" aria-hidden="true">→</span></h2>
+        <p>Letters from people I've worked with.</p></div></summary>
+      ${lettersBody()}
+    </details>
+  </nav>`;
 }
 function lettersHTML(){
   return `<div class="sechead sh-sans"><h2>Testimonials</h2></div>
-  <section class="letters">${TESTIMONIALS.map(q=>`
+  ${lettersBody()}`;
+}
+function lettersBody(){
+  return `<section class="letters">${TESTIMONIALS.map(q=>`
     <article>
       <h3>“${esc(q.h)}”</h3>
       <p>${esc(q.t)}</p>
@@ -1562,9 +1622,13 @@ const HOME_ICON = `<svg viewBox="0 0 36 36" aria-hidden="true"><path d="M18 3.2c
 function subbar(back, items){
   return `<div class="casebar"><div class="cb-in">
     <a class="cb-back" href="${back.href}">${back.icon}<span>${esc(back.label)}</span></a>
-    <nav class="cb-nav" aria-label="On this page"><div class="cb-track">${items.map(it=>`<button type="button" data-jump="${it[0]}">${esc(it[1])}</button>`).join("")}</div></nav>
+    <div class="cb-mid">
+      <button type="button" class="cb-now" aria-expanded="false" aria-controls="cb-list" aria-label="Sections on this page"><span class="cb-count">01 / ${String(items.length).padStart(2,"0")}</span><span class="cb-title">${esc(items[0][1])}</span><svg class="cb-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <nav class="cb-nav" id="cb-list" aria-label="On this page" hidden><div class="cb-track">${items.map((it,i)=>`<button type="button" data-jump="${it[0]}"><span class="n">${String(i+1).padStart(2,"0")}</span>${esc(it[1])}</button>`).join("")}</div></nav>
+    </div>
     <a class="cb-logo" href="#work" aria-label="Joshua Nwabogor, front page"><img src="img/favicon-192.png" alt="" width="40" height="40"></a>
-  </div></div>`;
+  </div><span class="cb-prog" aria-hidden="true"><i></i></span></div>
+  <nav class="rail" aria-label="Sections"><div class="rail-in">${items.map(it=>`<button type="button" data-jump="${it[0]}"><span class="d" aria-hidden="true"></span><span class="t">${esc(it[1])}</span></button>`).join("")}</div></nav>`;
 }
 function viewProjects(){
   const [lead, ...rest] = PROJECTS;
@@ -1668,12 +1732,13 @@ function viewProcess(){
     ["Deliver + hand over","Give engineering everything it needs to build it right.",["Hi-fi prototyping","Design systems","Wireframe annotation","Design presentations","HTML / CSS"]]
   ];
   return `
-  <header class="feature-head">
+  ${subbar({href:"#work",label:"Home",icon:HOME_ICON}, [["pr-intro","Overview"],["pr-sketch","The process"],...phases.map((ph,i)=>["pr-"+(i+1),ph[0]]),["pr-hire","Work with me"]])}
+  <header class="feature-head" id="pr-intro">
     <span class="kicker">Feature · How the work gets done</span>
     <h1>Simple at its core, adapted to every project</h1>
     <p class="deck" style="max-width:52ch">The approach changes with the nature and scope of each project, but it always moves through these four stages.</p>
   </header>
-  <div style="max-width:980px;margin:34px auto 30px"><figure class="patch t2 sketchfig" style="--tilt:-.5deg"><div class="sketch"><svg class="sk-wide" viewBox="0 0 1100 330" role="img" aria-label="Process: empathise or discover, then ideate or define, then design and test in a loop, then deliver"><defs>
+  <div id="pr-sketch" style="max-width:980px;margin:34px auto 30px"><figure class="patch t2 sketchfig" style="--tilt:-.5deg"><div class="sketch"><svg class="sk-wide" viewBox="0 0 1100 330" role="img" aria-label="Process: empathise or discover, then ideate or define, then design and test in a loop, then deliver"><defs>
   <filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3.2"/></filter>
   <marker id="ah" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1.5,1.5 L10,6 L1.5,10.5" fill="none" stroke="var(--ink)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
   <marker id="ahr" viewBox="0 0 12 12" refX="9" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse"><path d="M1.5,1.5 L10,6 L1.5,10.5" fill="none" stroke="var(--red)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></marker>
@@ -1713,21 +1778,22 @@ function viewProcess(){
 <g class="num"><ellipse cx="80" cy="868" rx="21" ry="16" transform="rotate(-8 80 868)"/><text x="80" y="875">IV</text></g>
 </svg></div><figcaption><b>Fig. 1</b><span>The design process, as I sketch it for every new team</span></figcaption></figure></div>
   <section class="steps">${phases.map((ph,i)=>`
-    <div><b>${["I","II","III","IV"][i]}</b><h3>${esc(ph[0])}</h3><p>${esc(ph[1])}</p>
+    <div id="pr-${i+1}"><b>${["I","II","III","IV"][i]}</b><h3>${esc(ph[0])}</h3><p>${esc(ph[1])}</p>
     <p class="pills" style="font-style:normal">${ph[2].map(x=>`<span class="pill">${esc(x)}</span>`).join("")}</p></div>`).join("")}
   </section>
-  <section class="desk" style="border-bottom:0"><div class="note" style="border-right:0"></div><div class="classified">${adBox()}</div></section>`;
+  <section class="desk" id="pr-hire" style="border-bottom:0"><div class="note" style="border-right:0"></div><div class="classified">${adBox()}</div></section>`;
 }
 
 function viewAbout(){
   return `
-  <header class="feature-head">
+  ${subbar({href:"#work",label:"Home",icon:HOME_ICON}, [["ab-intro","Overview"],["ab-profile","About me"],["ab-work","Work history"],["ab-letters","Testimonials"]])}
+  <header class="feature-head" id="ab-intro">
     <span class="kicker">Section II · Profile &amp; work history</span>
     <h1>The designer who builds what he draws</h1>
     <p class="deck" style="max-width:52ch">Joshua Nwabogor on people-first products, fintech, and designing with the build in mind.</p>
     <div class="resume-row">${resumeBtn()}</div>
   </header>
-  <section class="profile">
+  <section class="profile" id="ab-profile">
     ${patch("Group-2.webp","Joshua Nwabogor",{tilt:-1.6,tape:"t2"})}
     <div>
       <div class="cols">
@@ -1743,20 +1809,14 @@ function viewAbout(){
       </div>
     </div>
   </section>
-  <section class="wh">
+  <section class="wh" id="ab-work">
     <div class="sechead" style="margin-top:0"><h2>Work history</h2></div>
     ${[...PROJECTS].sort((a,b)=>(+b.year||0)-(+a.year||0)).map(p=>`
     <a class="wh-row" href="#${p.id}"><b>${esc(p.year)}</b><strong>${esc(p.client)}</strong><span class="r">${esc(p.role)}</span><span class="pr">${esc(p.title)}</span></a>`).join("")}
     <p class="wh-note">Years are the years of each project.</p>
   </section>
-  <div class="sechead sh-sans"><h2>Testimonials</h2></div>
-  <section class="letters">${TESTIMONIALS.map(q=>`
-    <article>
-      <h3>“${esc(q.h)}”</h3>
-      <p>${esc(q.t)}</p>
-      <div class="sig">${cutting(q.photo, q.by, true)}<div><b>${esc(q.by)}</b><span>${esc(q.role)}</span></div></div>
-    </article>`).join("")}
-  </section>`;
+  <div class="sechead sh-sans" id="ab-letters"><h2>Testimonials</h2></div>
+  ${lettersBody()}`;
 }
 
 function viewContact(){
@@ -2061,9 +2121,11 @@ function route(){
     window.scrollTo({top:0, behavior:"instant"});
     document.querySelectorAll("[data-nav]").forEach(a=>{ if(a.dataset.nav===navId) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
     document.title = title;
-    document.body.classList.toggle("case", id==="projects" || !!PROJECTS.find(x=>x.id===id));
+    document.body.classList.toggle("case", id==="projects" || id==="about" || id==="process" || !!PROJECTS.find(x=>x.id===id));
     document.body.classList.toggle("home", navId==="work");
-    spy();
+    document.querySelectorAll("body > .rail").forEach(r=>r.remove());
+    const rail = app.querySelector(".rail"); if (rail) document.body.appendChild(rail);
+    spy(); cbProg();
     renderResults();
     revealRows();
     initVideos();
@@ -2104,22 +2166,48 @@ addEventListener("hashchange", route);
 /* case-study sub nav: jump to a section, and keep the current one highlighted */
 function barH(){ const b=document.querySelector(".casebar"); return b ? b.getBoundingClientRect().height : 0; }
 let spyHold = 0;
+function cbNow(i){
+  const bs=document.querySelectorAll("#app .cb-nav button"); if(!bs.length) return;
+  const c=document.querySelector("#app .cb-count"), t=document.querySelector("#app .cb-title"), pad=n=>String(n).padStart(2,"0");
+  if(c) c.textContent=`${pad(i+1)} / ${pad(bs.length)}`;
+  if(t && bs[i]) t.textContent=bs[i].lastChild.textContent;
+}
+function cbProg(){
+  const bar=document.querySelector("#app .cb-prog i"); if(!bar) return;
+  const max=document.documentElement.scrollHeight-innerHeight;
+  bar.style.setProperty("--p", (max>0 ? Math.min(100, Math.max(0, scrollY/max*100)) : 0).toFixed(2)+"%");
+}
+addEventListener("scroll", ()=>requestAnimationFrame(cbProg), {passive:true});
+addEventListener("resize", cbProg);
+function cbMenu(open){
+  const b=document.querySelector("#app .cb-now"), n=document.querySelector("#app #cb-list"); if(!b||!n) return;
+  b.setAttribute("aria-expanded", open?"true":"false"); n.hidden=!open;
+  if(open){ const cur=n.querySelector("[aria-current]"); if(cur) cur.scrollIntoView({block:"nearest"}); }
+}
+document.addEventListener("click", e=>{
+  if(e.target.closest(".cb-now")){ cbMenu(document.querySelector("#app .cb-now").getAttribute("aria-expanded")!=="true"); return; }
+  if(e.target.closest(".cb-nav [data-jump]") || !e.target.closest(".cb-nav")) cbMenu(false);
+});
+addEventListener("keydown", e=>{ if(e.key==="Escape") cbMenu(false); });
+function railSet(i){ document.querySelectorAll(".rail button").forEach((b,k)=>{ if(k===i) b.setAttribute("aria-current","true"); else b.removeAttribute("aria-current"); }); }
 function spy(){
-  const nav=document.querySelector(".cb-nav"); if(!nav) return;
+  const nav=document.querySelector("#app .cb-nav"); if(!nav) return;
   if (Date.now() < spyHold) return;
   const off=barH()+60; let cur=0, best=-Infinity;
   nav.querySelectorAll("button").forEach((b,i)=>{ const t=document.getElementById(b.dataset.jump); if(!t) return; const y=t.getBoundingClientRect().top; if(y<=off && y>best+1){ best=y; cur=i; } });
+  railSet(cur);
   nav.querySelectorAll("button").forEach((b,i)=>{
     const on=i===cur; if(on===b.hasAttribute("aria-current")) return;
-    if(on){ b.setAttribute("aria-current","true"); const t=nav.querySelector(".cb-track"); nav.scrollTo({left:b.offsetLeft-(nav.clientWidth-b.offsetWidth)/2, behavior:reduce?"auto":"smooth"}); }
-    else b.removeAttribute("aria-current");
+    if(on) b.setAttribute("aria-current","true"); else b.removeAttribute("aria-current");
   });
+  cbNow(cur);
 }
 addEventListener("scroll", spy, {passive:true});
 document.addEventListener("click", e=>{ const b=e.target.closest("[data-jump]"); if(!b) return;
   const el=document.getElementById(b.dataset.jump); if(!el) return;
   spyHold = Date.now()+1800;
-  b.parentNode.querySelectorAll("button").forEach(x=>{ if(x===b) x.setAttribute("aria-current","true"); else x.removeAttribute("aria-current"); });
+  document.querySelectorAll(".cb-nav button, .rail button").forEach(x=>{ if(x.dataset.jump===b.dataset.jump) x.setAttribute("aria-current","true"); else x.removeAttribute("aria-current"); });
+  cbNow([...document.querySelectorAll("#app .cb-nav button")].findIndex(x=>x.dataset.jump===b.dataset.jump));
   el.querySelectorAll("img[loading=lazy]").forEach(i=>i.loading="eager");
   const go=(bh)=>scrollTo({top:el.getBoundingClientRect().top+scrollY-barH()-16, behavior:bh});
   go(reduce?"auto":"smooth");
@@ -2137,7 +2225,7 @@ document.addEventListener("click", e=>{const b=e.target.closest(".flow .shot, .a
    and its original wording, so changing that wording in the code resets the edit. */
 const ED = { repo:"joshbog/porfolio", branch:"main", file:"content.json", salt:"josh-portfolio:" };
 let OVR = {}, OVR_PASS = null, PENDING = {}, NEWPASS = null, editing = false;
-const ED_SKIP = ".cmp-tag,.cmp-knob,#dock,#map,#coords,.leaf,#ed-bar,#ed-pen,.ed-modal,#ed-toast,.navbar,script,style,svg,video,.scr .bar,[aria-hidden='true'],.sr";
+const ED_SKIP = ".rail,.cmp-tag,.cmp-knob,#dock,#map,#coords,.leaf,#ed-bar,#ed-pen,.ed-modal,#ed-toast,.navbar,script,style,svg,video,.scr .bar,[aria-hidden='true'],.sr";
 const ED_INLINE = new Set(["A","B","STRONG","I","EM","BR","SPAN","CODE","SUP","SUB","SMALL","ABBR","MARK","U","S","Q","TIME","KBD"]);
 const edHash = s => { let h = 5381; for (let i=0;i<s.length;i++) h = ((h<<5)+h+s.charCodeAt(i))|0; return (h>>>0).toString(36); };
 const edText = el => el.textContent.replace(/\s+/g," ").trim();
